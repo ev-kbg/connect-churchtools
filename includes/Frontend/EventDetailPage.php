@@ -66,7 +66,7 @@ final class EventDetailPage
      * jeder bestehenden Installation mit 404, bis jemand die Permalinks von
      * Hand speichert. „5" ist die Gruppenseite (Frontend\GroupDetailPage).
      */
-    private const REWRITE_VERSION = '5';
+    private const REWRITE_VERSION = '6';
 
     /**
      * Der Termin, auf den die aufgerufene Adresse zeigt, sobald

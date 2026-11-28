@@ -4,7 +4,7 @@ Tags: churchtools, calendar, events, sync
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.38.0-kbg.18
+Stable tag: 1.38.0-kbg.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,7 +137,9 @@ Im Block „ChurchTools Gruppen“ und im WPBakery-Element „ChurchTools Gruppe
 
 Abgefragt wird mit dem API-Key aus „Einstellungen → Verbindung“. Welche Gruppen erscheinen und ob Bilder dabei sind, entscheidet die Gruppen-Homepage in ChurchTools; eine zweite Auswahl in WordPress gibt es nicht. Übernommen werden Name, Beschreibung, Kategorie, Treffzeit, Zielgruppe, Plätze und Bild. Leiter und Angaben über Personen übernimmt das Plugin bewusst nicht, auch wenn ChurchTools sie mitschickt.
 
-Jede Kachel zeigt Bild, Name, Wochentag, Treffzeit und – sofern in ChurchTools gepflegt – den Treffpunkt; die Zielgruppe ist ausblendbar mit dem Kalendernamen. Dazu kommen die ersten 24 Wörter der Beschreibung mit ihren Absätzen und Zeilenumbrüchen (in der hervorgehobenen Ansicht wie bei „Nächster Termin“ die ersten 20 Wörter auf höchstens drei Zeilen, sodass das Bild die Höhe der Kachel bestimmt). Ein Klick auf eine Kachel – im Raster wie in der hervorgehobenen Ansicht – öffnet die Gruppe im Popup mit dem ganzen Text; das Bild darin folgt dem Bildformat aus dem Design-Tab. Ist für den Treffpunkt eine Anschrift hinterlegt, verlinkt die Ortszeile im Popup zu Google Maps und öffnet sich in einem neuen Tab. Der Gruppenfinder filtert im Browser, ohne die Seite neu zu laden. Welche Knöpfe er zeigt, entscheiden die Gruppen-Homepage – nur dort eingeschaltete Filter – und die Gruppen selbst: Ein Knopf erscheint nur, wenn er die Liste eingrenzt, eine Reihe ohne solchen Knopf fällt weg. Die Zielgruppe „Jeder“ ist kein eigener Knopf, sondern passt zu jeder Auswahl, ebenso eine Gruppe ohne Zielgruppe; bei Kategorie erscheinen nur Gruppen mit genau diesem Wert. Der Wochentag bleibt auf der Kachel sichtbar und durchsuchbar, ist aber kein eigener Filter. Die Suche findet Name, Kategorie, Wochentag, Zielgruppe und Beschreibung. Hat die Gruppe eine Höchstzahl, steht daneben, wie viele Plätze noch frei sind – bei einer vollen Gruppe „Ausgebucht“. Unter Gruppen im Reiter „Einbinden“ lässt sich der Button „In ChurchTools ansehen“ global für Raster, hervorgehobene Ansicht und Popup ein- und ausblenden. Die Ortszeile lässt sich in „Einstellungen → Design“ mit „Ort“ ausblenden. Ohne JavaScript führt der Titel-Link weiterhin nach ChurchTools. Vorlage, Farben, Ecken, Bildformat, Reihenfolge und ausgeblendete Felder unter „Einstellungen → Design“ gelten auch hier; hat nur ein Teil der Gruppen ein Bild, bekommen die übrigen die Farbfläche, damit die Reihen fluchten.
+Jede Kachel zeigt Bild, Name, Wochentag, Treffzeit, Treffpunkt und einen Auszug. Ist unter „Gruppen → Homepages“ eine eigene Gruppenseite freigegeben, führt ein Klick auf die Kachel direkt dorthin; sonst öffnet sich ein Popup mit dem ganzen Text. Der Popup-Button benötigt JavaScript. Der separate Button „In ChurchTools ansehen“ lässt sich unter „Gruppen → Einbinden“ ein- und ausblenden. Treffpunkte mit Anschrift werden in der Detailansicht mit Google Maps verlinkt. Die Gruppen-Sitemap unter /churchtools-gruppen-sitemap.xml enthält alle freigegebenen Gruppenseiten.
+
+Der Gruppenfinder filtert im Browser nach Veranstalter, Kategorie und Zielgruppe. Die Suche findet Name, Kategorie, Wochentag, Zielgruppe und Beschreibung. Bei begrenzten Gruppen werden freie Plätze oder „Ausgebucht“ angezeigt. Vorlage, Farben, Ecken, Bildformat, Reihenfolge und ausgeblendete Felder unter „Einstellungen → Design“ gelten auch für Gruppen.
 
 Die Gruppen haben ein eigenes „Sync-Intervall“ unter Gruppen → Synchronisation, unabhängig vom Termin-Sync: stündlich, zweimal täglich, täglich (Standard) oder wöchentlich – dieselbe Auswahl wie bei den Terminen. Die freien Plätze sind so alt wie der letzte Abgleich – die Anmeldung in ChurchTools zeigt immer den echten Stand. „Jetzt synchronisieren“ gleicht sofort ab. Liefert eine Homepage plötzlich keine Gruppen mehr, bleiben die zuletzt geladenen drei Läufe lang stehen, bevor sie verschwinden: So nimmt eine kurze Störung der Website nicht die Gruppen. Beim Deaktivieren einer Homepage entfernt der nächste Lauf ihre Gruppen samt importierter Bilder.
 
@@ -563,6 +565,11 @@ Behebt mehrere Fehler rund um Antworten der ChurchTools-API, die als „nichts v
 Release-Kandidat vor 1.0.0. Enthält einen Fix, der den Button „Kalender von ChurchTools laden“ wieder funktionsfähig macht, und stellt den WP-Cron-Termin erstmals tatsächlich auf das im Tab „Synchronisation“ gewählte Intervall um. Nach dem Update einmal die Plugin-Seite im Backend aufrufen, damit der Zeitplan korrigiert wird.
 
 == Changelog ==
+
+= 1.38.0-kbg.19 =
+
+* Neu: Sitemap für freigegebene Gruppenseiten. Gruppenkacheln verlinken direkt auf die eigene Seite; ohne Freigabe öffnen sie ein Popup.
+* Behoben: Das Änderungsdatum von Terminen wird nicht mehr bei unverändertem Abgleich aktualisiert.
 
 = 1.38.0-kbg.18 =
 

@@ -40,6 +40,21 @@ class EventRepository
                 (ct_event_id, ct_calendar_id, title, subtitle, description, start_date, end_date, all_day, location, location_at_church, location_data, image_url, raw_data, updated_at)
              VALUES (%d, %d, %s, %s, %s, %s, %s, %d, %s, %d, %s, %s, %s, %s)
              ON DUPLICATE KEY UPDATE
+                updated_at = IF(
+                    NOT (ct_calendar_id <=> VALUES(ct_calendar_id)) OR
+                    NOT (title <=> VALUES(title)) OR
+                    NOT (subtitle <=> VALUES(subtitle)) OR
+                    NOT (description <=> VALUES(description)) OR
+                    NOT (end_date <=> VALUES(end_date)) OR
+                    NOT (all_day <=> VALUES(all_day)) OR
+                    NOT (location <=> VALUES(location)) OR
+                    NOT (location_at_church <=> VALUES(location_at_church)) OR
+                    NOT (location_data <=> VALUES(location_data)) OR
+                    NOT (image_url <=> VALUES(image_url)) OR
+                    NOT (IF(JSON_VALID(raw_data), JSON_UNQUOTE(JSON_EXTRACT(raw_data, \'$.appointment.base.link\')), NULL)
+                        <=> IF(JSON_VALID(VALUES(raw_data)), JSON_UNQUOTE(JSON_EXTRACT(VALUES(raw_data), \'$.appointment.base.link\')), NULL)),
+                    VALUES(updated_at), updated_at
+                ),
                 ct_calendar_id = VALUES(ct_calendar_id),
                 title = VALUES(title),
                 subtitle = VALUES(subtitle),
@@ -50,8 +65,7 @@ class EventRepository
                 location_at_church = VALUES(location_at_church),
                 location_data = VALUES(location_data),
                 image_url = VALUES(image_url),
-                raw_data = VALUES(raw_data),
-                updated_at = VALUES(updated_at)',
+                raw_data = VALUES(raw_data)',
             $this->table,
             $event['ct_event_id'],
             $event['ct_calendar_id'],
@@ -107,7 +121,25 @@ class EventRepository
     {
         global $wpdb;
 
-        $wpdb->update($this->table, ['attachment_id' => $attachmentId], ['ct_event_id' => $ctEventId]);
+        if ($attachmentId === null) {
+            $wpdb->query($wpdb->prepare(
+                'UPDATE %i SET attachment_id = NULL, updated_at = %s WHERE ct_event_id = %d AND attachment_id IS NOT NULL',
+                $this->table,
+                current_time('mysql'),
+                $ctEventId
+            ));
+
+            return;
+        }
+
+        $wpdb->query($wpdb->prepare(
+            'UPDATE %i SET attachment_id = %d, updated_at = %s WHERE ct_event_id = %d AND (attachment_id IS NULL OR attachment_id <> %d)',
+            $this->table,
+            $attachmentId,
+            current_time('mysql'),
+            $ctEventId,
+            $attachmentId
+        ));
     }
 
     /**

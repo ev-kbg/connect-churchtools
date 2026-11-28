@@ -98,7 +98,7 @@ final class EventUpsertSqlTest extends TestCase
         foreach ($columns as $column) {
             // Die beiden Schlüsselspalten identifizieren die Zeile, die gerade
             // getroffen wurde - sie zu überschreiben hätte keinen Sinn.
-            if (in_array($column, ['ct_event_id', 'start_date'], true)) {
+            if (in_array($column, ['ct_event_id', 'start_date', 'updated_at'], true)) {
                 continue;
             }
 
@@ -108,6 +108,16 @@ final class EventUpsertSqlTest extends TestCase
                 "Spalte {$column} wird beim ersten Anlegen geschrieben, aber nie wieder aktualisiert."
             );
         }
+    }
+
+    public function testChangeTimestampIsComparedBeforeUpdatingContent(): void
+    {
+        (new EventRepository())->upsert($this->event());
+
+        $this->assertMatchesRegularExpression('/ON DUPLICATE KEY UPDATE\s+updated_at = IF\(/', $this->wpdb->sql);
+        $this->assertStringContainsString('title <=> VALUES(title)', $this->wpdb->sql);
+        $this->assertStringContainsString('$.appointment.base.link', $this->wpdb->sql);
+        $this->assertStringContainsString('VALUES(updated_at), updated_at', $this->wpdb->sql);
     }
 
     /**

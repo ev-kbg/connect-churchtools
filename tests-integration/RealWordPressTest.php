@@ -8,6 +8,7 @@ use ChurchToolsPlugin\Admin\PrivacyPolicy;
 use ChurchToolsPlugin\Admin\SettingsPage;
 use ChurchToolsPlugin\Api\Client;
 use ChurchToolsPlugin\Db\Installer;
+use ChurchToolsPlugin\Db\EventRepository;
 use ChurchToolsPlugin\Frontend\EventFormatter;
 use ChurchToolsPlugin\Security\ApiKey;
 use ChurchToolsPlugin\Security\Crypto;
@@ -22,6 +23,59 @@ use RuntimeException;
 final class RealWordPressTest extends TestCase
 {
     private array $optionsBefore = [];
+
+    public function testEventLastModifiedChangesOnlyWithVisibleContent(): void
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'ctp_events';
+        $eventId = 996702344;
+        $event = [
+            'ct_event_id' => $eventId,
+            'ct_calendar_id' => 1,
+            'title' => 'Integration',
+            'subtitle' => '',
+            'description' => '',
+            'start_date' => '2035-01-01 10:00:00',
+            'end_date' => '2035-01-01 11:00:00',
+            'all_day' => false,
+            'raw_data' => ['appointment' => ['base' => ['link' => 'https://example.test/one']]],
+        ];
+        $repository = new EventRepository();
+        $read = static function () use ($wpdb, $table, $eventId): string {
+            return (string) $wpdb->get_var($wpdb->prepare('SELECT updated_at FROM %i WHERE ct_event_id = %d', $table, $eventId));
+        };
+        $mark = static function () use ($wpdb, $table, $eventId): void {
+            $wpdb->update($table, ['updated_at' => '2000-01-01 00:00:00'], ['ct_event_id' => $eventId]);
+        };
+
+        try {
+            $repository->upsert($event);
+            $this->assertNotSame('', $read(), (string) $wpdb->last_error);
+            $mark();
+            $event['raw_data']['meta'] = ['unrelated' => 'changed'];
+            $repository->upsert($event);
+            $this->assertSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+
+            $event['title'] = 'Changed';
+            $repository->upsert($event);
+            $this->assertNotSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+            $mark();
+            $event['raw_data']['appointment']['base']['link'] = 'https://example.test/two';
+            $repository->upsert($event);
+            $this->assertNotSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+
+            $mark();
+            $repository->setSeriesAttachment($eventId, 42);
+            $this->assertNotSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+            $mark();
+            $repository->setSeriesAttachment($eventId, 42);
+            $this->assertSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+            $repository->setSeriesAttachment($eventId, null);
+            $this->assertNotSame('2000-01-01 00:00:00', $read(), (string) $wpdb->last_error);
+        } finally {
+            $wpdb->delete($table, ['ct_event_id' => $eventId]);
+        }
+    }
 
     protected function setUp(): void
     {

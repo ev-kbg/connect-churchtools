@@ -5,6 +5,20 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.19] - 2026-11-28
+
+### Added
+
+- **Gruppen-Sitemap.** Freigegebene Gruppenseiten stehen unter `/churchtools-gruppen-sitemap.xml` und werden in der dynamischen robots.txt angekündigt.
+
+### Changed
+
+- **Gruppenkacheln.** Bei freigegebener Gruppenseite führt der Klick direkt dorthin. Ohne eigene Seite bleibt das Popup verfügbar, ohne die Kachel nach ChurchTools zu verlinken.
+
+### Fixed
+
+- **Termin-Änderungsdatum.** Ein unveränderter Abgleich setzt das Datum nicht mehr neu; Änderungen sichtbarer Termindaten, der Zusatzadresse oder des importierten Bildes aktualisieren es.
+
 ## [1.38.0-kbg.18] - 2026-11-28
 
 ### Added

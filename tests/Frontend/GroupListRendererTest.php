@@ -6,6 +6,8 @@ namespace ChurchToolsPlugin\Tests\Frontend;
 
 use ChurchToolsPlugin\Frontend\GroupListRenderer;
 use ChurchToolsPlugin\Frontend\GroupDetailPage;
+use ChurchToolsPlugin\Frontend\GroupSitemap;
+use ChurchToolsPlugin\Frontend\EventSitemap;
 use ChurchToolsPlugin\Groups\GroupSettings;
 use ChurchToolsPlugin\Groups\GroupSync;
 use PHPUnit\Framework\TestCase;
@@ -58,11 +60,29 @@ final class GroupListRendererTest extends TestCase
         $this->assertSame(1, GroupDetailPage::findBySlug('treff-1-1')['id']);
         $this->assertNull(GroupDetailPage::findBySlug('andere-gruppe'));
 
-        $list = (new GroupListRenderer())->render(['homepage' => 'Kleingruppen']);
-        $this->assertStringContainsString('data-ctp-modal="1" href="' . $urls[1] . '"', $list);
+        $entries = GroupSitemap::entries();
+        $this->assertSame(array_values($urls), array_column($entries, 'loc'));
+        $this->assertSame(['', '', ''], array_column($entries, 'lastmod'));
+        $this->assertStringContainsString('<loc>' . $urls[1] . '</loc>', EventSitemap::renderXml($entries));
+
+        foreach (['grid', 'featured'] as $layout) {
+            $list = (new GroupListRenderer())->render(['homepage' => 'Kleingruppen', 'layout' => $layout]);
+            $this->assertStringContainsString('class="ctp-events__card-trigger" href="' . $urls[1] . '"', $list);
+            $this->assertStringNotContainsString('data-ctp-modal="1" href="' . $urls[1] . '"', $list);
+        }
         $page = GroupDetailPage::render($first, 'https://beispiel.test/gruppen/');
         $this->assertStringContainsString('<h1 class="ctp-events__detail-title"', $page);
         $this->assertStringContainsString('Treffpunkt: Foyer', $page);
+    }
+
+    public function testGroupSitemapIsAnnouncedOnlyForPublicSites(): void
+    {
+        ctp_test_set_option('permalink_structure', '/%postname%/');
+        $this->assertSame('https://beispiel.test/churchtools-gruppen-sitemap.xml', GroupSitemap::url());
+        $this->assertStringContainsString('Sitemap: ' . GroupSitemap::url(), GroupSitemap::announceInRobotsTxt('', true));
+        $this->assertSame('Disallow: /', GroupSitemap::announceInRobotsTxt('Disallow: /', false));
+        ctp_test_set_option('permalink_structure', '');
+        $this->assertSame('https://beispiel.test/?ctp_group_sitemap=1', GroupSitemap::url());
     }
 
     public function testScheduleJoinsWhatIsThere(): void
@@ -208,7 +228,7 @@ final class GroupListRendererTest extends TestCase
 
             $this->assertStringNotContainsString('class="ctp-events__cta ctp-button"', $html, $layout . ' CTA');
             $this->assertStringNotContainsString('In ChurchTools ansehen', $html, $layout . ' CTA label');
-            $this->assertStringContainsString('publicgroup/269', $html, $layout . ' group popup remains available');
+            $this->assertStringContainsString('data-ctp-modal="1" aria-haspopup="dialog"', $html, $layout . ' group popup remains available');
         }
     }
 
@@ -277,7 +297,7 @@ final class GroupListRendererTest extends TestCase
         $html = (new GroupListRenderer())->render(['homepage' => 'Kleingruppen']);
         $cards = (string) preg_replace('#<template class="ctp-events__detail-template">.*?</template>#s', '', $html);
 
-        $this->assertSame(2, substr_count($cards, '<a class="ctp-events__card-trigger" data-ctp-modal="1" href="https://musterkirche.church.tools/publicgroup/'));
+        $this->assertSame(2, substr_count($cards, '<button type="button" class="ctp-events__card-trigger" data-ctp-modal="1" aria-haspopup="dialog">'));
         $this->assertSame(2, substr_count($cards, 'ctp-events__card--clickable'));
         $this->assertSame(2, substr_count($cards, 'class="ctp-events__cta ctp-button"'));
         $this->assertSame(1, substr_count($html, '<dialog class="ctp-events__modal">'), 'Ein Dialog je Liste, wie bei den Terminen.');
@@ -386,7 +406,7 @@ final class GroupListRendererTest extends TestCase
         $html = (new GroupListRenderer())->render(['groups' => '269,514', 'layout' => 'featured']);
         $cards = (string) preg_replace('#<template class="ctp-events__detail-template">.*?</template>#s', '', $html);
 
-        $this->assertSame(2, substr_count($cards, '<a class="ctp-events__card-trigger" data-ctp-modal="1" href="https://musterkirche.church.tools/publicgroup/'));
+        $this->assertSame(2, substr_count($cards, '<button type="button" class="ctp-events__card-trigger" data-ctp-modal="1" aria-haspopup="dialog">'));
         $this->assertSame(2, substr_count($cards, 'ctp-events__hero--clickable'));
         $this->assertSame(2, substr_count($cards, '<div class="ctp-events__cell" role="listitem">'), 'In der Zelle sucht frontend.js das Template.');
         $this->assertSame(2, substr_count($cards, 'class="ctp-events__cta ctp-button"'));
