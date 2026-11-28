@@ -115,7 +115,7 @@ final class EventUpsertSqlTest extends TestCase
         (new EventRepository())->upsert($this->event());
 
         $this->assertMatchesRegularExpression('/ON DUPLICATE KEY UPDATE\s+updated_at = IF\(/', $this->wpdb->sql);
-        $this->assertStringContainsString('title <=> VALUES(title)', $this->wpdb->sql);
+        $this->assertStringContainsString("HEX(COALESCE(title, '')) <> HEX(COALESCE(VALUES(title), ''))", $this->wpdb->sql);
         $this->assertStringContainsString('$.appointment.base.link', $this->wpdb->sql);
         $this->assertStringContainsString('VALUES(updated_at), updated_at', $this->wpdb->sql);
     }

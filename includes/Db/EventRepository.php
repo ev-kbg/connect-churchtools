@@ -41,18 +41,18 @@ class EventRepository
              VALUES (%d, %d, %s, %s, %s, %s, %s, %d, %s, %d, %s, %s, %s, %s)
              ON DUPLICATE KEY UPDATE
                 updated_at = IF(
-                    NOT (ct_calendar_id <=> VALUES(ct_calendar_id)) OR
-                    NOT (title <=> VALUES(title)) OR
-                    NOT (subtitle <=> VALUES(subtitle)) OR
-                    NOT (description <=> VALUES(description)) OR
-                    NOT (end_date <=> VALUES(end_date)) OR
-                    NOT (all_day <=> VALUES(all_day)) OR
-                    NOT (location <=> VALUES(location)) OR
-                    NOT (location_at_church <=> VALUES(location_at_church)) OR
-                    NOT (location_data <=> VALUES(location_data)) OR
-                    NOT (image_url <=> VALUES(image_url)) OR
-                    NOT (IF(JSON_VALID(raw_data), JSON_UNQUOTE(JSON_EXTRACT(raw_data, \'$.appointment.base.link\')), NULL)
-                        <=> IF(JSON_VALID(VALUES(raw_data)), JSON_UNQUOTE(JSON_EXTRACT(VALUES(raw_data), \'$.appointment.base.link\')), NULL)),
+                    ct_calendar_id <> VALUES(ct_calendar_id) OR
+                    HEX(COALESCE(title, \'\')) <> HEX(COALESCE(VALUES(title), \'\')) OR
+                    HEX(COALESCE(subtitle, \'\')) <> HEX(COALESCE(VALUES(subtitle), \'\')) OR
+                    HEX(COALESCE(description, \'\')) <> HEX(COALESCE(VALUES(description), \'\')) OR
+                    end_date <> VALUES(end_date) OR
+                    all_day <> VALUES(all_day) OR
+                    HEX(COALESCE(location, \'\')) <> HEX(COALESCE(VALUES(location), \'\')) OR
+                    location_at_church <> VALUES(location_at_church) OR
+                    HEX(COALESCE(location_data, \'\')) <> HEX(COALESCE(VALUES(location_data), \'\')) OR
+                    HEX(COALESCE(image_url, \'\')) <> HEX(COALESCE(VALUES(image_url), \'\')) OR
+                    HEX(COALESCE(IF(JSON_VALID(raw_data), JSON_EXTRACT(raw_data, \'$.appointment.base.link\'), NULL), \'\')) <>
+                        HEX(COALESCE(IF(JSON_VALID(VALUES(raw_data)), JSON_EXTRACT(VALUES(raw_data), \'$.appointment.base.link\'), NULL), \'\')),
                     VALUES(updated_at), updated_at
                 ),
                 ct_calendar_id = VALUES(ct_calendar_id),
