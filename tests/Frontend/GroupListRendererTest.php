@@ -67,8 +67,7 @@ final class GroupListRendererTest extends TestCase
 
         foreach (['grid', 'featured'] as $layout) {
             $list = (new GroupListRenderer())->render(['homepage' => 'Kleingruppen', 'layout' => $layout]);
-            $this->assertStringContainsString('class="ctp-events__card-trigger" href="' . $urls[1] . '"', $list);
-            $this->assertStringNotContainsString('data-ctp-modal="1" href="' . $urls[1] . '"', $list);
+            $this->assertStringContainsString('class="ctp-events__card-trigger" data-ctp-modal="1" href="' . $urls[1] . '"', $list);
         }
         $page = GroupDetailPage::render($first, 'https://beispiel.test/gruppen/');
         $this->assertStringContainsString('<h1 class="ctp-events__detail-title"', $page);

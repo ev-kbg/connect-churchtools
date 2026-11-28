@@ -304,7 +304,7 @@ final class GroupsTab
                         <?php esc_html_e('Nur aktive Homepages werden synchronisiert. Gruppen einer gerade deaktivierten Homepage entfernt der nächste Sync samt Bildern.', 'churchtools-plugin'); ?>
                     </p>
                     <p class="description">
-                        <?php esc_html_e('„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet die eigene Seite; ohne Freigabe öffnet er das Popup.', 'churchtools-plugin'); ?>
+                        <?php esc_html_e('„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet das Popup; der Link lässt sich auch in einem neuen Tab öffnen.', 'churchtools-plugin'); ?>
                     </p>
                 <?php endif; ?>
             </div>

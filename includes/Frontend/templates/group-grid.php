@@ -73,7 +73,7 @@ if (!defined('ABSPATH')) {
                         <div class="ctp-events__content">
                             <span class="ctp-events__title">
                                 <?php if ($group['detail_url'] !== '') : ?>
-                                    <a class="ctp-events__card-trigger" href="<?php echo esc_url($group['detail_url']); ?>">
+                                    <a class="ctp-events__card-trigger" data-ctp-modal="1" href="<?php echo esc_url($group['detail_url']); ?>">
                                 <?php else : ?>
                                     <button type="button" class="ctp-events__card-trigger" data-ctp-modal="1" aria-haspopup="dialog">
                                 <?php endif; ?>
