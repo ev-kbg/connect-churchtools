@@ -36,7 +36,7 @@ msgid "Eigene Seiten für die Gruppen von „%s“"
 msgstr ""
 
 #: includes/Admin/GroupsTab.php
-msgid "„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet weiterhin das Popup; die Seite ist für geteilte Links und Suchmaschinen da."
+msgid "„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet die eigene Seite; ohne Freigabe öffnet er das Popup."
 msgstr ""
 
 #: \blocks\event-list\index.js:44

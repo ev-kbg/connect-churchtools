@@ -5,6 +5,12 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.20] - 2026-11-28
+
+### Fixed
+
+- **Gruppen-Einstellungen.** Der Hinweis zu eigenen Gruppenseiten beschreibt das direkte Öffnen per Kachelklick.
+
 ## [1.38.0-kbg.19] - 2026-11-28
 
 ### Added
