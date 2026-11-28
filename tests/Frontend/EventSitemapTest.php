@@ -115,6 +115,18 @@ final class EventSitemapTest extends TestCase
         $this->assertSame([], EventSitemap::entries());
     }
 
+    public function testEventsWithoutDetailPagesStayOutOfTheSitemap(): void
+    {
+        ctp_test_set_option('ctp_settings', ['calendars' => [
+            7 => ['name' => 'Mit Seite', 'enabled' => true],
+            8 => ['name' => 'Ohne Seite', 'enabled' => true, 'detail_pages' => false],
+        ]]);
+        $this->wpdb->seedEvent(7, '2026-09-06 19:30:00', '2026-09-06 21:00:00');
+        $this->wpdb->seedEvent(8, '2026-09-07 19:30:00', '2026-09-07 21:00:00');
+
+        $this->assertSame(['https://beispiel.test/churchtools-termin/1/'], array_column(EventSitemap::entries(), 'loc'));
+    }
+
     public function testPastEventsStayOut(): void
     {
         $this->wpdb->seedEvent(7, '2026-05-01 19:30:00', '2026-05-01 21:00:00', null, null, ['title' => 'Vorbei']);

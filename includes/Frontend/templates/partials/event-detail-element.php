@@ -322,7 +322,8 @@ if (!defined('ABSPATH')) {
             $ctpSerie
         );
         ?>
-        <?php if (($event['detail_url'] ?? '') !== '') : ?>
+        <?php // Auch ohne eigene Terminseite: Die Datei hängt dann an der ID-Adresse (EventDetailPage::fileUrl()). ?>
+        <?php if (($event['detail_url'] ?? '') !== '' || (int) ($event['id'] ?? 0) > 0) : ?>
             <div class="ctp-events__share ctp-events__share--ics">
                 <?php if ($ctpSerie > 1) : ?>
                     <details class="ctp-events__import">

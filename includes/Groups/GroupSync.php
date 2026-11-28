@@ -252,7 +252,7 @@ final class GroupSync
      * Zeichenkette. Ein Eintrag ohne brauchbaren Hash faellt heraus - ohne ihn
      * laesst sich die Homepage nicht abrufen.
      *
-     * @return array<int, array{name: string, hash: string, enabled: bool}>
+     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool}>
      */
     public static function mergeHomepages(array $existing, array $remote): array
     {
@@ -275,6 +275,7 @@ final class GroupSync
                 'name' => trim((string) ($entry['title'] ?? '')),
                 'hash' => $hash,
                 'enabled' => !empty($existing[$id]['enabled']),
+                'detail_pages' => !empty($existing[$id]['detail_pages']),
             ];
         }
 

@@ -244,6 +244,7 @@ final class GroupsTab
                                 <th scope="col"><?php esc_html_e('Aktiv', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Homepage', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Gruppen', 'churchtools-plugin'); ?></th>
+                                <th scope="col"><?php esc_html_e('Eigene Seiten', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Shortcode', 'churchtools-plugin'); ?></th>
                             </tr>
                         </thead>
@@ -251,6 +252,7 @@ final class GroupsTab
                             <?php foreach ($homepages as $id => $homepage) : ?>
                                 <?php
                                 $fieldName = sprintf('%s[homepages][%d][enabled]', GroupSettings::OPTION_KEY, (int) $id);
+                                $pagesFieldName = sprintf('%s[homepages][%d][detail_pages]', GroupSettings::OPTION_KEY, (int) $id);
                                 // Der Name liest sich besser als die ID; wo er den Shortcode
                                 // zerbraeche (Anfuehrungszeichen, eckige Klammer), steht die ID.
                                 $usableName = $homepage['name'] !== '' && strpbrk($homepage['name'], '"[]') === false;
@@ -278,6 +280,16 @@ final class GroupsTab
                                         <?php echo $isEnabled ? esc_html((string) count(GroupSync::groupsFor((int) $id))) : '—'; ?>
                                     </td>
                                     <td>
+                                        <input type="hidden" name="<?php echo esc_attr($pagesFieldName); ?>" value="0">
+                                        <input
+                                            type="checkbox"
+                                            name="<?php echo esc_attr($pagesFieldName); ?>"
+                                            value="1"
+                                            aria-label="<?php echo esc_attr(sprintf(/* translators: %s: name of the group homepage */ __('Eigene Seiten für die Gruppen von „%s“', 'churchtools-plugin'), $homepage['name'] !== '' ? $homepage['name'] : sprintf('#%d', (int) $id))); ?>"
+                                            <?php checked(!empty($homepage['detail_pages'])); ?>
+                                        >
+                                    </td>
+                                    <td>
                                         <code><?php echo esc_html($shortcode); ?></code>
                                         <button type="button" class="button button-small ctp-copy-shortcode" data-shortcode="<?php echo esc_attr($shortcode); ?>">
                                             <?php esc_html_e('Kopieren', 'churchtools-plugin'); ?>
@@ -290,6 +302,9 @@ final class GroupsTab
 
                     <p class="description">
                         <?php esc_html_e('Nur aktive Homepages werden synchronisiert. Gruppen einer gerade deaktivierten Homepage entfernt der nächste Sync samt Bildern.', 'churchtools-plugin'); ?>
+                    </p>
+                    <p class="description">
+                        <?php esc_html_e('„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet weiterhin das Popup; die Seite ist für geteilte Links und Suchmaschinen da.', 'churchtools-plugin'); ?>
                     </p>
                 <?php endif; ?>
             </div>

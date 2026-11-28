@@ -1352,6 +1352,20 @@ final class SettingsPageTest extends TestCase
         $this->assertFalse($saved[7]['is_public']);
     }
 
+    public function testCalendarDetailPageChoiceSurvivesSavingAndRefreshing(): void
+    {
+        $existing = [7 => ['name' => 'Kalender', 'enabled' => true, 'color' => '#123456']];
+        $sanitizer = new ReflectionMethod(SettingsPage::class, 'sanitizeCalendars');
+        $disabled = $sanitizer->invoke(null, [7 => ['enabled' => '1', 'color' => '#123456']], $existing);
+        $this->assertFalse($disabled[7]['detail_pages']);
+        $enabled = $sanitizer->invoke(null, [7 => ['enabled' => '1', 'color' => '#123456', 'detail_pages' => '1']], $disabled);
+        $this->assertTrue($enabled[7]['detail_pages']);
+
+        $refreshed = CalendarList::merge($disabled, [['id' => 7, 'name' => 'Kalender'], ['id' => 8, 'name' => 'Neu']]);
+        $this->assertFalse($refreshed[7]['detail_pages']);
+        $this->assertTrue($refreshed[8]['detail_pages']);
+    }
+
     /**
      * Gemeldet wird nur, was auch tatsaechlich veroeffentlicht wird: ein
      * angehakter Kalender. Ein nicht angehakter, nicht oeffentlicher Kalender

@@ -5,6 +5,13 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.18] - 2026-11-28
+
+### Added
+
+- **Terminseiten pro Kalender.** Eigene Terminseiten können für jeden synchronisierten Kalender einzeln ein- oder ausgeschaltet werden. Ohne Terminseite bleibt das Popup verfügbar; bestehende Terminseiten bleiben standardmäßig eingeschaltet.
+- **Eigene Gruppenseiten.** Für jede aktive Gruppen-Homepage können Seiten unter `/churchtools-gruppe/gruppenname/` aktiviert werden. Der Kachelklick öffnet weiterhin das Popup; gleichnamige Gruppen erhalten eindeutige Adressen.
+
 ## [1.38.0-kbg.17] - 2026-11-25
 
 ### Fixed

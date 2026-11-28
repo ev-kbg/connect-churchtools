@@ -46,8 +46,8 @@ final class GroupSyncTest extends TestCase
         );
 
         $this->assertSame([
-            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true],
-            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false],
+            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false],
+            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false],
         ], $merged);
     }
 
@@ -446,7 +446,7 @@ final class GroupSyncTest extends TestCase
      */
     public function testAnEmptyHomepageListKeepsTheStoredSelection(): void
     {
-        $homepages = [9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true]];
+        $homepages = [9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false]];
         $this->configure($homepages);
         ctp_test_queue_http([]);
         ctp_test_queue_http(['groups' => []]);

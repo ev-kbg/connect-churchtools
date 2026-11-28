@@ -136,6 +136,8 @@ Die vollständige Referenz mit allen Standardwerten steht in der [readme.txt](..
 
 Ein Klick auf einen Termin öffnet seine Details – als **Popup** auf derselben Seite oder als **eigene Terminseite**. Umgestellt wird das unter *Einstellungen → Design → Detailansicht* oder je Einbindung mit `click`.
 
+Unter *Events → Kalender* lässt sich „Eigene Seite je Termin“ pro Kalender ausschalten. Bestehende Kalender behalten ihre Terminseiten standardmäßig. Ohne eigene Seite öffnen Termine auch bei `click="page"` ein Popup; direkte Terminseiten und deren Sitemap-Einträge entfallen. Der Teilen-Button entfällt für diese Termine, der Kalenderimport bleibt verfügbar. Ein Seiten-Cache muss nach einer Änderung gegebenenfalls geleert werden.
+
 Wenn für den Ort in ChurchTools eine Anschrift oder Koordinaten gepflegt sind, ist die Ortszeile im Popup ein Link zu Google Maps und öffnet sich in einem neuen Tab. Auf der eigenen Terminseite bleibt die Ortszeile unverlinkt.
 
 ### Teilen
@@ -191,11 +193,11 @@ Titelbereiche aus dem Avada Layout Builder sind davon nicht erfasst.
 
 ## Adressen der Terminseiten
 
-Jeder Termin hat eine eigene Adresse aus **Titel und Datum** (`gottesdienst-06-09-2026`), nicht aus einer Nummer und nicht aus dem Titel allein: „Gottesdienst“ gibt es jedes Wochenende, ein Titel benennt also eine Serie und nicht einen Termin. Ändert sich der Titel in ChurchTools, ändert sich die Adresse mit. Wird die Elternseite nachträglich gesetzt, leiten die bisherigen Adressen dauerhaft auf die neuen weiter. Wie man die Elternseite setzt: [Einrichtung, Schritt 6](EINRICHTUNG.md#6-eigene-terminseiten-optional).
+Termine eines Kalenders mit aktivierten Terminseiten erhalten mit einer Elternseite eine Adresse aus **Titel und Datum** (`gottesdienst-06-09-2026`), ohne Elternseite eine ID-Adresse. Ändert sich der Titel in ChurchTools, ändert sich die sprechende Adresse mit. Wird die Elternseite nachträglich gesetzt, leiten die bisherigen Adressen dauerhaft auf die neuen weiter. Wie man die Elternseite setzt: [Einrichtung, Schritt 6](EINRICHTUNG.md#6-eigene-terminseiten-optional).
 
 ## Suchmaschinen und Bilder
 
-- **Strukturierte Daten:** Jeder Termin trägt schema.org/Event-Daten, hat einen Eintrag in einer eigenen Sitemap und passende Angaben für die Vorschau beim Teilen – verträglich mit Yoast SEO und Rank Math.
+- **Strukturierte Daten:** Termine mit eigener Seite erhalten einen Eintrag in der Termin-Sitemap und passende Angaben für die Vorschau beim Teilen – verträglich mit Yoast SEO und Rank Math. Die Listen können schema.org/Event-Daten enthalten.
 - **Vollständiger Ort:** Der Ort steht als Anschrift mit Koordinaten, wo ChurchTools eine kennt – bei einem gebuchten Raum die Anschrift der Gemeinde, bei einem auswärtigen Termin dessen eigene.
 - **Passende Bildgrößen:** eigene Bildbreiten plus `srcset`, WebP beim Import, ein Bild je Terminserie statt je Termin.
 - **Keine Abrufe bei ChurchTools:** Bilder werden importiert statt nachgeladen; Besucher laden nichts von der ChurchTools-Domain.

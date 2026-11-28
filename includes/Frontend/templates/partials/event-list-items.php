@@ -81,10 +81,10 @@ if (!defined('ABSPATH')) {
                     <span class="ctp-events__color-dot" aria-hidden="true"></span>
                 <?php endif; ?>
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ClickTrigger builds its own escaped attributes internally (esc_url()/esc_attr()), same trust boundary as Icons:: below. ?>
-                <?php echo ClickTrigger::open($event, $args['click_behavior']); ?>
+                <?php echo ClickTrigger::open($event, $event['click_behavior'] ?? $args['click_behavior']); ?>
                 <?php echo esc_html($event['title']); ?>
                 <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- see above. ?>
-                <?php echo ClickTrigger::close($args['click_behavior']); ?>
+                <?php echo ClickTrigger::close($event['click_behavior'] ?? $args['click_behavior'], $event); ?>
                 <?php if (!empty($event['all_day'])) : ?>
                     <span class="ctp-events__badge">
                         <?php esc_html_e('Ganztägig', 'churchtools-plugin'); ?>
@@ -139,7 +139,7 @@ if (!defined('ABSPATH')) {
                 </span>
             <?php endif; ?>
         </span>
-        <?php if ($args['click_behavior'] === 'popup') : ?>
+        <?php if (($event['click_behavior'] ?? $args['click_behavior']) === 'popup') : ?>
             <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- detail_html is this same event's fields already individually escaped by partials/event-detail-content.php, just pre-rendered server-side (see EventListRenderer::withCalendarMeta()). ?>
             <template class="ctp-events__detail-template"><?php echo $event['detail_html']; ?></template>
         <?php endif; ?>

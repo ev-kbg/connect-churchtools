@@ -64,9 +64,9 @@ final class EventDetailPage
      * also vorher). „3" ist die Sitemap-Adresse aus 1.16.0, „4" die des
      * Abo-Feeds (Frontend\EventFeed) — ohne das Hochzählen antwortete sie auf
      * jeder bestehenden Installation mit 404, bis jemand die Permalinks von
-     * Hand speichert.
+     * Hand speichert. „5" ist die Gruppenseite (Frontend\GroupDetailPage).
      */
-    private const REWRITE_VERSION = '4';
+    private const REWRITE_VERSION = '5';
 
     /**
      * Der Termin, auf den die aufgerufene Adresse zeigt, sobald
@@ -91,6 +91,7 @@ final class EventDetailPage
     public static function registerRewriteRule(): void
     {
         add_rewrite_rule('^' . self::SLUG . '/([0-9]+)/?$', 'index.php?' . self::QUERY_VAR . '=$matches[1]', 'top');
+        GroupDetailPage::registerRewriteRule();
 
         $pageId = self::hostPageId();
         $pageUri = $pageId > 0 ? (string) get_page_uri($pageId) : '';
@@ -171,10 +172,15 @@ final class EventDetailPage
     /**
      * Die Adresse eines Termins. Mit Elternseite die sprechende, ohne sie die
      * bisherige ID-Adresse — und bei „Plain"-Permalinks in beiden Fällen die
-     * Query-String-Form, denn Rewrite-Regeln greifen dort gar nicht.
+     * Query-String-Form, denn Rewrite-Regeln greifen dort gar nicht. Leer für
+     * Termine eines Kalenders ohne eigene Terminseiten.
      */
     public static function urlForEvent(array $event): string
     {
+        if (!self::hasPage($event)) {
+            return '';
+        }
+
         $id = (int) ($event['id'] ?? 0);
         $pageId = self::hostPageId();
 
@@ -191,6 +197,25 @@ final class EventDetailPage
         }
 
         return trailingslashit((string) get_permalink($pageId)) . EventSlug::forEvent($event) . '/';
+    }
+
+    /**
+     * Woran Kalenderdatei und andere Anhängsel hängen: die Terminadresse, und
+     * ohne eigene Terminseite die ID-Adresse. Die beantwortet EventIcs auf
+     * `template_redirect` mit Priorität 9, also bevor maybeRenderDetail() sie
+     * als „nicht gefunden" abweist.
+     */
+    public static function fileUrl(array $event): string
+    {
+        $url = self::urlForEvent($event);
+
+        return $url !== '' ? $url : self::url((int) ($event['id'] ?? 0));
+    }
+
+    /** Ob der Kalender des Termins eigene Terminseiten hat (Reiter „Kalender"). */
+    public static function hasPage(array $event): bool
+    {
+        return Settings::calendarHasDetailPages((int) ($event['ct_calendar_id'] ?? 0));
     }
 
     /**
@@ -442,7 +467,7 @@ final class EventDetailPage
         // guessable sequential ID — the same privacy boundary every other
         // frontend surface (shortcode, filter, popup) already respects by only
         // ever querying enabled calendars in the first place.
-        if ($event === null || !self::isVisible($event)) {
+        if ($event === null || !self::isVisible($event) || !self::hasPage($event)) {
             self::send404();
             include get_query_template('404');
             exit;
@@ -557,7 +582,7 @@ final class EventDetailPage
 
         $candidates = (new EventRepository())->findOnDate($parsed['date'], $enabledIds);
         foreach ($candidates as $candidate) {
-            if (EventSlug::matchesTitle($candidate, $parsed['title']) && self::isVisible($candidate)) {
+            if (EventSlug::matchesTitle($candidate, $parsed['title']) && self::isVisible($candidate) && self::hasPage($candidate)) {
                 return $candidate;
             }
         }

@@ -54,8 +54,8 @@ if (!defined('ABSPATH')) {
                     <?php endif; ?>
                     <div class="ctp-events__content ctp-groups__feature-content">
                         <h3 class="ctp-events__title ctp-groups__feature-title">
-                            <?php // Ein Verweis und kein Knopf: Ohne JavaScript fuehrt er nach ChurchTools, wie der Button unten. ?>
-                            <a class="ctp-events__card-trigger" data-ctp-modal="1" href="<?php echo esc_url($group['url']); ?>">
+                            <?php // Ohne JavaScript führt der Verweis zur Gruppenseite oder nach ChurchTools. ?>
+                            <a class="ctp-events__card-trigger" data-ctp-modal="1" href="<?php echo esc_url($group['detail_url'] ?: $group['url']); ?>">
                                 <span id="<?php echo esc_attr($titleId); ?>"><?php echo esc_html($group['name']); ?></span>
                             </a>
                             <?php if ($group['places_label'] !== '') : ?>

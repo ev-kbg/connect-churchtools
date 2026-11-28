@@ -90,6 +90,24 @@ final class EventLinkTest extends TestCase
         $this->assertCount(0, $this->triggers($this->render($layout, 'none')));
     }
 
+    /** @dataProvider layoutProvider */
+    public function testPageModeFallsBackToPopupForAnEventWithoutItsOwnPage(string $layout): void
+    {
+        $events = $this->events();
+        $events[0]['detail_url'] = '';
+        $events[0]['click_behavior'] = 'popup';
+        $dom = $this->render($layout, 'page', $events);
+        $triggers = $this->triggers($dom);
+
+        $this->assertSame('button', $triggers[0]->tagName);
+        $this->assertSame('1', $triggers[0]->getAttribute('data-ctp-modal'));
+        $this->assertSame('a', $triggers[1]->tagName);
+        $this->assertSame('', $triggers[1]->getAttribute('data-ctp-modal'));
+        $xpath = new DOMXPath($dom);
+        $this->assertCount(1, $xpath->query('//template[contains(@class, "ctp-events__detail-template")]'));
+        $this->assertCount(1, $xpath->query('//dialog[contains(@class, "ctp-events__modal")]'));
+    }
+
     public function layoutProvider(): array
     {
         return array_combine(
@@ -122,9 +140,9 @@ final class EventLinkTest extends TestCase
      * Variablen, derselbe include (siehe PopupTemplateTest, das denselben Weg
      * für den <template>-Vertrag geht).
      */
-    private function render(string $layout, string $clickBehavior): DOMDocument
+    private function render(string $layout, string $clickBehavior, ?array $events = null): DOMDocument
     {
-        $events = $this->events();
+        $events ??= $this->events();
         $args = [
             'layout' => $layout,
             'columns' => 3,

@@ -35,7 +35,8 @@ final class Settings
              * Keyed by ChurchTools calendar ID:
              * [ 'name' => string, 'enabled' => bool, 'color' => '#rrggbb',
              *   'default_color' => '#rrggbb' (ChurchTools' own color, for the "reset" button, see Admin\SettingsPage::renderCalendarCard()),
-             *   'default_image_id' => int (attachment ID) ]
+             *   'default_image_id' => int (attachment ID),
+             *   'detail_pages' => bool (eigene Terminseiten, siehe calendarHasDetailPages()) ]
              */
             'calendars' => [],
             /**
@@ -164,6 +165,18 @@ final class Settings
         }
 
         return str_contains($instance, '.') ? "https://{$instance}" : "https://{$instance}.church.tools";
+    }
+
+    /**
+     * Ob Termine dieses Kalenders eine eigene Adresse haben. Nur ein
+     * ausdrückliches „nein" schaltet sie ab: Kalender aus der Zeit vor dieser
+     * Einstellung behalten ihre Terminseiten.
+     */
+    public static function calendarHasDetailPages(int $calendarId): bool
+    {
+        $calendar = self::get()['calendars'][$calendarId] ?? [];
+
+        return !is_array($calendar) || !array_key_exists('detail_pages', $calendar) || !empty($calendar['detail_pages']);
     }
 
     public static function getEnabledCalendarIds(): array

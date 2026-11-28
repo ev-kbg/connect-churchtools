@@ -45,15 +45,25 @@ final class ClickTrigger
             // der Adresse folgt, entscheidet sich erst im Browser. Die Angabe
             // wäre ohne JavaScript schlicht falsch, und der Dialog meldet sich
             // beim Öffnen ohnehin selbst — showModal() zieht den Fokus hinein.
+            $url = (string) ($event['detail_url'] ?? '');
+
+            if ($url === '') {
+                return '<button type="button" class="ctp-events__card-trigger" data-ctp-modal="1" aria-haspopup="dialog">';
+            }
+
             return '<a class="ctp-events__card-trigger" data-ctp-modal="1" href="'
-                . esc_url($event['detail_url']) . '">';
+                . esc_url($url) . '">';
         }
 
         return '';
     }
 
-    public static function close(string $clickBehavior): string
+    public static function close(string $clickBehavior, array $event = []): string
     {
+        if ($clickBehavior === 'popup' && array_key_exists('detail_url', $event) && $event['detail_url'] === '') {
+            return '</button>';
+        }
+
         return in_array($clickBehavior, ['page', 'popup'], true) ? '</a>' : '';
     }
 }

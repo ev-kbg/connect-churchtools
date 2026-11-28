@@ -629,6 +629,8 @@ final class EventListRenderer
             $event['image_srcset_full'] = $image['id'] > 0 ? CardImage::srcsetFor($image['id']) : '';
 
             $event['detail_url'] = EventDetailPage::urlForEvent($event);
+            // Ohne eigene Terminseite (Kalender-Einstellung) bleibt für „Eigene Seite" nur das Popup.
+            $event['click_behavior'] = $clickBehavior === 'page' && $event['detail_url'] === '' ? 'popup' : $clickBehavior;
             $event['external_url'] = self::resolveExternalUrl($event);
             $locationDataJson = is_string($event['location_data'] ?? null) ? $event['location_data'] : '';
             $locationData = json_decode($locationDataJson, true);
@@ -646,7 +648,7 @@ final class EventListRenderer
              */
             $event['series_count'] = $seriesCounts[(int) $event['ct_event_id']] ?? 1;
 
-            if ($clickBehavior === 'popup') {
+            if ($event['click_behavior'] === 'popup') {
                 $event['detail_html'] = $this->renderDetailPartial($event, $order, $shareEnabled, $icsEnabled, $subscribeEnabled, $liveLabel);
             }
         }

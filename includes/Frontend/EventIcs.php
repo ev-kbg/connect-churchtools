@@ -74,7 +74,7 @@ final class EventIcs
      */
     public static function urlForEvent(array $event): string
     {
-        $url = EventDetailPage::urlForEvent($event);
+        $url = EventDetailPage::fileUrl($event);
 
         return $url === '' ? '' : add_query_arg(self::QUERY_VAR, '1', $url);
     }
@@ -86,7 +86,7 @@ final class EventIcs
      */
     public static function urlForSeries(array $event): string
     {
-        $url = EventDetailPage::urlForEvent($event);
+        $url = EventDetailPage::fileUrl($event);
 
         return $url === '' ? '' : add_query_arg(self::QUERY_VAR, self::SERIES_VALUE, $url);
     }

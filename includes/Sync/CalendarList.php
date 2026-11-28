@@ -123,6 +123,7 @@ final class CalendarList
                 'color' => (string) ($existing[$id]['color'] ?? $remoteColor),
                 'default_color' => $remoteColor,
                 'default_image_id' => (int) ($existing[$id]['default_image_id'] ?? 0),
+                'detail_pages' => (bool) ($existing[$id]['detail_pages'] ?? true),
                 'is_public' => self::isPublic($calendar),
             ];
         }

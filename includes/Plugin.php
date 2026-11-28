@@ -21,6 +21,7 @@ use ChurchToolsPlugin\Frontend\EventFeed;
 use ChurchToolsPlugin\Frontend\EventIcs;
 use ChurchToolsPlugin\Frontend\EventSitemap;
 use ChurchToolsPlugin\Frontend\EventsEndpoint;
+use ChurchToolsPlugin\Frontend\GroupDetailPage;
 use ChurchToolsPlugin\Frontend\Shortcode;
 use ChurchToolsPlugin\Groups\GroupSync;
 use ChurchToolsPlugin\Integrations\WpBakeryIntegration;
@@ -72,6 +73,7 @@ final class Plugin
         (new WpBakeryIntegration())->register();
 
         EventDetailPage::registerHooks();
+        GroupDetailPage::registerHooks();
         EventSitemap::registerHooks();
         EventIcs::registerHooks();
         EventFeed::registerHooks();

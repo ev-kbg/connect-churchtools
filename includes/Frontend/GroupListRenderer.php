@@ -13,8 +13,8 @@ use ChurchToolsPlugin\Settings;
  * Gruppen als Kacheln, fuer [ctp_groups], den Block und das WPBakery-Element -
  * entweder alle Gruppen einer Homepage oder einzeln ausgewaehlte.
  *
- * Kein Paging und keine eigene Detailseite. Der Weg nach ChurchTools ist ein
- * sichtbarer Button „In ChurchTools ansehen".
+ * Kein Paging. Optional haben Gruppen eine eigene Detailseite; der Weg nach
+ * ChurchTools bleibt der sichtbare Button „In ChurchTools ansehen".
  *
  * Seit 1.31.0 auf Wunsch mit Gruppenfinder (`finder`: Knoepfe fuer
  * Kategorie, Wochentag und Zielgruppe) und Suchleiste (`search`), gefiltert
@@ -30,7 +30,7 @@ use ChurchToolsPlugin\Settings;
  * in einem Dialog auf *dieser* Website - genau das, was ein Klick auf eine
  * Terminkachel auch verspricht. Bis dahin war sie nicht klickbar (plan.md, G4),
  * weil die einzige moegliche Geste nach ChurchTools gefuehrt haette. Ohne
- * JavaScript fuehrt der Auslöser weiter dorthin, wie der Button.
+ * JavaScript fuehrt der Auslöser zur eigenen Gruppenseite oder nach ChurchTools.
  *
  * Zwei Darstellungen: `grid` (Raster mit Auszug) und `featured` (grosse
  * Kachel je Gruppe, Bild neben dem vollen Text) fuer wenige, hervorgehobene
@@ -115,6 +115,11 @@ final class GroupListRenderer
             $args['hidden_elements'],
             $args['layout'] === 'featured'
         );
+        $detailUrls = GroupDetailPage::urlsById();
+        foreach ($groups as &$group) {
+            $group['detail_url'] = $detailUrls[(int) $group['id']] ?? '';
+        }
+        unset($group);
 
         // Nur im Raster: Die hervorgehobene Ansicht ist fuer wenige Gruppen
         // gedacht, dort gibt es nichts zu suchen.

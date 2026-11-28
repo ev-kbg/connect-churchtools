@@ -44,7 +44,8 @@ final class GroupSettings
         return [
             /**
              * Nach ChurchTools-ID der Homepage:
-             * [ 'name' => string, 'hash' => string, 'enabled' => bool ]
+             * [ 'name' => string, 'hash' => string, 'enabled' => bool,
+             *   'detail_pages' => bool (eigene Gruppenseiten, siehe Frontend\GroupDetailPage) ]
              */
             'homepages' => [],
             'sync_interval' => self::DEFAULT_INTERVAL,
@@ -73,6 +74,7 @@ final class GroupSettings
                 'name' => is_string($homepage['name'] ?? null) ? $homepage['name'] : '',
                 'hash' => $homepage['hash'],
                 'enabled' => !empty($homepage['enabled']),
+                'detail_pages' => !empty($homepage['detail_pages']),
             ];
         }
 
@@ -118,7 +120,12 @@ final class GroupSettings
                     continue;
                 }
 
-                $homepages[$id]['enabled'] = !empty($input['homepages'][$id]['enabled']);
+                $row = (array) $input['homepages'][$id];
+                $homepages[$id]['enabled'] = !empty($row['enabled']);
+
+                if (array_key_exists('detail_pages', $row)) {
+                    $homepages[$id]['detail_pages'] = !empty($row['detail_pages']);
+                }
             }
         }
 
@@ -155,7 +162,7 @@ final class GroupSettings
     }
 
     /**
-     * @return array<int, array{name: string, hash: string, enabled: bool}>
+     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool}>
      */
     public static function enabledHomepages(?array $settings = null): array
     {
@@ -164,6 +171,19 @@ final class GroupSettings
         return array_filter(
             $settings['homepages'],
             static fn ($homepage): bool => is_array($homepage) && !empty($homepage['enabled'])
+        );
+    }
+
+    /**
+     * Die aktiven Homepages, deren Gruppen eine eigene Seite bekommen.
+     *
+     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool}>
+     */
+    public static function detailPageHomepages(?array $settings = null): array
+    {
+        return array_filter(
+            self::enabledHomepages($settings),
+            static fn (array $homepage): bool => !empty($homepage['detail_pages'])
         );
     }
 

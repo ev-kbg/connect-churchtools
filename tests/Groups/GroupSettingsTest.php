@@ -13,8 +13,8 @@ use RuntimeException;
 final class GroupSettingsTest extends TestCase
 {
     private const HOMEPAGES = [
-        9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => false],
-        6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true],
+        9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => false, 'detail_pages' => false],
+        6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false],
     ];
 
     protected function setUp(): void
@@ -34,8 +34,8 @@ final class GroupSettingsTest extends TestCase
         ]]);
 
         $this->assertSame([
-            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true],
-            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false],
+            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false],
+            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false],
         ], $saved['homepages']);
     }
 
@@ -57,6 +57,18 @@ final class GroupSettingsTest extends TestCase
 
         ctp_test_set_option(GroupSettings::OPTION_KEY, $saved);
         $this->assertFalse(GroupSettings::showCta());
+    }
+
+    public function testGroupPagesAreOptInAndSurviveOtherSettingsChanges(): void
+    {
+        $this->assertSame([], GroupSettings::detailPageHomepages());
+        $settings = GroupSettings::sanitize(['homepages' => [
+            6 => ['enabled' => '1', 'detail_pages' => '1'],
+        ]]);
+        ctp_test_set_option(GroupSettings::OPTION_KEY, $settings);
+        $this->assertArrayHasKey(6, GroupSettings::detailPageHomepages());
+        $this->assertTrue(GroupSettings::sanitize(['sync_interval' => 'weekly'])['homepages'][6]['detail_pages']);
+        $this->assertFalse(GroupSettings::sanitize(['homepages' => [6 => ['enabled' => '1', 'detail_pages' => '0']]])['homepages'][6]['detail_pages']);
     }
 
     public function testSavingOtherGroupSettingsPreservesCtaSetting(): void
@@ -125,7 +137,7 @@ final class GroupSettingsTest extends TestCase
 
         $settings = GroupSettings::get();
 
-        $this->assertSame([6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true]], $settings['homepages']);
+        $this->assertSame([6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false]], $settings['homepages']);
         $this->assertSame('daily', $settings['sync_interval']);
     }
 

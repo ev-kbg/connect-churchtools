@@ -925,6 +925,7 @@ final class SettingsPage
                 // with ChurchTools' own color on every "Kalender laden".
                 'default_color' => $existing[$id]['default_color'] ?? $existing[$id]['color'],
                 'default_image_id' => absint($row['default_image_id'] ?? 0),
+                'detail_pages' => !empty($row['detail_pages']),
                 // Ebenfalls kein Formularfeld: Das ist ChurchTools' Angabe,
                 // hier waere sie nur eine Meinung. mergeCalendars() haelt sie
                 // bei jedem „Kalender laden" aktuell.
@@ -1303,6 +1304,9 @@ final class SettingsPage
                 <p class="description">
                     <?php esc_html_e('Das Standardbild erscheint überall dort, wo ein Termin dieses Kalenders kein eigenes Bild mitbringt.', 'churchtools-plugin'); ?>
                 </p>
+                <p class="description">
+                    <?php esc_html_e('Ohne „Eigene Seite je Termin“ sind die Terminseiten nicht erreichbar und fehlen in der Sitemap. Bei Klickverhalten „Eigene Seite“ öffnet sich stattdessen das Popup.', 'churchtools-plugin'); ?>
+                </p>
             <?php endif; ?>
 
             </div>
@@ -1409,6 +1413,19 @@ final class SettingsPage
                 <button type="button" class="button-link ctp-image-remove" <?php echo $imageUrl ? '' : 'hidden'; ?>>
                     <?php esc_html_e('Entfernen', 'churchtools-plugin'); ?>
                 </button>
+            </div>
+
+            <div class="ctp-calendar-card__row">
+                <span class="ctp-calendar-card__row-label"><?php esc_html_e('Terminseiten', 'churchtools-plugin'); ?></span>
+                <label>
+                    <input
+                        type="checkbox"
+                        name="<?php echo esc_attr($fieldBase); ?>[detail_pages]"
+                        value="1"
+                        <?php checked(Settings::calendarHasDetailPages($id)); ?>
+                    />
+                    <?php esc_html_e('Eigene Seite je Termin', 'churchtools-plugin'); ?>
+                </label>
             </div>
 
             <div class="ctp-calendar-card__row ctp-calendar-card__row--shortcode">

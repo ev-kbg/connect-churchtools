@@ -46,12 +46,13 @@ final class RewriteRulesTest extends TestCase
         $regexes = array_column(ctp_test_rewrite_rules(), 'regex');
 
         $this->assertCount(
-            3,
+            4,
             $regexes,
             'Neue Route? Dann auch EventDetailPage::REWRITE_VERSION hochzählen, sonst 404 auf Bestandsseiten.'
         );
         $this->assertContains('^churchtools\-termine\-sitemap\.xml$', $regexes);
         $this->assertContains('^churchtools\-termine\.ics$', $regexes);
+        $this->assertContains('^churchtools-gruppe/([^/]+)/?$', $regexes);
     }
 
     /**
@@ -66,7 +67,7 @@ final class RewriteRulesTest extends TestCase
         $version = (new ReflectionClass(EventDetailPage::class))->getConstant('REWRITE_VERSION');
 
         $this->assertGreaterThanOrEqual(
-            4,
+            5,
             (int) $version,
             'Der Abo-Feed ist Version 4 des Regelsatzes.'
         );

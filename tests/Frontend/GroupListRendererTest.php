@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ChurchToolsPlugin\Tests\Frontend;
 
 use ChurchToolsPlugin\Frontend\GroupListRenderer;
+use ChurchToolsPlugin\Frontend\GroupDetailPage;
 use ChurchToolsPlugin\Groups\GroupSettings;
 use ChurchToolsPlugin\Groups\GroupSync;
 use PHPUnit\Framework\TestCase;
@@ -30,6 +31,38 @@ final class GroupListRendererTest extends TestCase
             'Ausgebucht – Warteliste',
             GroupListRenderer::placesLabel(['max_members' => 12, 'free_places' => 0, 'waitinglist' => true])
         );
+    }
+
+    public function testGroupPagesRespectHomepageSelectionAndResolveCollisions(): void
+    {
+        ctp_test_set_option('permalink_structure', '/%postname%/');
+        ctp_test_set_option(GroupSettings::OPTION_KEY, ['homepages' => [
+            9 => ['name' => 'Kleingruppen', 'hash' => 'A', 'enabled' => true, 'detail_pages' => true],
+            6 => ['name' => 'Andere', 'hash' => 'B', 'enabled' => true, 'detail_pages' => false],
+            3 => ['name' => 'Inaktiv', 'hash' => 'C', 'enabled' => false, 'detail_pages' => true],
+        ]]);
+        $first = array_merge($this->group(1, ''), ['name' => 'Treff']);
+        $second = array_merge($this->group(2, ''), ['name' => 'Treff']);
+        $third = array_merge($this->group(3, ''), ['name' => 'Treff-1']);
+        $onlyOther = array_merge($this->group(4, ''), ['name' => 'Andere Gruppe']);
+        ctp_test_set_option(GroupSync::DATA_OPTION, [
+            9 => ['groups' => [$first, $second, $third]],
+            6 => ['groups' => [$first, $onlyOther]],
+            3 => ['groups' => [$onlyOther]],
+        ]);
+
+        $urls = GroupDetailPage::urlsById();
+        $this->assertCount(3, $urls);
+        $this->assertCount(3, array_unique($urls));
+        $this->assertSame('https://beispiel.test/churchtools-gruppe/treff-1/', $urls[3]);
+        $this->assertSame(1, GroupDetailPage::findBySlug('treff-1-1')['id']);
+        $this->assertNull(GroupDetailPage::findBySlug('andere-gruppe'));
+
+        $list = (new GroupListRenderer())->render(['homepage' => 'Kleingruppen']);
+        $this->assertStringContainsString('data-ctp-modal="1" href="' . $urls[1] . '"', $list);
+        $page = GroupDetailPage::render($first, 'https://beispiel.test/gruppen/');
+        $this->assertStringContainsString('<h1 class="ctp-events__detail-title"', $page);
+        $this->assertStringContainsString('Treffpunkt: Foyer', $page);
     }
 
     public function testScheduleJoinsWhatIsThere(): void

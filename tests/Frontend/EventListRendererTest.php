@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ChurchToolsPlugin\Tests\Frontend;
 
 use ChurchToolsPlugin\Frontend\EventListRenderer;
+use ChurchToolsPlugin\Frontend\EventDetailPage;
+use ChurchToolsPlugin\Frontend\EventIcs;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
@@ -13,6 +15,32 @@ final class EventListRendererTest extends TestCase
     protected function setUp(): void
     {
         ctp_test_reset_options();
+    }
+
+    public function testCalendarPageSettingPreservesPopupAndIcs(): void
+    {
+        ctp_test_set_option('permalink_structure', '/%postname%/');
+        ctp_test_set_option('date_format', 'j. F Y');
+        ctp_test_set_option('time_format', 'H:i');
+        ctp_test_set_option('ctp_settings', ['calendars' => [
+            7 => ['enabled' => true],
+            8 => ['enabled' => true, 'detail_pages' => false],
+        ]]);
+        $event = [
+            'id' => 42, 'ct_event_id' => 23, 'ct_calendar_id' => 8,
+            'title' => 'Treffen', 'subtitle' => '', 'description' => 'Beschreibung',
+            'start_date' => '2026-09-06 10:30:00', 'end_date' => '2026-09-06 12:00:00',
+            'all_day' => 0, 'location' => '', 'image_url' => '', 'attachment_id' => 0,
+        ];
+        $method = new ReflectionMethod(EventListRenderer::class, 'withCalendarMeta');
+        $rendered = $method->invoke(new EventListRenderer(), [$event], 'page', [])[0];
+
+        $this->assertSame('', $rendered['detail_url']);
+        $this->assertSame('popup', $rendered['click_behavior']);
+        $this->assertStringContainsString('Beschreibung', $rendered['detail_html']);
+        $this->assertSame('https://beispiel.test/churchtools-termin/42/?ctp_ics=1', EventIcs::urlForEvent($event));
+        $this->assertFalse(EventDetailPage::hasPage($event));
+        $this->assertTrue(EventDetailPage::hasPage(array_merge($event, ['ct_calendar_id' => 7])));
     }
 
     /**

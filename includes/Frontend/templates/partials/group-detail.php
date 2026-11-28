@@ -23,6 +23,7 @@ if (!defined('ABSPATH')) {
 
 $ctpCardTitleId = $titleId;
 $titleId = $titleId . '-detail';
+$ctpGroupPage = ($detailContext ?? '') === 'page';
 ?>
 <div class="ctp-events__detail ctp-groups__detail<?php echo $group['image_src'] === '' ? ' ctp-events__detail--no-media' : ''; ?>">
     <?php if ($group['image_src'] !== '') : ?>
@@ -42,13 +43,24 @@ $titleId = $titleId . '-detail';
             </div>
         </div>
     <?php endif; ?>
+    <?php if ($ctpGroupPage) : ?>
+        <div class="ctp-events__detail-text">
+    <?php endif; ?>
     <div class="ctp-events__detail-heading">
-        <h2 class="ctp-events__detail-title" id="<?php echo esc_attr($titleId); ?>">
+        <?php if ($ctpGroupPage) : ?>
+            <h1 class="ctp-events__detail-title" id="<?php echo esc_attr($titleId); ?>">
+        <?php else : ?>
+            <h2 class="ctp-events__detail-title" id="<?php echo esc_attr($titleId); ?>">
+        <?php endif; ?>
             <?php echo esc_html($group['name']); ?>
             <?php if ($group['places_label'] !== '') : ?>
                 <span class="ctp-events__badge"><?php echo esc_html($group['places_label']); ?></span>
             <?php endif; ?>
-        </h2>
+        <?php if ($ctpGroupPage) : ?>
+            </h1>
+        <?php else : ?>
+            </h2>
+        <?php endif; ?>
     </div>
     <?php if ($group['schedule'] !== '') : ?>
         <p class="ctp-events__meta-item ctp-events__meta-item--time">
@@ -91,6 +103,9 @@ $titleId = $titleId . '-detail';
                 <?php echo esc_html($group['location_label']); ?>
             <?php endif; ?>
         </p>
+    <?php endif; ?>
+    <?php if ($ctpGroupPage) : ?>
+        </div>
     <?php endif; ?>
     <?php if ($group['description_html'] !== '') : ?>
         <div class="ctp-events__detail-description">

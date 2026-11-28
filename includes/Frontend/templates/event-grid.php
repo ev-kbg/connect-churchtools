@@ -38,7 +38,8 @@ if (!defined('ABSPATH')) {
             <?php require CTP_PLUGIN_DIR . 'includes/Frontend/templates/partials/load-more.php'; ?>
         <?php endif; ?>
     <?php endif; ?>
-    <?php if ($args['click_behavior'] === 'popup') : ?>
+    <?php // Auch bei „Eigene Seite“: Termine aus Kalendern ohne eigene Terminseiten öffnen dort das Popup. ?>
+    <?php if ($args['click_behavior'] !== 'none') : ?>
         <?php require CTP_PLUGIN_DIR . 'includes/Frontend/templates/partials/modal.php'; ?>
     <?php endif; ?>
 </div>

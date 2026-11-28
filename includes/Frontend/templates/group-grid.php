@@ -73,11 +73,9 @@ if (!defined('ABSPATH')) {
                         <div class="ctp-events__content">
                             <span class="ctp-events__title">
                                 <?php
-                                // Auslöser des Popups ueber die ganze Kachel (wie ClickTrigger bei
-                                // den Terminen). Ein Verweis und kein Knopf: Ohne JavaScript fuehrt er
-                                // nach ChurchTools, wie der Button unten.
+                                // Ohne JavaScript führt der Verweis zur Gruppenseite oder nach ChurchTools.
                                 ?>
-                                <a class="ctp-events__card-trigger" data-ctp-modal="1" href="<?php echo esc_url($group['url']); ?>">
+                                <a class="ctp-events__card-trigger" data-ctp-modal="1" href="<?php echo esc_url($group['detail_url'] ?: $group['url']); ?>">
                                     <span id="<?php echo esc_attr($titleId); ?>"><?php echo esc_html($group['name']); ?></span>
                                 </a>
                                 <?php if ($group['places_label'] !== '') : ?>

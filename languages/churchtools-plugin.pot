@@ -14,6 +14,31 @@ msgstr ""
 "Language: \n"
 "X-Domain: churchtools-plugin\n"
 
+#: includes/Admin/SettingsPage.php
+msgid "Terminseiten"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php
+msgid "Eigene Seite je Termin"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php
+msgid "Ohne „Eigene Seite je Termin“ sind die Terminseiten nicht erreichbar und fehlen in der Sitemap. Bei Klickverhalten „Eigene Seite“ öffnet sich stattdessen das Popup."
+msgstr ""
+
+#: includes/Admin/GroupsTab.php
+msgid "Eigene Seiten"
+msgstr ""
+
+#. translators: %s: name of the group homepage
+#: includes/Admin/GroupsTab.php
+msgid "Eigene Seiten für die Gruppen von „%s“"
+msgstr ""
+
+#: includes/Admin/GroupsTab.php
+msgid "„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet weiterhin das Popup; die Seite ist für geteilte Links und Suchmaschinen da."
+msgstr ""
+
 #: \blocks\event-list\index.js:44
 msgid "#%d (unbekannt)"
 msgstr ""
