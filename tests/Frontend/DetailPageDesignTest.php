@@ -99,6 +99,20 @@ final class DetailPageDesignTest extends TestCase
         $this->assertStringContainsString('.ctp-events--detail.ctp-events--hosted', $css);
     }
 
+    public function testGroupImageFrameWidthIsLimitedToThePopup(): void
+    {
+        $css = (string) file_get_contents(CTP_PLUGIN_DIR . 'assets/css/frontend.css');
+
+        $this->assertMatchesRegularExpression(
+            '/\.ctp-events__modal\s+\.ctp-groups__detail\s+\.ctp-events__detail-media-frame\s*\{[^}]*width\s*:/s',
+            $css
+        );
+        $this->assertDoesNotMatchRegularExpression(
+            '/^\s*\.ctp-groups__detail\s+\.ctp-events__detail-media-frame\s*\{[^}]*width\s*:/m',
+            $css
+        );
+    }
+
     /**
      * Rendert event-detail.php so, wie EventListRenderer::renderDetail() es
      * einbindet — dieselben Variablen, dasselbe include. Der Renderer selbst

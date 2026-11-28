@@ -5,6 +5,12 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.22] - 2026-11-28
+
+### Fixed
+
+- **Bildrahmen auf Gruppen-Einzelseiten.** Der Rahmen folgt der tatsächlichen Bildgröße, statt über das Bild hinauszuragen. Das Gruppen-Popup bleibt unverändert.
+
 ## [1.38.0-kbg.21] - 2026-11-28
 
 ### Fixed
