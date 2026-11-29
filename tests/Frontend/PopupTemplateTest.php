@@ -156,6 +156,18 @@ final class PopupTemplateTest extends TestCase
         $this->assertStringNotContainsString('**', $excerpts[0]->textContent);
     }
 
+    /** Ein gezeichnetes Kreuz statt „×": Die Beschriftung fuer Screenreader traegt allein aria-label. */
+    public function testTheCloseButtonShowsADrawnCrossAndKeepsItsLabel(): void
+    {
+        $dom = $this->render('list', 'popup');
+        $buttons = $this->query($dom, '//dialog//button[contains(@class, "ctp-events__modal-close")]');
+
+        $this->assertCount(1, $buttons);
+        $this->assertSame('Schließen', $buttons[0]->getAttribute('aria-label'));
+        $this->assertCount(1, $this->query($dom, './/*[local-name()="svg"][@aria-hidden="true"]', $buttons[0]));
+        $this->assertSame('', trim($buttons[0]->textContent));
+    }
+
     /**
      * Zwei Zusagen an dieselbe Regel, und die zweite hat die erste schon einmal
      * gebrochen.

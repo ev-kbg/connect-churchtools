@@ -4,7 +4,7 @@ Tags: churchtools, calendar, events, sync
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.38.0-kbg.23
+Stable tag: 1.38.0-kbg.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -565,6 +565,12 @@ Behebt mehrere Fehler rund um Antworten der ChurchTools-API, die als „nichts v
 Release-Kandidat vor 1.0.0. Enthält einen Fix, der den Button „Kalender von ChurchTools laden“ wieder funktionsfähig macht, und stellt den WP-Cron-Termin erstmals tatsächlich auf das im Tab „Synchronisation“ gewählte Intervall um. Nach dem Update einmal die Plugin-Seite im Backend aufrufen, damit der Zeitplan korrigiert wird.
 
 == Changelog ==
+
+= 1.38.0-kbg.24 =
+
+* Neu: iFrame-Seiten unter „Einstellungen → iFrame“. Termine, Gruppen und Beiträge lassen sich ohne Kopf- und Fußbereich des Themes per iFrame auf anderen Websites einbinden. Ein eingebauter iFrame-Resizer passt die Höhe an und öffnet Popups im sichtbaren Bereich; erlaubte Websites und Schriftart sind einstellbar.
+* Verbessert: Der Schließen-Button der Popups ist ein gezeichnetes Kreuz auf einer runden, leicht durchscheinenden Fläche und nimmt beim Überfahren die Buttonfarbe des Designs an.
+* Verbessert: Auf dem Smartphone stehen alle Filterknöpfe von Eventfinder und Gruppenfinder sichtbar untereinander, statt in einer seitlich verschiebbaren Leiste.
 
 = 1.38.0-kbg.23 =
 

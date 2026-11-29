@@ -15,11 +15,16 @@
  * way, so the trap is unaffected.
  */
 
+use ChurchToolsPlugin\Frontend\Icons;
+
 if (!defined('ABSPATH')) {
     exit;
 }
 ?>
 <dialog class="ctp-events__modal">
-    <button type="button" class="ctp-events__modal-close" aria-label="<?php esc_attr_e('Schließen', 'churchtools-plugin'); ?>">&times;</button>
+    <button type="button" class="ctp-events__modal-close" aria-label="<?php esc_attr_e('Schließen', 'churchtools-plugin'); ?>">
+        <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons:: returns fixed SVG markup without request input. ?>
+        <?php echo Icons::close(); ?>
+    </button>
     <div class="ctp-events__modal-body" tabindex="-1" autofocus></div>
 </dialog>

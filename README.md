@@ -27,6 +27,7 @@ Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf 
 - **„Jetzt“ an laufenden Terminen:** Ein Termin, der gerade stattfindet, trägt ein Kennzeichen neben seinem Namen. Das Wort ist frei wählbar und lässt sich abschalten.
 - **Gruppen statt iframe:** die Gruppen einer Gruppen-Homepage in derselben Optik, mit Treffpunkten, freien Plätzen und Gruppenfinder.
 - **Beiträge als Neuigkeiten:** die Beiträge öffentlicher Gruppen als Kacheln, mit Bild und ganzem Text im Popup – nur, wenn man sie einschaltet.
+- **Auf anderen Websites per iFrame:** eigene iFrame-Seiten ohne Kopf- und Fußbereich des Theme, mit eingebautem iFrame-Resizer – die Höhe passt sich dem Inhalt an, Popups öffnen im sichtbaren Bereich.
 - **Gut für Suchmaschinen:** eigene Adresse je Termin, strukturierte Daten und Sitemap, verträglich mit Yoast SEO und Rank Math.
 - **Datensparsam:** Bilder werden importiert, Besucher laden nichts von der ChurchTools-Domain. Die Teilen-Knöpfe kommen ohne Skript von Drittanbietern und ohne Zählpixel aus.
 - **Updates** wie bei jedem anderen Plugin über die WordPress-Plugin-Übersicht.

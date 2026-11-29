@@ -64,9 +64,10 @@ final class EventDetailPage
      * also vorher). „3" ist die Sitemap-Adresse aus 1.16.0, „4" die des
      * Abo-Feeds (Frontend\EventFeed) — ohne das Hochzählen antwortete sie auf
      * jeder bestehenden Installation mit 404, bis jemand die Permalinks von
-     * Hand speichert. „5" ist die Gruppenseite (Frontend\GroupDetailPage).
+     * Hand speichert. „5" ist die Gruppenseite (Frontend\GroupDetailPage),
+     * „7" die iFrame-Seiten (Frontend\EmbedPage).
      */
-    private const REWRITE_VERSION = '6';
+    private const REWRITE_VERSION = '7';
 
     /**
      * Der Termin, auf den die aufgerufene Adresse zeigt, sobald

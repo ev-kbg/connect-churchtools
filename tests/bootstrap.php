@@ -26,6 +26,13 @@ define('AUTH_KEY', 'phpunit-test-auth-key-do-not-use-in-production');
 // Das Plugin-Verzeichnis - SettingsPage::changelogReleases() liest die
 // mitgelieferte CHANGELOG.md darueber ein (siehe ChangelogParserTest).
 define('CTP_PLUGIN_DIR', dirname(__DIR__) . '/');
+define('CTP_PLUGIN_URL', 'https://beispiel.test/wp-content/plugins/churchtools-plugin/');
+
+/** So weit EmbedSettings es braucht: Skripte fallen heraus, Text und Shortcodes bleiben. */
+function wp_kses_post(string $data): string
+{
+    return (string) preg_replace('#<script\b[^>]*>.*?</script>#is', '', $data);
+}
 
 /**
  * In-memory stand-in for the options table, only as deep as Settings::get()

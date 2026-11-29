@@ -1,0 +1,43 @@
+/* iFrame-Seiten (Frontend\EmbedPage): kein Theme, also die Grundlagen selbst. */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.ctp-embed {
+    color: #1d2327;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* flow-root haelt die Raender der Kinder in der gemessenen Hoehe; das Polster laesst Schatten und Anheben der Kacheln sichtbar. */
+.ctp-embed__content {
+    display: flow-root;
+    padding: 0.5rem;
+}
+
+.ctp-embed img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Die Elternseite steuert die Hoehe (assets/js/embed-parent.js) - dann soll der iFrame nicht mehr selbst scrollen. */
+.ctp-embed--sized,
+.ctp-embed--sized body {
+    overflow: hidden;
+}
+
+/*
+ * Im hohen iFrame waere die Mitte des Dokuments oft ausserhalb des Bildschirms.
+ * embed.js setzt den sichtbaren Ausschnitt, den die Elternseite meldet.
+ */
+.ctp-embed .ctp-events__modal[open] {
+    position: fixed;
+    inset: calc(var(--ctp-embed-top, 0px) + 1rem) 0 auto;
+    margin: 0 auto;
+    max-height: calc(var(--ctp-embed-height, 100vh) - 2rem);
+}

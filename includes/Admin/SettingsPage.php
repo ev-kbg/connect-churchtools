@@ -137,7 +137,7 @@ final class SettingsPage
         // Ohne Auswahl-Reiter: Was oeffentlich ist, entscheidet ChurchTools,
         // der Schalter steht unter „Synchronisation" (siehe PostsTab).
         'posts' => ['post_list', 'post_sync', 'post_embed'],
-        'settings' => ['connection', 'design', 'updates', 'log'],
+        'settings' => ['connection', 'design', 'iframe', 'updates', 'log'],
     ];
 
     /**
@@ -175,7 +175,7 @@ final class SettingsPage
             ],
             'settings' => [
                 'icon' => 'admin-settings',
-                'tagline' => __('Verbindung, Design und Updates – gilt für Events, Gruppen und Beiträge.', 'churchtools-plugin'),
+                'tagline' => __('Verbindung, Design, iFrame-Einbettung und Updates – gilt für Events, Gruppen und Beiträge.', 'churchtools-plugin'),
             ],
         ];
 
@@ -284,6 +284,7 @@ final class SettingsPage
             'sync' => __('Synchronisation', 'churchtools-plugin'),
             'design' => __('Design', 'churchtools-plugin'),
             'embed' => __('Einbinden', 'churchtools-plugin'),
+            'iframe' => __('iFrame', 'churchtools-plugin'),
             // „Terminliste" statt „Events": Der Bereich heisst seit 2026-09-14
             // selbst „Events", ein gleichnamiger Reiter darin sagte nicht, was
             // er zeigt.
@@ -362,6 +363,7 @@ final class SettingsPage
             'sync' => 'update',
             'design' => 'admin-appearance',
             'embed' => 'editor-code',
+            'iframe' => 'embed-generic',
             'events' => 'list-view',
             'updates' => 'cloud-upload',
             // media-text statt list-view (schon an "events"/"group_list"
@@ -2375,7 +2377,7 @@ final class SettingsPage
                         id="ctp-design-preview-close"
                         aria-hidden="true"
                         <?php echo $clickBehavior === 'popup' ? '' : 'hidden'; ?>
-                    >&times;</span>
+                    ><?php echo Icons::close(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG markup. ?></span>
                     <span
                         class="ctp-events__back ctp-button ctp-design-preview-chrome"
                         id="ctp-design-preview-back"
@@ -4532,6 +4534,8 @@ final class SettingsPage
                 <?php PostsTab::renderEmbed(); ?>
             <?php elseif ($tab === 'updates') : ?>
                 <?php $this->renderUpdatesTab(); ?>
+            <?php elseif ($tab === 'iframe') : ?>
+                <?php EmbedTab::render(); ?>
             <?php elseif ($tab === 'log') : ?>
                 <?php $this->renderLogTab(); ?>
             <?php elseif ($tab === 'design') : ?>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ChurchToolsPlugin;
 
+use ChurchToolsPlugin\Admin\EmbedTab;
 use ChurchToolsPlugin\Admin\GroupsTab;
 use ChurchToolsPlugin\Admin\PostsTab;
 use ChurchToolsPlugin\Admin\MajorVersionNotice;
@@ -16,6 +17,7 @@ use ChurchToolsPlugin\Blocks\PostListBlock;
 use ChurchToolsPlugin\Db\Installer;
 use ChurchToolsPlugin\Frontend\Assets;
 use ChurchToolsPlugin\Frontend\CardImage;
+use ChurchToolsPlugin\Frontend\EmbedPage;
 use ChurchToolsPlugin\Frontend\EventDetailPage;
 use ChurchToolsPlugin\Frontend\EventFeed;
 use ChurchToolsPlugin\Frontend\EventIcs;
@@ -60,6 +62,7 @@ final class Plugin
             (new SettingsPage())->register();
             (new GroupsTab())->register();
             (new PostsTab())->register();
+            (new EmbedTab())->register();
             (new SyncHealthNotice())->register();
             (new PrivacyPolicy())->register();
             (new MajorVersionNotice())->register();
@@ -79,6 +82,7 @@ final class Plugin
         EventSitemap::registerHooks();
         EventIcs::registerHooks();
         EventFeed::registerHooks();
+        EmbedPage::registerHooks();
         CardImage::registerHooks();
         SyncEngine::registerHooks();
         GroupSync::registerHooks();

@@ -5,6 +5,17 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.24] - 2026-11-29
+
+### Added
+
+- **iFrame-Seiten.** Unter *Einstellungen → iFrame* entstehen Seiten unter `/churchtools-embed/<adresse>/`, die nur die Shortcodes `[ctp_events]`, `[ctp_groups]` und `[ctp_posts]` zeigen – ohne Theme, für den Einsatz per iFrame auf anderen Websites. Der Einbettungscode bringt einen eigenen iFrame-Resizer mit (`assets/js/embed-parent.js`): Die Höhe folgt dem Inhalt, Popups öffnen im sichtbaren Teil des iFrames. Erlaubte Websites (`Content-Security-Policy: frame-ancestors`) und Schriftart sind einstellbar; Links öffnen in einem neuen Tab.
+
+### Changed
+
+- **Schließen-Button der Popups.** Gezeichnetes Kreuz statt Textzeichen, runde, leicht durchscheinende Fläche; beim Überfahren die kräftige Buttonfarbe des Designs, ohne Animation bei „Bewegung reduzieren“.
+- **Filterknöpfe auf dem Smartphone.** Bis 767 px Breite brechen die Reihen von Eventfinder und Gruppenfinder immer um, statt in den Schiebemodus zu wechseln, und sind etwas kompakter.
+
 ## [1.38.0-kbg.23] - 2026-11-29
 
 ### Fixed

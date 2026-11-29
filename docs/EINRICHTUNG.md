@@ -11,7 +11,7 @@ Nach der Aktivierung erscheint im linken WordPress-Menü **ChurchTools** mit vie
 | **Übersicht** | Zustand von Events und Gruppen: letzter Abgleich, Anzahl, Fehler im Klartext |
 | **Events** | Terminliste, Kalender, Räume, Synchronisation, Einbinden |
 | **Gruppen** | Gruppenliste, Homepages, Synchronisation, Einbinden |
-| **Einstellungen** | Verbindung, Design, Updates, Protokoll |
+| **Einstellungen** | Verbindung, Design, iFrame, Updates, Protokoll |
 
 ## Schritt für Schritt
 
@@ -66,6 +66,19 @@ Mehr zu den Adressen: [Termine anzeigen → Adressen der Terminseiten](TERMINE.m
 ### 8. Beiträge zeigen (optional)
 
 *ChurchTools → Beiträge → Synchronisation*: **Beiträge öffentlicher Gruppen aus ChurchTools übernehmen** anhaken und speichern. Übernommen werden nur Beiträge öffentlicher Gruppen, die dort für alle sichtbar sind, die die Gruppe sehen. Standardmäßig wird stündlich abgeglichen, ebenfalls unabhängig von den Terminen. Weiter geht es unter [Beiträge anzeigen](BEITRAEGE.md).
+
+### 9. Auf anderen Websites einbetten (optional)
+
+*ChurchTools → Einstellungen → iFrame*: Eine iFrame-Seite bekommt einen Titel, eine Adresse und als Inhalt einen oder mehrere Shortcodes, etwa `[ctp_events layout="grid" columns="3" finder="1"]`. Nach dem Speichern liegt sie unter `/churchtools-embed/<adresse>/` – ohne Kopf, Menü und Fußzeile des Theme, mit derselben Gestaltung aus *Design*.
+
+Darunter steht der **Einbettungscode** zum Kopieren: ein `<iframe>` und ein kleines Skript, das die Höhe des iFrames laufend an den Inhalt anpasst und Popups im gerade sichtbaren Teil öffnet. Das Skript braucht es nur einmal pro Seite, auch bei mehreren iFrames. Fehlt es, bleibt der iFrame 800 Pixel hoch und scrollt selbst.
+
+- Ausgeführt werden nur `[ctp_events]`, `[ctp_groups]` und `[ctp_posts]`; andere Shortcodes bleiben als Text stehen.
+- Links zu Terminseiten, Karten und ChurchTools öffnen in einem neuen Tab, nicht im iFrame.
+- **Schriftart**: Ein iFrame erbt die Schrift der einbettenden Website nicht. Wer dieselbe will, trägt dort dieselbe Schriftliste ein.
+- **Erlaubte Websites**: Leer darf jede Website einbetten. Mit Einträgen (eine Adresse pro Zeile, etwa `https://www.example.org`) nur diese – über den Header `Content-Security-Policy: frame-ancestors`.
+
+Setzt der Server selbst `X-Frame-Options` (manche Hoster tun das in der Serverkonfiguration), lässt sich keine Seite einbetten, bis die Einstellung dort angepasst ist.
 
 ## Wenn etwas nicht läuft
 

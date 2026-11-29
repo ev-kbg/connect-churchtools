@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ChurchToolsPlugin\Tests\Frontend;
 
+use ChurchToolsPlugin\Frontend\EmbedPage;
 use ChurchToolsPlugin\Frontend\EventDetailPage;
 use ChurchToolsPlugin\Frontend\EventFeed;
 use ChurchToolsPlugin\Frontend\EventSitemap;
@@ -43,12 +44,13 @@ final class RewriteRulesTest extends TestCase
         EventSitemap::registerRewriteRule();
         GroupSitemap::registerRewriteRule();
         EventFeed::registerRewriteRule();
+        EmbedPage::registerRewriteRule();
         EventDetailPage::registerRewriteRule();
 
         $regexes = array_column(ctp_test_rewrite_rules(), 'regex');
 
         $this->assertCount(
-            5,
+            6,
             $regexes,
             'Neue Route? Dann auch EventDetailPage::REWRITE_VERSION hochzählen, sonst 404 auf Bestandsseiten.'
         );
@@ -56,6 +58,7 @@ final class RewriteRulesTest extends TestCase
         $this->assertContains('^churchtools\-gruppen\-sitemap\.xml$', $regexes);
         $this->assertContains('^churchtools\-termine\.ics$', $regexes);
         $this->assertContains('^churchtools-gruppe/([^/]+)/?$', $regexes);
+        $this->assertContains('^churchtools-embed/([a-z0-9-]+)/?$', $regexes);
     }
 
     /**
@@ -70,9 +73,9 @@ final class RewriteRulesTest extends TestCase
         $version = (new ReflectionClass(EventDetailPage::class))->getConstant('REWRITE_VERSION');
 
         $this->assertGreaterThanOrEqual(
-            6,
+            7,
             (int) $version,
-            'Der Abo-Feed ist Version 4 des Regelsatzes.'
+            'Die iFrame-Seiten sind Version 7 des Regelsatzes.'
         );
     }
 
@@ -86,6 +89,7 @@ final class RewriteRulesTest extends TestCase
     {
         EventSitemap::registerRewriteRule();
         EventFeed::registerRewriteRule();
+        EmbedPage::registerRewriteRule();
 
         foreach (ctp_test_rewrite_rules() as $rule) {
             $this->assertSame('top', $rule['after'], $rule['regex']);

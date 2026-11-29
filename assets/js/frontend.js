@@ -976,6 +976,9 @@
 	 */
 	var ZIEL_LETZTE_ZEILE = 3;
 
+	// Auf dem Smartphone bricht jede Reihe um, statt zu schieben - alle Filter sichtbar (Nutzerwunsch 2026-11-29).
+	var PHONE = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
 	function finderRows(group) {
 		var tops = [];
 
@@ -1044,7 +1047,7 @@
 				return;
 			}
 
-			if (finderRows(group).length >= 3) {
+			if (!(PHONE && PHONE.matches) && finderRows(group).length >= 3) {
 				strip.classList.add('ctp-events__finder-strip--scroll');
 
 				return;

@@ -101,4 +101,12 @@ final class Icons
             . '<path d="M14 4h6v6"></path><line x1="20" y1="4" x2="11" y2="13"></line>'
             . '<path d="M18 14v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V7.5A1.5 1.5 0 0 1 5.5 6H10"></path></svg>';
     }
+
+    /** Ein gezeichnetes Kreuz statt des Zeichens „×", das je nach Schrift verrutscht. */
+    public static function close(): string
+    {
+        return '<svg class="ctp-events__modal-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            . 'stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false">'
+            . '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>';
+    }
 }
