@@ -5,6 +5,19 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.23] - 2026-11-29
+
+### Fixed
+
+- **Shortcodes außerhalb des Seiteninhalts.** Steht ein Shortcode in einem Avada-Code-Block, einem Widget oder einer Theme-Vorlage, lädt das Plugin Stylesheet und Skript beim Ausgeben nach. Bisher erschienen solche Listen ungestaltet und ohne Popup.
+- **Frontend-Skript nur einmal.** Blöcke und Shortcodes teilen sich dieselben Asset-Handles; ein Schutz im Skript verhindert eine doppelte Initialisierung. Vorher konnte „Weitere Termine laden“ auf gemischten Seiten Termine doppelt anhängen.
+
+### Changed
+
+- **Bilddownload begrenzt.** Ein einzelnes Bild darf beim Abgleich höchstens 60 Sekunden laden statt 300, damit ein Lauf nicht länger dauert, als die Sync-Sperre gilt.
+- **Bilder und Bewegung.** Kachelbilder tragen `decoding="async"`; der Bildzoom beim Überfahren entfällt bei „Bewegung reduzieren“.
+- **Zeilenenden.** `.gitattributes` legt LF für alle Textdateien fest.
+
 ## [1.38.0-kbg.22] - 2026-11-28
 
 ### Fixed

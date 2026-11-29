@@ -1,0 +1,11 @@
+# LF everywhere, independent of core.autocrlf: PHPCS (Generic.Files.LineEndings)
+# and bin/make-update-json.php both expect Unix line endings.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.mo binary

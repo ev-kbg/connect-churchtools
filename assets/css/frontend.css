@@ -1377,7 +1377,12 @@
     height: 100%;
     object-fit: cover;
     transform: scale(1);
-    transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ctp-events__media img {
+        transition: transform 0.3s ease;
+    }
 }
 
 .ctp-events__card--clickable:hover .ctp-events__media img {

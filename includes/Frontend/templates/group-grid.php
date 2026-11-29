@@ -66,6 +66,7 @@ if (!defined('ABSPATH')) {
                                     <?php endif; ?>
                                     alt=""
                                     loading="lazy"
+                                    decoding="async"
                                 />
                                 <?php endif; ?>
                             </div>

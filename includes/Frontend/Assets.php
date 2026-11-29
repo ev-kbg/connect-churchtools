@@ -6,8 +6,9 @@ namespace ChurchToolsPlugin\Frontend;
 
 final class Assets
 {
-    private const STYLE_HANDLE = 'ctp-frontend';
-    private const SCRIPT_HANDLE = 'ctp-frontend-filter';
+    /** Also referenced by each blocks/<name>/block.json, so blocks and shortcodes share one copy per page. */
+    public const STYLE_HANDLE = 'ctp-frontend';
+    public const SCRIPT_HANDLE = 'ctp-frontend-filter';
 
     /**
      * Jeder Shortcode, den Shortcode::register() anmeldet. Beim Bau der
@@ -20,46 +21,72 @@ final class Assets
 
     public function register(): void
     {
+        // Before the blocks register on init (10): block.json names these handles.
+        add_action('init', [self::class, 'registerHandles'], 5);
         add_action('wp_enqueue_scripts', [$this, 'maybeEnqueue']);
+        add_filter('do_shortcode_tag', [$this, 'enqueueForRenderedShortcode'], 10, 2);
+    }
+
+    public static function registerHandles(): void
+    {
+        wp_register_style(self::STYLE_HANDLE, CTP_PLUGIN_URL . 'assets/css/frontend.css', [], CTP_VERSION);
+        wp_register_script(self::SCRIPT_HANDLE, CTP_PLUGIN_URL . 'assets/js/frontend.js', [], CTP_VERSION, true);
     }
 
     /**
      * Only needed for the shortcode/WPBakery path — the Gutenberg block gets the
      * same frontend.css/frontend.js automatically, in both the block editor
      * (powering the ServerSideRender live preview, see index.js) and the front end,
-     * via block.json's own "style"/"script" fields. Those are registered at block
-     * registration time, which sidesteps a timing problem this class used to hit
+     * via block.json's "style"/"script" fields, which name the handles
+     * registerHandles() registers. WordPress enqueues them itself at the correct
+     * point, which sidesteps a timing problem this class used to hit
      * when it tried to enqueue the stylesheet for the editor manually: styles
      * enqueued from an enqueue_block_editor_assets callback can land after
      * admin_print_styles() already ran, in which case the <link> silently never
      * gets printed — WordPress has no "flush late styles" fallback for wp-admin the
-     * way it does for footer scripts. block.json-declared assets don't have that
-     * problem since WordPress enqueues them itself at the correct point.
+     * way it does for footer scripts.
      *
-     * Has to decide *before* wp_head() whether the current request needs the
-     * stylesheet — a style enqueued later (e.g. from inside
-     * EventListRenderer::render(), which runs during the_content filtering, i.e.
-     * after wp_head already printed) would be registered but never actually
-     * output, for the same reason.
+     * Decides *before* wp_head() so the stylesheet lands in <head>. Shortcodes
+     * this check cannot see are caught by enqueueForRenderedShortcode().
      */
     public function maybeEnqueue(): void
     {
-        if (!$this->currentRequestUsesShortcode()) {
-            return;
+        if ($this->currentRequestUsesShortcode()) {
+            self::enqueue();
+        }
+    }
+
+    /**
+     * Fallback for shortcodes outside post_content (Avada code block stores its
+     * content base64-encoded, widgets, do_shortcode() in templates): WordPress
+     * prints a style enqueued after wp_head() in the footer (print_late_styles()).
+     *
+     * @param mixed $output
+     *
+     * @return mixed
+     */
+    public function enqueueForRenderedShortcode($output, $tag)
+    {
+        if (in_array($tag, self::SHORTCODES, true) && did_action('wp_enqueue_scripts') > 0) {
+            self::enqueue();
         }
 
-        wp_enqueue_style(self::STYLE_HANDLE, CTP_PLUGIN_URL . 'assets/css/frontend.css', [], CTP_VERSION);
-        wp_enqueue_script(self::SCRIPT_HANDLE, CTP_PLUGIN_URL . 'assets/js/frontend.js', [], CTP_VERSION, true);
+        return $output;
+    }
+
+    private static function enqueue(): void
+    {
+        wp_enqueue_style(self::STYLE_HANDLE);
+        wp_enqueue_script(self::SCRIPT_HANDLE);
     }
 
     /**
      * Covers the shortcode and the WPBakery element, which maps onto the same
      * [ctp_events] shortcode string — the Gutenberg block is excluded here since
      * block.json's "style"/"script" fields already cover it (see maybeEnqueue()).
-     * A page that renders the shortcode from outside post_content (e.g. a text
-     * widget, a template part calling do_shortcode() directly) won't be detected
-     * here and simply renders without the stylesheet — accepted gap rather than a
-     * fragile broader heuristic.
+     * A shortcode from outside post_content (e.g. a text widget, a template part
+     * calling do_shortcode() directly) isn't detected here; it gets its assets
+     * late from enqueueForRenderedShortcode() instead.
      *
      * Also covers EventDetailPage's virtual "own page" route — it has no
      * WP_Post/post_content to scan for the shortcode string, but needs the same

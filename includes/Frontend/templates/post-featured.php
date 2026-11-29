@@ -39,6 +39,7 @@ if (!defined('ABSPATH')) {
                                 <?php endif; ?>
                                 alt=""
                                 loading="lazy"
+                                decoding="async"
                             />
                         </div>
                     <?php endif; ?>

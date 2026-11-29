@@ -1,6 +1,7 @@
 .git/
 .github/
 .gitignore
+.gitattributes
 .editorconfig
 .phpunit.result.cache
 tests/

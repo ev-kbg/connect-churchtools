@@ -17,6 +17,12 @@
 (function () {
 	'use strict';
 
+	// Optimizers or cached block markup can still print this file twice; doubled document listeners would double every request.
+	if (window.ctpFrontendInitialized) {
+		return;
+	}
+	window.ctpFrontendInitialized = true;
+
 	/**
 	 * Reads the active calendar filter, whichever UI produced it — the plain
 	 * <select> (partials/toolbar.php) or an active eventfinder button

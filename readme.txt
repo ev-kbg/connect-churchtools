@@ -4,7 +4,7 @@ Tags: churchtools, calendar, events, sync
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.38.0-kbg.22
+Stable tag: 1.38.0-kbg.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -565,6 +565,13 @@ Behebt mehrere Fehler rund um Antworten der ChurchTools-API, die als „nichts v
 Release-Kandidat vor 1.0.0. Enthält einen Fix, der den Button „Kalender von ChurchTools laden“ wieder funktionsfähig macht, und stellt den WP-Cron-Termin erstmals tatsächlich auf das im Tab „Synchronisation“ gewählte Intervall um. Nach dem Update einmal die Plugin-Seite im Backend aufrufen, damit der Zeitplan korrigiert wird.
 
 == Changelog ==
+
+= 1.38.0-kbg.23 =
+
+* Behoben: Shortcodes außerhalb des normalen Seiteninhalts, etwa in einem Avada-Code-Block, einem Widget oder einer Theme-Vorlage, werden jetzt gestaltet und sind bedienbar.
+* Behoben: Auf Seiten mit mehreren Plugin-Blöcken oder mit Block und Shortcode lädt das Frontend-Skript nur noch einmal. „Weitere Termine laden“ kann dadurch keine Termine mehr doppelt anhängen.
+* Verbessert: Ein einzelner Bilddownload beim Abgleich darf höchstens 60 Sekunden dauern, damit sich zwei Abgleiche nicht überschneiden.
+* Verbessert: Kachelbilder werden asynchron dekodiert; der Bildzoom entfällt, wenn im System „Bewegung reduzieren“ eingestellt ist.
 
 = 1.38.0-kbg.22 =
 

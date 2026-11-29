@@ -61,6 +61,9 @@ final class SyncEngine
     /** Groesse, in der Termin- und Gruppenbilder abgerufen werden - siehe sizedImageUrl(). */
     public const IMAGE_QUERY = 'w=1600&h=1600&fit=max';
 
+    /** Seconds per image; download_url()'s default of 300 lets a few slow images outlast RunLock::STALE_AFTER. */
+    public const IMAGE_DOWNLOAD_TIMEOUT = 60;
+
     /**
      * Ein Abgleich unter der Sperre `events` - WP-Cron und der Knopf „Jetzt
      * synchronisieren" laufen damit nie gleichzeitig.
@@ -891,7 +894,7 @@ final class SyncEngine
             require_once ABSPATH . 'wp-admin/includes/image.php';
         }
 
-        $downloadedFile = download_url($url);
+        $downloadedFile = download_url($url, self::IMAGE_DOWNLOAD_TIMEOUT);
 
         if (is_wp_error($downloadedFile)) {
             $reason = ImageImportFailures::reasonFor(

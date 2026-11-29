@@ -57,6 +57,7 @@ if (!defined('ABSPATH')) {
                             <?php endif; ?>
                             alt=""
                             loading="lazy"
+                            decoding="async"
                         />
                     <?php endif; ?>
                     <span class="ctp-events__date-badge" aria-hidden="true">
