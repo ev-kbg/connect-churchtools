@@ -203,6 +203,24 @@ final class GroupFinderTest extends TestCase
         $this->assertStringContainsString('data-ctp-group-homepages="9,6"', $flatHtml);
     }
 
+    /** Wie die Kalenderknoepfe beim Eventfinder: die Farbe der Homepage als --ctp-accent. */
+    public function testHomepageButtonsCarryTheirColor(): void
+    {
+        ctp_test_set_option(GroupSettings::OPTION_KEY, ['homepages' => [
+            9 => ['name' => 'CVJM', 'hash' => 'AbC123', 'enabled' => true, 'color' => '#e3342f'],
+            6 => ['name' => 'EC', 'hash' => 'XyZ789', 'enabled' => true],
+        ]]);
+        ctp_test_set_option(GroupSync::DATA_OPTION, [
+            9 => ['fetched' => '', 'empty_runs' => 0, 'filters' => [], 'groups' => [$this->group(1)]],
+            6 => ['fetched' => '', 'empty_runs' => 0, 'filters' => [], 'groups' => [$this->group(2)]],
+        ]);
+
+        $flatHtml = (string) preg_replace('/\s+/', ' ', (new Shortcode())->renderGroups(['finder' => '1']));
+
+        $this->assertMatchesRegularExpression('/class="ctp-events__finder-btn ctp-events__finder-btn--colored" data-ctp-group-filter="homepage" data-ctp-group-value="9" aria-pressed="false" style="--ctp-accent:#e3342f;" >CVJM</', $flatHtml);
+        $this->assertMatchesRegularExpression('/class="ctp-events__finder-btn" data-ctp-group-filter="homepage" data-ctp-group-value="6" aria-pressed="false" >EC</', $flatHtml);
+    }
+
     public function testAnExplicitHomepageDoesNotShowTheHomepageFilter(): void
     {
         ctp_test_set_option(GroupSettings::OPTION_KEY, ['homepages' => [

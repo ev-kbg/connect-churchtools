@@ -5,6 +5,16 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.25] - 2026-11-29
+
+### Added
+
+- **Farben für Veranstalter.** Unter *Gruppen → Homepages* hat jede Homepage eine Spalte „Farbe“ (Haken, Farbwähler, Hex-Feld). Mit Haken trägt der Veranstalter-Knopf im Gruppenfinder diese Farbe wie die Kalenderknöpfe im Eventfinder; ohne bleibt er neutral. Die Farbe übersteht das erneute Laden der Homepages aus ChurchTools.
+
+### Fixed
+
+- **Kachelbilder auf iFrame-Seiten.** Die Bildregel von `embed.css` hatte mit `height: auto` das Zuschneiden (`object-fit: cover`) der Kacheln überstimmt; sie gilt jetzt ohne Gewicht (`:where`).
+
 ## [1.38.0-kbg.24] - 2026-11-29
 
 ### Added

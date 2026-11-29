@@ -60,12 +60,16 @@ $rowTexts = [
                         aria-pressed="true"
                     ><?php esc_html_e('Alle', 'churchtools-plugin'); ?></button>
                     <?php foreach ($row['options'] as $option) : ?>
+                        <?php $optionColor = (string) ($row['colors'][$option] ?? ''); ?>
                         <button
                             type="button"
-                            class="ctp-events__finder-btn"
+                            class="ctp-events__finder-btn<?php echo $optionColor !== '' ? ' ctp-events__finder-btn--colored' : ''; ?>"
                             data-ctp-group-filter="<?php echo esc_attr($row['key']); ?>"
                             data-ctp-group-value="<?php echo esc_attr($option); ?>"
                             aria-pressed="false"
+                            <?php if ($optionColor !== '') : ?>
+                                style="--ctp-accent:<?php echo esc_attr($optionColor); ?>;"
+                            <?php endif; ?>
                         ><?php echo esc_html($row['labels'][$option] ?? $option); ?></button>
                     <?php endforeach; ?>
                 </div>

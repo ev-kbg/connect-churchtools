@@ -99,6 +99,15 @@ final class EmbedPageTest extends TestCase
         $this->assertGreaterThan(strpos($html, 'id="ctp-embed"'), strpos($html, 'ctp-embed-js'));
     }
 
+    /** Die Bildregel der iFrame-Seite darf das Zuschneiden der Kachelbilder (object-fit) nicht ueberstimmen. */
+    public function testTheEmbedImageRuleHasNoWeightAgainstThePluginStyles(): void
+    {
+        $css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents(CTP_PLUGIN_DIR . 'assets/css/embed.css'));
+
+        $this->assertStringContainsString(':where(.ctp-embed img)', $css);
+        $this->assertDoesNotMatchRegularExpression('/(^|[\s,}])\.ctp-embed\s+img\b/', $css);
+    }
+
     /** Die Nachrichten sind eine Zusage an fremde Seiten - Kind und Eltern muessen dieselben Namen sprechen. */
     public function testChildAndParentScriptSpeakTheSameMessages(): void
     {

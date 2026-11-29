@@ -45,7 +45,8 @@ final class GroupSettings
             /**
              * Nach ChurchTools-ID der Homepage:
              * [ 'name' => string, 'hash' => string, 'enabled' => bool,
-             *   'detail_pages' => bool (eigene Gruppenseiten, siehe Frontend\GroupDetailPage) ]
+             *   'detail_pages' => bool (eigene Gruppenseiten, siehe Frontend\GroupDetailPage),
+             *   'color' => string (Hex oder leer: Farbe des Veranstalter-Knopfs im Gruppenfinder) ]
              */
             'homepages' => [],
             'sync_interval' => self::DEFAULT_INTERVAL,
@@ -75,6 +76,7 @@ final class GroupSettings
                 'hash' => $homepage['hash'],
                 'enabled' => !empty($homepage['enabled']),
                 'detail_pages' => !empty($homepage['detail_pages']),
+                'color' => self::color($homepage['color'] ?? ''),
             ];
         }
 
@@ -126,6 +128,13 @@ final class GroupSettings
                 if (array_key_exists('detail_pages', $row)) {
                     $homepages[$id]['detail_pages'] = !empty($row['detail_pages']);
                 }
+
+                // Ohne Haken bei „Farbe" schickt das Formular trotzdem den Farbwaehler mit.
+                if (array_key_exists('color_enabled', $row) && empty($row['color_enabled'])) {
+                    $homepages[$id]['color'] = '';
+                } elseif (array_key_exists('color', $row)) {
+                    $homepages[$id]['color'] = self::color($row['color']);
+                }
             }
         }
 
@@ -145,6 +154,12 @@ final class GroupSettings
         return !empty($settings['show_cta']);
     }
 
+    /** @param mixed $raw */
+    private static function color($raw): string
+    {
+        return is_string($raw) ? (string) sanitize_hex_color($raw) : '';
+    }
+
     /**
      * Schreibt eine frisch aus ChurchTools gebaute Liste am Sanitizer vorbei -
      * aus demselben Grund wie CalendarList::refresh(): Der Sanitizer
@@ -162,7 +177,7 @@ final class GroupSettings
     }
 
     /**
-     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool}>
+     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool, color: string}>
      */
     public static function enabledHomepages(?array $settings = null): array
     {
@@ -177,7 +192,7 @@ final class GroupSettings
     /**
      * Die aktiven Homepages, deren Gruppen eine eigene Seite bekommen.
      *
-     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool}>
+     * @return array<int, array{name: string, hash: string, enabled: bool, detail_pages: bool, color: string}>
      */
     public static function detailPageHomepages(?array $settings = null): array
     {

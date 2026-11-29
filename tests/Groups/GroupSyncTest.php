@@ -38,7 +38,7 @@ final class GroupSyncTest extends TestCase
     public function testMergeHomepagesReadsHashFromApiUrlAndKeepsTheTick(): void
     {
         $merged = GroupSync::mergeHomepages(
-            [9 => ['name' => 'Alt', 'hash' => 'alt', 'enabled' => true]],
+            [9 => ['name' => 'Alt', 'hash' => 'alt', 'enabled' => true, 'color' => '#e3342f']],
             [
                 $this->listEntry('9', 'Kleingruppen', 'AbC123'),
                 $this->listEntry('6', 'Mitarbeit', 'XyZ789'),
@@ -46,8 +46,8 @@ final class GroupSyncTest extends TestCase
         );
 
         $this->assertSame([
-            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false],
-            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false],
+            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false, 'color' => '#e3342f'],
+            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false, 'color' => ''],
         ], $merged);
     }
 
@@ -446,7 +446,7 @@ final class GroupSyncTest extends TestCase
      */
     public function testAnEmptyHomepageListKeepsTheStoredSelection(): void
     {
-        $homepages = [9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false]];
+        $homepages = [9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false, 'color' => '']];
         $this->configure($homepages);
         ctp_test_queue_http([]);
         ctp_test_queue_http(['groups' => []]);

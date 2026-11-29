@@ -182,9 +182,9 @@ final class GroupListRenderer
      * die keine Gruppe aus der Gesamtliste eingrenzen, erhalten keinen Knopf.
      *
      * @param list<array> $groups
-     * @param array<int, array{name: string, hash: string, enabled: bool}> $homepages
+     * @param array<int, array{name: string, hash: string, enabled: bool, color?: string}> $homepages
      *
-     * @return array{key: string, options: list<string>, labels: array<int, string>}|null
+     * @return array{key: string, options: list<string>, labels: array<int, string>, colors: array<int, string>}|null
      */
     private static function homepageFinderRow(array $groups, array $homepages): ?array
     {
@@ -194,6 +194,7 @@ final class GroupListRenderer
 
         $options = [];
         $labels = [];
+        $colors = [];
 
         foreach ($homepages as $id => $homepage) {
             $id = (int) $id;
@@ -210,9 +211,13 @@ final class GroupListRenderer
             $options[] = $value;
             $name = trim((string) ($homepage['name'] ?? ''));
             $labels[$value] = $name !== '' ? $name : sprintf('#%d', $id);
+
+            if ((string) ($homepage['color'] ?? '') !== '') {
+                $colors[$value] = (string) $homepage['color'];
+            }
         }
 
-        return $options !== [] ? ['key' => 'homepage', 'options' => $options, 'labels' => $labels] : null;
+        return $options !== [] ? ['key' => 'homepage', 'options' => $options, 'labels' => $labels, 'colors' => $colors] : null;
     }
 
     /**

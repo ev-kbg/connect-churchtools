@@ -4925,6 +4925,12 @@ final class SettingsPage
                 return;
             }
 
+            // Wer bei einer Homepage eine Farbe waehlt, will sie auch benutzen.
+            var toggle = field.querySelector('.ctp-color-toggle');
+            if (toggle && event.target !== toggle) {
+                toggle.checked = true;
+            }
+
             if (event.target.classList.contains('ctp-color-input')) {
                 var hex = field.querySelector('.ctp-color-hex');
                 // Not while the hex field is being typed in: the swatch echoes

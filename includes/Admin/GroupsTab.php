@@ -243,6 +243,7 @@ final class GroupsTab
                             <tr>
                                 <th scope="col"><?php esc_html_e('Aktiv', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Homepage', 'churchtools-plugin'); ?></th>
+                                <th scope="col"><?php esc_html_e('Farbe', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Gruppen', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Eigene Seiten', 'churchtools-plugin'); ?></th>
                                 <th scope="col"><?php esc_html_e('Shortcode', 'churchtools-plugin'); ?></th>
@@ -253,6 +254,9 @@ final class GroupsTab
                                 <?php
                                 $fieldName = sprintf('%s[homepages][%d][enabled]', GroupSettings::OPTION_KEY, (int) $id);
                                 $pagesFieldName = sprintf('%s[homepages][%d][detail_pages]', GroupSettings::OPTION_KEY, (int) $id);
+                                $colorBase = sprintf('%s[homepages][%d]', GroupSettings::OPTION_KEY, (int) $id);
+                                $color = (string) ($homepage['color'] ?? '');
+                                $displayName = $homepage['name'] !== '' ? $homepage['name'] : sprintf('#%d', (int) $id);
                                 // Der Name liest sich besser als die ID; wo er den Shortcode
                                 // zerbraeche (Anfuehrungszeichen, eckige Klammer), steht die ID.
                                 $usableName = $homepage['name'] !== '' && strpbrk($homepage['name'], '"[]') === false;
@@ -275,6 +279,33 @@ final class GroupsTab
                                         <label for="ctp-group-homepage-<?php echo esc_attr((string) $id); ?>">
                                             <?php echo esc_html($homepage['name'] !== '' ? $homepage['name'] : sprintf('#%d', (int) $id)); ?>
                                         </label>
+                                    </td>
+                                    <td class="ctp-color-field ctp-homepage-color">
+                                        <input type="hidden" name="<?php echo esc_attr($colorBase . '[color_enabled]'); ?>" value="0">
+                                        <input
+                                            type="checkbox"
+                                            class="ctp-color-toggle"
+                                            name="<?php echo esc_attr($colorBase . '[color_enabled]'); ?>"
+                                            value="1"
+                                            aria-label="<?php echo esc_attr(sprintf(/* translators: %s: name of the group homepage */ __('Eigene Farbe für „%s“', 'churchtools-plugin'), $displayName)); ?>"
+                                            <?php checked($color !== ''); ?>
+                                        >
+                                        <input
+                                            type="color"
+                                            class="ctp-color-input"
+                                            name="<?php echo esc_attr($colorBase . '[color]'); ?>"
+                                            value="<?php echo esc_attr($color !== '' ? $color : '#2f6fd1'); ?>"
+                                            aria-label="<?php esc_attr_e('Farbe wählen', 'churchtools-plugin'); ?>"
+                                        >
+                                        <input
+                                            type="text"
+                                            class="ctp-color-hex"
+                                            value="<?php echo esc_attr($color !== '' ? $color : '#2f6fd1'); ?>"
+                                            maxlength="7"
+                                            spellcheck="false"
+                                            autocomplete="off"
+                                            aria-label="<?php esc_attr_e('Farbe als Hex-Code', 'churchtools-plugin'); ?>"
+                                        >
                                     </td>
                                     <td>
                                         <?php echo $isEnabled ? esc_html((string) count(GroupSync::groupsFor((int) $id))) : '—'; ?>
@@ -302,6 +333,9 @@ final class GroupsTab
 
                     <p class="description">
                         <?php esc_html_e('Nur aktive Homepages werden synchronisiert. Gruppen einer gerade deaktivierten Homepage entfernt der nächste Sync samt Bildern.', 'churchtools-plugin'); ?>
+                    </p>
+                    <p class="description">
+                        <?php esc_html_e('„Farbe“ färbt den Knopf dieser Homepage in der Filterreihe „Veranstalter“ des Gruppenfinders, wie die Kalenderfarbe bei den Terminen. Ohne Haken bleibt der Knopf neutral.', 'churchtools-plugin'); ?>
                     </p>
                     <p class="description">
                         <?php esc_html_e('„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet das Popup; der Link lässt sich auch in einem neuen Tab öffnen.', 'churchtools-plugin'); ?>

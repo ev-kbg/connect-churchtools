@@ -829,6 +829,17 @@
     cursor: default;
 }
 
+.ctp-homepage-color .ctp-color-toggle {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Ohne Haken gilt die Farbe nicht - der Waehler bleibt bedienbar, sieht aber unbenutzt aus. */
+.ctp-homepage-color:has(.ctp-color-toggle:not(:checked)) .ctp-color-input,
+.ctp-homepage-color:has(.ctp-color-toggle:not(:checked)) .ctp-color-hex {
+    opacity: 0.45;
+}
+
 .ctp-image-field .ctp-image-select,
 .ctp-image-field .ctp-image-remove {
     margin-left: 8px;

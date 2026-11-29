@@ -13,8 +13,8 @@ use RuntimeException;
 final class GroupSettingsTest extends TestCase
 {
     private const HOMEPAGES = [
-        9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => false, 'detail_pages' => false],
-        6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false],
+        9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => false, 'detail_pages' => false, 'color' => ''],
+        6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false, 'color' => ''],
     ];
 
     protected function setUp(): void
@@ -34,9 +34,28 @@ final class GroupSettingsTest extends TestCase
         ]]);
 
         $this->assertSame([
-            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false],
-            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false],
+            9 => ['name' => 'Kleingruppen', 'hash' => 'AbC123', 'enabled' => true, 'detail_pages' => false, 'color' => ''],
+            6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => false, 'detail_pages' => false, 'color' => ''],
         ], $saved['homepages']);
+    }
+
+    /** Wie die Kalenderfarbe: ein Hex-Wert, oder leer, wenn der Haken fehlt. */
+    public function testAHomepageColorIsAValidHexOrEmpty(): void
+    {
+        $saved = GroupSettings::sanitize(['homepages' => [
+            9 => ['enabled' => '1', 'color_enabled' => '1', 'color' => '#E3342F'],
+            6 => ['enabled' => '1', 'color_enabled' => '0', 'color' => '#38c172'],
+        ]]);
+
+        $this->assertSame('#E3342F', $saved['homepages'][9]['color']);
+        $this->assertSame('', $saved['homepages'][6]['color'], 'Ohne Haken keine Farbe, auch wenn der Waehler einen Wert schickt.');
+
+        $invalid = GroupSettings::sanitize(['homepages' => [9 => ['color_enabled' => '1', 'color' => 'red;}']]]);
+        $this->assertSame('', $invalid['homepages'][9]['color']);
+
+        ctp_test_set_option(GroupSettings::OPTION_KEY, $saved);
+        $this->assertSame($saved, GroupSettings::sanitize($saved), 'Der zweite Durchlauf beim ersten Speichern aendert nichts.');
+        $this->assertSame('#E3342F', GroupSettings::sanitize(['sync_interval' => 'weekly'])['homepages'][9]['color']);
     }
 
     /** Ein fehlender Schluessel heisst „nicht abgeschickt", nicht „leeren". */
@@ -137,7 +156,7 @@ final class GroupSettingsTest extends TestCase
 
         $settings = GroupSettings::get();
 
-        $this->assertSame([6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false]], $settings['homepages']);
+        $this->assertSame([6 => ['name' => 'Mitarbeit', 'hash' => 'XyZ789', 'enabled' => true, 'detail_pages' => false, 'color' => '']], $settings['homepages']);
         $this->assertSame('daily', $settings['sync_interval']);
     }
 

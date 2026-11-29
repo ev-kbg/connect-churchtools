@@ -30,6 +30,8 @@ Voraussetzung ist eine aktive Homepage unter *ChurchTools → Gruppen → Homepa
 
 Mehrere Knöpfe greifen zusammen: Die Auswahl eines Veranstalters und einer Kategorie schränkt die Liste auf passende Gruppen ein. Gefiltert wird im Browser, ohne Neuladen.
 
+Die Veranstalter-Knöpfe lassen sich einfärben, wie die Kalenderknöpfe im Eventfinder: unter *Gruppen → Homepages* in der Spalte **Farbe** den Haken setzen und eine Farbe wählen. Ohne Haken bleibt der Knopf neutral.
+
 **Die Knöpfe kommen aus ChurchTools.** Es erscheinen nur Filter, die die Gruppen-Homepage in ChurchTools eingeschaltet hat, und nur Knöpfe, die etwas eingrenzen: Haben alle Gruppen dieselbe oder gar keine Kategorie, fällt die Reihe weg. Damit der Finder nützt, pflegen die Gruppenverantwortlichen in ChurchTools je Gruppe:
 
 | Feld in ChurchTools | Wofür |

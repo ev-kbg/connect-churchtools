@@ -575,18 +575,23 @@
  * damit dieselbe Farbe wie die Kategorie an den Terminen darunter - man findet
  * das Gesuchte im Ergebnis wieder, statt vor einer Reihe gleich aussehender
  * Knoepfe zu stehen. „Alle“ bleibt neutral, es steht fuer keinen Kalender.
+ * Dieselbe Optik tragen die Veranstalter im Gruppenfinder, wenn ihre
+ * Gruppen-Homepage eine Farbe hat (--colored, siehe partials/group-finder.php).
  */
-.ctp-events__finder-btn--calendar {
+.ctp-events__finder-btn--calendar,
+.ctp-events__finder-btn--colored {
     border-color: color-mix(in srgb, var(--ctp-accent) 55%, transparent);
     color: var(--ctp-accent);
 }
 
-.ctp-events__finder-btn--calendar:hover {
+.ctp-events__finder-btn--calendar:hover,
+.ctp-events__finder-btn--colored:hover {
     border-color: var(--ctp-accent);
     background-color: color-mix(in srgb, var(--ctp-accent) 10%, var(--ctp-color-button));
 }
 
-.ctp-events__finder-btn--calendar.ctp-events__finder-btn--active {
+.ctp-events__finder-btn--calendar.ctp-events__finder-btn--active,
+.ctp-events__finder-btn--colored.ctp-events__finder-btn--active {
     border-color: var(--ctp-accent);
     background-color: var(--ctp-accent);
     color: var(--ctp-color-surface);
