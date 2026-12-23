@@ -5,6 +5,23 @@ Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format basiert auf [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.38.0-kbg.26] - 2026-12-23
+
+### Added
+
+- **Beitragsfinder und Nachladen.** Beitragslisten können nach Gruppen gefiltert werden und weitere Beiträge schrittweise anzeigen. Gruppen erhalten auf Wunsch einen Alias und eine Farbe.
+- **Eigene Beitragsseiten.** Beiträge können statt im Popup auf einer öffentlichen WordPress-Seite oder ohne Klickfunktion dargestellt werden.
+- **Importgrenze für Beiträge.** Unter *Beiträge → Synchronisation* lassen sich 1 bis 100 Beiträge vorhalten, standardmäßig 30.
+
+### Changed
+
+- **Beiträge interner Gruppen.** Bei eingeschalteter Beitragssynchronisation werden auch gruppensichtbare Beiträge interner Gruppen importiert, sofern der API-User darauf Zugriff hat. Sie erscheinen öffentlich auf der Website. Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen.
+- **Beitragsansicht.** Der Finder kommt ohne sichtbare Überschrift aus; der Nachladebutton steht mittig mit Abstand. Auf der Beitragsseite folgen Datum, Gruppe, erstes Bild und Text auf den Titel; weitere Bilder stehen unter dem Text.
+
+### Upgrade
+
+- **Gruppenrechte des API-Users prüfen.** Bei bereits eingeschalteter Beitragssynchronisation können nach dem nächsten Abgleich gruppensichtbare Beiträge interner Gruppen öffentlich erscheinen. Der API-User sollte nur auf Gruppen zugreifen können, deren Beiträge veröffentlicht werden dürfen.
+
 ## [1.38.0-kbg.25] - 2026-11-29
 
 ### Added
