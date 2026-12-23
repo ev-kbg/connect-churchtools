@@ -86,6 +86,9 @@ final class Shortcode
             'layout' => 'grid',
             'columns' => 3,
             'limit' => PostListRenderer::DEFAULT_LIMIT,
+            'finder' => '0',
+            'paging' => '0',
+            'click' => 'popup',
         ], $atts, 'ctp_posts');
 
         return (new PostListRenderer())->render([
@@ -93,6 +96,9 @@ final class Shortcode
             'layout' => (string) $atts['layout'],
             'columns' => (int) $atts['columns'],
             'limit' => $atts['limit'],
+            'finder' => $atts['finder'],
+            'paging' => $atts['paging'],
+            'click' => $atts['click'],
         ]);
     }
 

@@ -65,9 +65,9 @@ final class EventDetailPage
      * Abo-Feeds (Frontend\EventFeed) — ohne das Hochzählen antwortete sie auf
      * jeder bestehenden Installation mit 404, bis jemand die Permalinks von
      * Hand speichert. „5" ist die Gruppenseite (Frontend\GroupDetailPage),
-     * „7" die iFrame-Seiten (Frontend\EmbedPage).
+     * „7" die iFrame-Seiten (Frontend\EmbedPage), „8" die Beitragsseiten.
      */
-    private const REWRITE_VERSION = '7';
+    private const REWRITE_VERSION = '8';
 
     /**
      * Der Termin, auf den die aufgerufene Adresse zeigt, sobald
@@ -93,6 +93,7 @@ final class EventDetailPage
     {
         add_rewrite_rule('^' . self::SLUG . '/([0-9]+)/?$', 'index.php?' . self::QUERY_VAR . '=$matches[1]', 'top');
         GroupDetailPage::registerRewriteRule();
+        PostDetailPage::registerRewriteRule();
 
         $pageId = self::hostPageId();
         $pageUri = $pageId > 0 ? (string) get_page_uri($pageId) : '';

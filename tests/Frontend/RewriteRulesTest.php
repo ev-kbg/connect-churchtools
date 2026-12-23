@@ -50,7 +50,7 @@ final class RewriteRulesTest extends TestCase
         $regexes = array_column(ctp_test_rewrite_rules(), 'regex');
 
         $this->assertCount(
-            6,
+            7,
             $regexes,
             'Neue Route? Dann auch EventDetailPage::REWRITE_VERSION hochzählen, sonst 404 auf Bestandsseiten.'
         );
@@ -58,6 +58,7 @@ final class RewriteRulesTest extends TestCase
         $this->assertContains('^churchtools\-gruppen\-sitemap\.xml$', $regexes);
         $this->assertContains('^churchtools\-termine\.ics$', $regexes);
         $this->assertContains('^churchtools-gruppe/([^/]+)/?$', $regexes);
+        $this->assertContains('^churchtools-beitrag/([0-9]+)/?$', $regexes);
         $this->assertContains('^churchtools-embed/([a-z0-9-]+)/?$', $regexes);
     }
 
@@ -73,9 +74,9 @@ final class RewriteRulesTest extends TestCase
         $version = (new ReflectionClass(EventDetailPage::class))->getConstant('REWRITE_VERSION');
 
         $this->assertGreaterThanOrEqual(
-            7,
+            8,
             (int) $version,
-            'Die iFrame-Seiten sind Version 7 des Regelsatzes.'
+            'Die Beitragsseite ist Version 8 des Regelsatzes.'
         );
     }
 

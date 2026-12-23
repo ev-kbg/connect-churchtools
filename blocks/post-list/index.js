@@ -17,7 +17,7 @@ const parseIds = (value) =>
 
 registerBlockType(metadata.name, {
 	edit: ({ attributes, setAttributes }) => {
-		const { groups, layout, columns, limit } = attributes;
+		const { groups, layout, columns, limit, finder, paging, click } = attributes;
 		const blockProps = useBlockProps();
 		const selectedIds = parseIds(groups);
 		const groupsById = new Map(knownGroups.map((group) => [group.id, group]));
@@ -38,14 +38,14 @@ registerBlockType(metadata.name, {
 					<PanelBody title={__('Auswahl', 'churchtools-plugin')}>
 						<p className="components-base-control__help">
 							{__(
-								'Ohne Haken erscheinen die Beiträge aller öffentlichen Gruppen. Zur Auswahl stehen die Gruppen, aus denen gerade Beiträge vorliegen.',
+								'Ohne Haken erscheinen Beiträge aller Gruppen, auf die der API-User Zugriff hat. Sie werden öffentlich auf der Website angezeigt; gruppeninterne Einzelbeiträge bleiben ausgeschlossen.',
 								'churchtools-plugin'
 							)}
 						</p>
 						{missingIds.length > 0 && (
 							<Notice status="warning" isDismissible={false}>
 								{sprintf(
-									__('Zurzeit ohne Beiträge: %s. Diese Gruppen zeigen erst wieder etwas, wenn ChurchTools öffentliche Beiträge von ihnen liefert.', 'churchtools-plugin'),
+									__('Zurzeit ohne Beiträge: %s. Diese Gruppen zeigen erst wieder etwas, wenn ChurchTools gruppensichtbare Beiträge von ihnen liefert.', 'churchtools-plugin'),
 									missingIds.map((id) => `#${id}`).join(', ')
 								)}
 							</Notice>
@@ -101,11 +101,23 @@ registerBlockType(metadata.name, {
 						)}
 						<RangeControl
 							label={__('Anzahl Beiträge', 'churchtools-plugin')}
-							help={__('Die neuesten zuerst. 0 = alle gespeicherten (höchstens 30).', 'churchtools-plugin')}
+							help={__('Die neuesten zuerst; bei Nachladen pro Schritt. 0 = alle gespeicherten.', 'churchtools-plugin')}
 							value={limit}
 							onChange={(value) => setAttributes({ limit: value })}
 							min={0}
-							max={30}
+							max={100}
+						/>
+						<CheckboxControl label={__('Gruppenfinder anzeigen', 'churchtools-plugin')} checked={finder} onChange={(value) => setAttributes({ finder: value })} />
+						<CheckboxControl label={__('Weitere Beiträge laden', 'churchtools-plugin')} checked={paging} onChange={(value) => setAttributes({ paging: value })} />
+						<SelectControl
+							label={__('Bei Klick auf eine Kachel', 'churchtools-plugin')}
+							value={click}
+							options={[
+								{ label: __('Popup', 'churchtools-plugin'), value: 'popup' },
+								{ label: __('Keine Aktion', 'churchtools-plugin'), value: 'none' },
+								{ label: __('Eigene Beitragsseite', 'churchtools-plugin'), value: 'page' },
+							]}
+							onChange={(value) => setAttributes({ click: value })}
 						/>
 					</PanelBody>
 				</InspectorControls>

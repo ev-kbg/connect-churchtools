@@ -223,6 +223,52 @@
 		return container.classList.contains('ctp-groups');
 	}
 
+	function applyPostFinder(container, reset) {
+		var limit = parseInt(container.getAttribute('data-ctp-post-limit'), 10) || 0;
+		var paging = container.getAttribute('data-ctp-post-paging') === '1';
+		var count = reset ? limit : (parseInt(container.getAttribute('data-ctp-post-count'), 10) || limit);
+		var active = container.querySelector('[data-ctp-post-group].ctp-events__finder-btn--active');
+		var selected = active ? active.getAttribute('data-ctp-post-group') : '';
+		var matches = 0;
+
+		container.setAttribute('data-ctp-post-count', String(count));
+		container.querySelectorAll('.ctp-events__cell[data-ctp-post-id]').forEach(function (cell) {
+			var match = !selected || cell.getAttribute('data-ctp-post-id') === selected;
+			if (match) {
+				matches += 1;
+			}
+			cell.hidden = !match || (limit > 0 && matches > count);
+		});
+		var more = container.querySelector('[data-ctp-post-more]');
+		if (more) {
+			more.hidden = !paging || matches <= count;
+		}
+	}
+
+	function initializePostLists() {
+		document.querySelectorAll('.ctp-posts[data-ctp-post-limit]').forEach(function (container) {
+			applyPostFinder(container, true);
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initializePostLists);
+	} else {
+		initializePostLists();
+	}
+
+	document.addEventListener('click', function (event) {
+		var more = event.target.closest('[data-ctp-post-more]');
+		if (!more) {
+			return;
+		}
+		var container = more.closest('.ctp-posts');
+		var limit = parseInt(container.getAttribute('data-ctp-post-limit'), 10) || 0;
+		var count = parseInt(container.getAttribute('data-ctp-post-count'), 10) || 0;
+		container.setAttribute('data-ctp-post-count', String(count + limit));
+		applyPostFinder(container, false);
+	});
+
 	/**
 	 * Dieselbe Regel wie GroupListRenderer::finderMatches(): Die Zielgruppe
 	 * „Jeder" steht an der Zelle als leerer Wert und passt zu jeder Auswahl,
@@ -626,6 +672,10 @@
 		button.classList.add('ctp-events__finder-btn--active');
 		button.setAttribute('aria-pressed', 'true');
 
+		if (container.classList.contains('ctp-posts')) {
+			applyPostFinder(container, true);
+			return;
+		}
 		if (isGroupList(container)) {
 			applyGroupFinder(container);
 
@@ -655,7 +705,7 @@
 	 * shortcode instances on one page don't interfere.
 	 */
 	document.addEventListener('click', function (event) {
-		var loadMore = event.target.closest('.ctp-events__load-more');
+		var loadMore = event.target.closest('.ctp-events__load-more[data-ctp-paging]');
 
 		if (loadMore) {
 			loadNextPage(loadMore);

@@ -146,7 +146,7 @@ namespace ChurchToolsPlugin\Tests\Integrations {
             $settings = $GLOBALS['ctp_test_vc_map']['ctp_posts'];
             $params = array_column($settings['params'], null, 'param_name');
 
-            $this->assertSame(['groups', 'layout', 'columns', 'limit'], array_keys($params));
+            $this->assertSame(['groups', 'layout', 'columns', 'limit', 'finder', 'paging', 'click'], array_keys($params));
             $this->assertSame(WpBakeryIntegration::POST_GROUP_PICKER_TYPE, $params['groups']['type']);
             $this->assertSame(['Jugend' => '31', 'Seniorenarbeit' => '44'], $params['groups']['ctp_choices']);
             $this->assertSame('Seniorenarbeit, Jugend', (new WpBakeryIntegration())->adminLabelValue('44,31', $params['groups'], $settings));

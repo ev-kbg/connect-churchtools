@@ -21,8 +21,13 @@ if (!defined('ABSPATH')) {
 }
 
 $ctpDetailTitleId = $titleId . '-detail';
+$headingTag = ($detailContext ?? '') === 'page' ? 'h1' : 'h2';
 ?>
-<div class="ctp-events__detail ctp-groups__detail ctp-posts__detail<?php echo $ctpPost['image_src'] === '' ? ' ctp-events__detail--no-media' : ''; ?>">
+<div class="ctp-events__detail ctp-groups__detail ctp-posts__detail<?php echo $ctpPost['image_src'] === '' ? ' ctp-events__detail--no-media' : ''; ?>"
+    <?php if ($ctpPost['group_color'] !== '') : ?>
+        style="--ctp-accent:<?php echo esc_attr($ctpPost['group_color']); ?>;"
+    <?php endif; ?>
+>
     <?php if ($ctpPost['image_src'] !== '') : ?>
         <div class="ctp-events__detail-media">
             <div class="ctp-events__detail-media-frame">
@@ -41,9 +46,9 @@ $ctpDetailTitleId = $titleId . '-detail';
         </div>
     <?php endif; ?>
     <div class="ctp-events__detail-heading">
-        <h2 class="ctp-events__detail-title" id="<?php echo esc_attr($ctpDetailTitleId); ?>">
+        <<?php echo esc_attr($headingTag); ?> class="ctp-events__detail-title" id="<?php echo esc_attr($ctpDetailTitleId); ?>">
             <?php echo esc_html($ctpPost['title']); ?>
-        </h2>
+        </<?php echo esc_attr($headingTag); ?>>
     </div>
     <?php if ($ctpPost['date_label'] !== '') : ?>
         <p class="ctp-events__meta-item ctp-events__meta-item--date">

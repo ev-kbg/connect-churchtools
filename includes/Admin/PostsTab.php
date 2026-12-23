@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ChurchToolsPlugin\Admin;
 
 use ChurchToolsPlugin\Frontend\PostListRenderer;
+use ChurchToolsPlugin\Posts\PostGroupSettings;
 use ChurchToolsPlugin\Posts\PostSettings;
 use ChurchToolsPlugin\Posts\PostSync;
 use Throwable;
@@ -33,6 +34,11 @@ final class PostsTab
             'type' => 'array',
             'sanitize_callback' => [PostSettings::class, 'sanitize'],
             'default' => PostSettings::defaults(),
+        ]);
+        register_setting(PostGroupSettings::OPTION_GROUP, PostGroupSettings::OPTION_KEY, [
+            'type' => 'array',
+            'sanitize_callback' => [PostGroupSettings::class, 'sanitize'],
+            'default' => [],
         ]);
     }
 
@@ -176,7 +182,7 @@ final class PostsTab
                 <h2><?php esc_html_e('Sync-Einstellungen', 'churchtools-plugin'); ?></h2>
 
                 <p class="description">
-                    <?php esc_html_e('Übernimmt die Beiträge aus ChurchTools als Neuigkeiten für die Website – aber nur Beiträge öffentlicher Gruppen, die dort für alle sichtbar sind, die die Gruppe sehen. Übernommen werden Titel, Text, Datum, Gruppe und Bilder – keine Verfasser, Kommentare oder Reaktionen.', 'churchtools-plugin'); ?>
+                    <?php esc_html_e('Übernimmt Beiträge, die der API-User in ChurchTools sehen darf und die für Gruppen sichtbar sind. Sie erscheinen öffentlich auf dieser Website, auch wenn ihre Gruppe in ChurchTools intern ist. Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen.', 'churchtools-plugin'); ?>
                 </p>
 
                 <?php if ($settings['enabled']) : ?>
@@ -198,10 +204,31 @@ final class PostsTab
                             <input type="hidden" name="<?php echo esc_attr($fieldName); ?>" value="0">
                             <label for="ctp-post-sync-enabled">
                                 <input type="checkbox" id="ctp-post-sync-enabled" name="<?php echo esc_attr($fieldName); ?>" value="1" <?php checked($settings['enabled']); ?>>
-                                <?php esc_html_e('Beiträge öffentlicher Gruppen aus ChurchTools übernehmen', 'churchtools-plugin'); ?>
+                                <?php esc_html_e('Gruppensichtbare Beiträge aus ChurchTools übernehmen', 'churchtools-plugin'); ?>
                             </label>
                             <p class="description">
-                                <?php esc_html_e('Ausgeschaltet fragt das Plugin ChurchTools nicht nach Beiträgen. Wer ausschaltet, entfernt mit dem nächsten Lauf die übernommenen Beiträge samt Bildern.', 'churchtools-plugin'); ?>
+                                <?php esc_html_e('Alle übernommenen Beiträge werden öffentlich auf der Website angezeigt. Der API-User sollte nur Zugriff auf Gruppen haben, deren gruppensichtbare Beiträge veröffentlicht werden dürfen. Beiträge, die nur für Gruppenmitglieder sichtbar sind, bleiben ausgeschlossen. Ausgeschaltet fragt das Plugin ChurchTools nicht nach Beiträgen; beim nächsten Lauf werden übernommene Beiträge und Bilder entfernt.', 'churchtools-plugin'); ?>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="ctp-post-max-posts"><?php esc_html_e('Beiträge vorhalten', 'churchtools-plugin'); ?></label>
+                        </th>
+                        <td>
+                            <input
+                                type="number"
+                                id="ctp-post-max-posts"
+                                name="<?php echo esc_attr(PostSettings::OPTION_KEY); ?>[max_posts]"
+                                value="<?php echo (int) $settings['max_posts']; ?>"
+                                min="1"
+                                max="<?php echo (int) PostSettings::MAX_POSTS_LIMIT; ?>"
+                                step="1"
+                                class="small-text"
+                                required
+                            />
+                            <p class="description">
+                                <?php esc_html_e('Neueste Beiträge, Standard 30. Einstellbar von 1 bis 100. Eine Änderung wird beim nächsten Abgleich übernommen; bei eingeschalteter Synchronisation startet nach dem Speichern sofort ein Lauf.', 'churchtools-plugin'); ?>
                             </p>
                         </td>
                     </tr>
@@ -212,11 +239,7 @@ final class PostsTab
                             SettingsPage::renderIntervalSelect(
                                 PostSettings::OPTION_KEY . '[sync_interval]',
                                 $settings['sync_interval'],
-                                sprintf(
-                                    /* translators: %d: maximum number of posts kept (30) */
-                                    __('Neue Beiträge erscheinen spätestens nach diesem Intervall auf der Website. Vorgehalten werden die neuesten %d.', 'churchtools-plugin'),
-                                    PostSync::MAX_POSTS
-                                )
+                                __('Neue Beiträge erscheinen spätestens nach diesem Intervall auf der Website.', 'churchtools-plugin')
                             );
                             ?>
                         </td>
@@ -264,7 +287,7 @@ final class PostsTab
 
                 <?php $posts = PostListRenderer::preparePosts($facts['posts'], PostSync::imageMap()); ?>
                 <?php if ($posts === []) : ?>
-                    <p class="ctp-empty-state"><?php esc_html_e('ChurchTools hat keine öffentlichen Beiträge geliefert.', 'churchtools-plugin'); ?></p>
+                    <p class="ctp-empty-state"><?php esc_html_e('ChurchTools hat keine passenden Beiträge geliefert.', 'churchtools-plugin'); ?></p>
                 <?php else : ?>
                     <table class="widefat striped ctp-borderless ctp-events-table ctp-group-list">
                         <thead>
@@ -303,6 +326,53 @@ final class PostsTab
                 <?php endif; ?>
             <?php endif; ?>
         </div>
+        <?php self::renderGroupSettings(); ?>
+        <?php
+    }
+
+    private static function renderGroupSettings(): void
+    {
+        $settings = PostGroupSettings::get();
+        $groups = PostSync::selectableGroups();
+        foreach ($settings as $id => $group) {
+            if (!isset($groups[$id])) {
+                $groups[$id] = sprintf('#%d', $id);
+            }
+        }
+        if ($groups === []) {
+            return;
+        }
+        ?>
+        <form method="post" action="options.php" class="ctp-settings-form">
+            <?php settings_fields(PostGroupSettings::OPTION_GROUP); ?>
+            <div class="ctp-panel">
+                <h2><?php esc_html_e('Gruppennamen und Farben', 'churchtools-plugin'); ?></h2>
+                <p class="description"><?php esc_html_e('Alias und Farbe gelten nur für Beiträge. Leer übernimmt den Namen aus ChurchTools beziehungsweise die Standardfarbe.', 'churchtools-plugin'); ?></p>
+                <table class="widefat striped">
+                    <thead><tr>
+                        <th><?php esc_html_e('Gruppe', 'churchtools-plugin'); ?></th>
+                        <th><?php esc_html_e('Alias', 'churchtools-plugin'); ?></th>
+                        <th><?php esc_html_e('Farbe', 'churchtools-plugin'); ?></th>
+                    </tr></thead>
+                    <tbody>
+                    <?php foreach ($groups as $id => $name) : ?>
+                        <?php $group = $settings[$id] ?? ['alias' => '', 'color' => '']; ?>
+                        <tr>
+                            <th scope="row"><?php echo esc_html($name); ?> <code><?php echo (int) $id; ?></code></th>
+                            <td><input type="text" name="<?php echo esc_attr(PostGroupSettings::OPTION_KEY); ?>[<?php echo (int) $id; ?>][alias]" value="<?php echo esc_attr($group['alias']); ?>" aria-label="<?php echo esc_attr(sprintf(/* translators: %s: group name */ __('Alias für %s', 'churchtools-plugin'), $name)); ?>" /></td>
+                            <td class="ctp-color-field ctp-homepage-color">
+                                <input type="hidden" name="<?php echo esc_attr(PostGroupSettings::OPTION_KEY); ?>[<?php echo (int) $id; ?>][color_enabled]" value="0">
+                                <input type="checkbox" class="ctp-color-toggle" name="<?php echo esc_attr(PostGroupSettings::OPTION_KEY); ?>[<?php echo (int) $id; ?>][color_enabled]" value="1" <?php checked($group['color'] !== ''); ?> aria-label="<?php echo esc_attr(sprintf(/* translators: %s: group name */ __('Eigene Farbe für %s', 'churchtools-plugin'), $name)); ?>">
+                                <input type="color" class="ctp-color-input" name="<?php echo esc_attr(PostGroupSettings::OPTION_KEY); ?>[<?php echo (int) $id; ?>][color]" value="<?php echo esc_attr($group['color'] !== '' ? $group['color'] : '#2f6fd1'); ?>" aria-label="<?php esc_attr_e('Farbe wählen', 'churchtools-plugin'); ?>">
+                                <input type="text" class="ctp-color-hex" value="<?php echo esc_attr($group['color'] !== '' ? $group['color'] : '#2f6fd1'); ?>" maxlength="7" spellcheck="false" autocomplete="off" aria-label="<?php esc_attr_e('Farbe als Hex-Code', 'churchtools-plugin'); ?>">
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php SettingsPage::renderSaveBar(); ?>
+        </form>
         <?php
     }
 
@@ -324,7 +394,7 @@ final class PostsTab
                 SettingsPage::renderActionBar(
                     'ctp-run-post-sync',
                     __('Jetzt synchronisieren', 'churchtools-plugin'),
-                    __('Holt die Beiträge öffentlicher Gruppen sofort, unabhängig vom Intervall.', 'churchtools-plugin')
+                    __('Holt gruppensichtbare Beiträge, auf die der API-User Zugriff hat, sofort und unabhängig vom Intervall.', 'churchtools-plugin')
                 );
                 ?>
                 <?php if ($problem !== null) : ?>
@@ -379,8 +449,9 @@ final class PostsTab
         $examples = [];
 
         if (PostSettings::isEnabled()) {
-            $examples[] = ['label' => __('Die neuesten Beiträge aller öffentlichen Gruppen', 'churchtools-plugin'), 'code' => '[ctp_posts]'];
+            $examples[] = ['label' => __('Die neuesten Beiträge aller erreichbaren Gruppen', 'churchtools-plugin'), 'code' => '[ctp_posts]'];
             $examples[] = ['label' => __('Der neueste Beitrag, groß', 'churchtools-plugin'), 'code' => '[ctp_posts layout="featured" limit="1"]'];
+            $examples[] = ['label' => __('Beiträge mit Gruppenfinder und Nachladen', 'churchtools-plugin'), 'code' => '[ctp_posts finder="1" paging="1" limit="6"]'];
 
             $firstId = array_key_first($groups);
 
@@ -399,7 +470,7 @@ final class PostsTab
                 <?php esc_html_e('Beiträge lassen sich per Shortcode, über den Gutenberg-Block „ChurchTools Beiträge“ oder über das WPBakery-Element „ChurchTools Beiträge“ einbinden. Alle drei zeigen dieselben Kacheln wie die Gruppen; Vorlage, Farben und Ecken kommen aus „Einstellungen → Design“.', 'churchtools-plugin'); ?>
             </p>
             <p class="description">
-                <?php esc_html_e('Ein Klick auf die Kachel öffnet den ganzen Beitrag mit allen Bildern im Popup. In ChurchTools selbst hat ein Beitrag keine öffentliche Seite; einen Button dorthin gibt es deshalb nicht.', 'churchtools-plugin'); ?>
+                <?php esc_html_e('Ein Klick öffnet den Beitrag standardmäßig im Popup. Wahlweise öffnet er eine öffentliche WordPress-Beitragsseite oder bleibt ohne Aktion. Gruppennamen und Farben lassen sich unter „Beiträge → Beitragsliste“ festlegen.', 'churchtools-plugin'); ?>
             </p>
         </div>
 
@@ -437,7 +508,7 @@ final class PostsTab
                 <tbody>
                     <tr>
                         <td><code>groups</code></td>
-                        <td><?php esc_html_e('Nur Beiträge dieser Gruppen, nach ID, kommagetrennt (IDs stehen unter „Beiträge → Beitragsliste“). Leer = alle öffentlichen Gruppen.', 'churchtools-plugin'); ?></td>
+                        <td><?php esc_html_e('Nur Beiträge dieser Gruppen, nach ID, kommagetrennt (IDs stehen unter „Beiträge → Beitragsliste“). Leer = alle Gruppen, auf die der API-User Zugriff hat.', 'churchtools-plugin'); ?></td>
                         <td>&ndash;</td>
                     </tr>
                     <tr>
@@ -445,8 +516,8 @@ final class PostsTab
                         <td>
                             <?php
                             printf(
-                                /* translators: %d: maximum number of posts kept (30) */
-                                esc_html__('Wie viele Beiträge erscheinen, die neuesten zuerst. 0 = alle gespeicherten (höchstens %d).', 'churchtools-plugin'),
+                                /* translators: %d: maximum number of posts that can be configured (100) */
+                                esc_html__('Wie viele Beiträge erscheinen, die neuesten zuerst. 0 = alle gespeicherten (höchstens %d, siehe Importgrenze unter Synchronisation).', 'churchtools-plugin'),
                                 (int) PostSync::MAX_POSTS
                             );
                             ?>
@@ -462,6 +533,21 @@ final class PostsTab
                         <td><code>columns</code></td>
                         <td><?php esc_html_e('Höchstens so viele Spalten (2–6), wie in den Inhaltsbereich passen – je Kachel mindestens 240px. Nur bei grid.', 'churchtools-plugin'); ?></td>
                         <td><code>3</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>finder</code></td>
+                        <td><?php esc_html_e('1 zeigt Filterknöpfe für die Gruppen dieser Einbindung.', 'churchtools-plugin'); ?></td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>paging</code></td>
+                        <td><?php esc_html_e('1 zeigt einen Nachladebutton; limit bestimmt die Anzahl pro Schritt. Bei limit=0 erscheinen alle gespeicherten Beiträge.', 'churchtools-plugin'); ?></td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>click</code></td>
+                        <td><?php esc_html_e('popup öffnet das Popup, none deaktiviert den Klick, page öffnet eine öffentliche WordPress-Beitragsseite.', 'churchtools-plugin'); ?></td>
+                        <td><code>popup</code></td>
                     </tr>
                 </tbody>
             </table>

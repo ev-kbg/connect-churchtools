@@ -6,6 +6,7 @@ namespace ChurchToolsPlugin\Blocks;
 
 use ChurchToolsPlugin\Frontend\PostListRenderer;
 use ChurchToolsPlugin\Posts\PostSync;
+use ChurchToolsPlugin\Posts\PostGroupSettings;
 
 final class PostListBlock
 {
@@ -43,9 +44,10 @@ final class PostListBlock
     public static function groupChoices(): array
     {
         $choices = [];
+        $settings = PostGroupSettings::get();
 
         foreach (PostSync::selectableGroups() as $id => $name) {
-            $choices[] = ['id' => (int) $id, 'name' => $name];
+            $choices[] = ['id' => (int) $id, 'name' => PostGroupSettings::label((int) $id, $name, $settings)];
         }
 
         return $choices;
@@ -59,6 +61,9 @@ final class PostListBlock
             'layout' => (string) ($attributes['layout'] ?? 'grid'),
             'columns' => (int) ($attributes['columns'] ?? 3),
             'limit' => (int) ($attributes['limit'] ?? PostListRenderer::DEFAULT_LIMIT),
+            'finder' => (bool) ($attributes['finder'] ?? false),
+            'paging' => (bool) ($attributes['paging'] ?? false),
+            'click' => (string) ($attributes['click'] ?? 'popup'),
         ]));
     }
 }

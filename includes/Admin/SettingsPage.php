@@ -171,7 +171,7 @@ final class SettingsPage
             ],
             'posts' => [
                 'icon' => 'megaphone',
-                'tagline' => __('Beiträge öffentlicher Gruppen aus ChurchTools übernehmen und anzeigen.', 'churchtools-plugin'),
+                'tagline' => __('Gruppensichtbare Beiträge aus ChurchTools übernehmen und anzeigen.', 'churchtools-plugin'),
             ],
             'settings' => [
                 'icon' => 'admin-settings',

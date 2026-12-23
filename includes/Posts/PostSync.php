@@ -16,17 +16,16 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Uebernimmt die Beitraege oeffentlicher Gruppen als Kopie nach WordPress -
- * Neuigkeiten fuer die Website, in der Optik der Gruppenkacheln (Anstoss:
- * Feature-Wunsch in Issue #3, 2026-09-30).
+ * Uebernimmt Gruppenbeitraege als Kopie nach WordPress - Neuigkeiten fuer die
+ * Website, in der Optik der Gruppenkacheln (Anstoss: Feature-Wunsch in Issue
+ * #3, 2026-09-30).
  *
- * Zwei Bedingungen, beide vom Nutzer gesetzt (2026-10-07): Abgefragt wird
- * nur, wenn der Schalter im Bereich „Beiträge" an ist (PostSettings), und
- * uebernommen werden nur Beitraege, die ChurchTools selbst als oeffentlich
- * fuehrt - eine Gruppe mit Sichtbarkeit „öffentlich" *und* ein Beitrag
- * „sichtbar für alle, die die Gruppe sehen". Der API-Key sieht mehr als ein
- * Besucher; die Pruefung steht deshalb zweimal, als Filter im Abruf
- * (Client::getPublicPosts()) und an jedem Beitrag (normalizePost()).
+ * Abgefragt wird nur, wenn der Schalter im Bereich „Beiträge" an ist
+ * (PostSettings). ChurchTools begrenzt die Gruppen auf die Rechte des
+ * API-Users; aus diesen Gruppen werden nur Beitraege mit der Sichtbarkeit
+ * „sichtbar für alle, die die Gruppe sehen" uebernommen. Diese Beitraege
+ * werden auf der Website oeffentlich angezeigt, auch wenn die Gruppe in
+ * ChurchTools intern ist.
  *
  * Was uebernommen wird, ist eine benannte Liste von Feldern: Titel, Text,
  * Datum, Ablaufdatum, Gruppe, Bilder. Verfasser (`actor`), Kommentare und
@@ -34,7 +33,8 @@ use Throwable;
  * nicht auf die Website (siehe plan.md, Grillrunde 2026-09-01).
  *
  * Gespeichert wird wie bei den Gruppen in Optionen ohne Autoload: hoechstens
- * MAX_POSTS Beitraege, kein Zeitfenster und kein Paging auf der Website.
+ * die unter PostSettings eingestellte Anzahl an Beitraegen, kein Zeitfenster
+ * und kein Paging auf der Website.
  */
 final class PostSync
 {
@@ -66,12 +66,8 @@ final class PostSync
     /** Name der Sperre dieses Abgleichs, siehe Sync\RunLock. */
     public const LOCK = 'posts';
 
-    /**
-     * Wie viele Beitraege vorgehalten werden. Eine Website zeigt die
-     * neuesten; mehr als eine Handvoll Seiten News liest niemand, und jeder
-     * Beitrag kann Bilder in die Mediathek bringen.
-     */
-    public const MAX_POSTS = 30;
+    /** Hoechste einstellbare Zahl, damit Abgleich und gespeicherter Bestand begrenzt bleiben. */
+    public const MAX_POSTS = PostSettings::MAX_POSTS_LIMIT;
 
     /**
      * Bilder je Beitrag. ChurchTools erlaubt mehrere (an der Referenzinstanz
@@ -169,11 +165,11 @@ final class PostSync
     }
 
     /**
-     * Holt die neuesten oeffentlichen Beitraege, bis MAX_POSTS beisammen sind
-     * oder ChurchTools keine weiteren liefert. Der Cursor kommt aus dem
-     * letzten Eintrag der *Antwort*, nicht der uebernommenen Beitraege - ein
-     * herausgefilterter Beitrag am Seitenende soll nicht zweimal abgefragt
-     * werden.
+     * Holt die neuesten fuer den API-User erreichbaren, gruppensichtbaren
+     * Beitraege bis zur eingestellten Grenze oder bis ChurchTools keine
+     * weiteren liefert. Der Cursor kommt aus dem letzten Eintrag der
+     * *Antwort*, nicht der uebernommenen Beitraege - ein herausgefilterter
+     * Beitrag am Seitenende soll nicht zweimal abgefragt werden.
      *
      * @return list<array>
      */
@@ -183,9 +179,10 @@ final class PostSync
         $seen = [];
         $before = null;
         $lastGuid = null;
+        $maxPosts = PostSettings::get()['max_posts'];
 
-        for ($page = 0; $page < self::MAX_PAGES && count($posts) < self::MAX_POSTS; $page++) {
-            $response = $client->getPublicPosts(self::MAX_POSTS, $before, $lastGuid);
+        for ($page = 0; $page < self::MAX_PAGES && count($posts) < $maxPosts; $page++) {
+            $response = $client->getGroupVisiblePosts($maxPosts, $before, $lastGuid);
 
             if ($response === []) {
                 break;
@@ -194,7 +191,7 @@ final class PostSync
             foreach ($response as $post) {
                 $normalized = is_array($post) ? self::normalizePost($post, $baseUrl, $nowTimestamp) : null;
 
-                if ($normalized !== null && !isset($seen[$normalized['id']]) && count($posts) < self::MAX_POSTS) {
+                if ($normalized !== null && !isset($seen[$normalized['id']]) && count($posts) < $maxPosts) {
                     $seen[$normalized['id']] = true;
                     $posts[] = $normalized;
                 }
@@ -221,10 +218,10 @@ final class PostSync
      * Die Felder, die eine Kachel braucht, aus einem Beitrag der Antwort -
      * oder null, wenn der Beitrag nicht auf die Website gehoert.
      *
-     * Nicht auf die Website gehoert ein Beitrag, wenn ChurchTools ihn nicht
-     * ausdruecklich als oeffentlich fuehrt (fehlt eine der Angaben, gilt das
-     * als nicht oeffentlich), wenn er gesperrt ist, aus einer fremden Instanz
-     * stammt, abgelaufen oder noch nicht veroeffentlicht ist.
+     * Die Gruppen-Sichtbarkeit ist nicht gleich der Beitragssichtbarkeit:
+     * Auch eine interne Gruppe kann `group_visible`-Beitraege haben. Deren
+     * Inhalte werden oeffentlich veroeffentlicht; `group_intern` bleibt
+     * ausgeschlossen.
      */
     public static function normalizePost(array $post, string $baseUrl, int $nowTimestamp): ?array
     {
@@ -238,7 +235,7 @@ final class PostSync
             return null;
         }
 
-        if (!self::isPublic($post) || !empty($post['isBanned']) || !self::isOwnInstance($post['instance'] ?? null, $baseUrl)) {
+        if (!self::isGroupVisible($post) || !empty($post['isBanned']) || !self::isOwnInstance($post['instance'] ?? null, $baseUrl)) {
             return null;
         }
 
@@ -266,20 +263,10 @@ final class PostSync
         ];
     }
 
-    /**
-     * Beide Angaben muessen ausdruecklich stimmen. Traegt das Gruppenobjekt
-     * seine eigene Sichtbarkeit mit (`domainAttributes.visibility`, an der
-     * Referenzinstanz der Fall), muss auch die oeffentlich sein.
-     */
-    private static function isPublic(array $post): bool
+    /** Die Beitragssichtbarkeit muss ausdruecklich fuer alle Gruppenbesucher gelten. */
+    private static function isGroupVisible(array $post): bool
     {
-        if (($post['visibility'] ?? null) !== 'group_visible' || ($post['groupVisibility'] ?? null) !== 'public') {
-            return false;
-        }
-
-        $groupVisibility = $post['group']['domainAttributes']['visibility'] ?? null;
-
-        return $groupVisibility === null || $groupVisibility === 'public';
+        return ($post['visibility'] ?? null) === 'group_visible';
     }
 
     /**
@@ -455,8 +442,8 @@ final class PostSync
 
     /**
      * Die Gruppen, aus denen gespeicherte Beitraege stammen - die Auswahl in
-     * Block und WPBakery. Nur, was ChurchTools gerade als oeffentlich liefert;
-     * eine eigene Gruppenliste neben den Beitraegen gibt es nicht.
+     * Block und WPBakery. Eine eigene Gruppenliste neben den Beitraegen gibt
+     * es nicht.
      *
      * @return array<int, string> Gruppen-ID => Name, nach Name sortiert
      */

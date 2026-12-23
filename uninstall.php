@@ -80,6 +80,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
     }
 
     delete_option('ctp_post_settings');
+    delete_option('ctp_post_group_settings');
     delete_option('ctp_posts');
     delete_option('ctp_post_images');
     delete_option('ctp_post_sync_error');

@@ -31,6 +31,22 @@ final class ClientTest extends TestCase
         $this->assertSame(['tags'], $query['include']);
     }
 
+    public function testGroupVisiblePostsAreNotLimitedByGroupVisibility(): void
+    {
+        ctp_test_reset_http();
+        ctp_test_queue_raw_http('{"data":[]}');
+
+        (new Client('https://example.church.tools', 'token'))->getGroupVisiblePosts(80);
+
+        $calls = ctp_test_http_calls();
+        parse_str((string) parse_url($calls[0]['url'], PHP_URL_QUERY), $query);
+
+        $this->assertSame('group_visible', $query['post_visibility']);
+        $this->assertSame('80', (string) $query['limit']);
+        $this->assertArrayNotHasKey('group_visibility', $query);
+        $this->assertSame('Login token', $calls[0]['args']['headers']['Authorization']);
+    }
+
     /**
      * Der Normalfall: ChurchTools antwortet mit JSON, die Meldung wird
      * unverändert übernommen.

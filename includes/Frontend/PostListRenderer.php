@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ChurchToolsPlugin\Frontend;
 
 use ChurchToolsPlugin\Posts\PostSync;
+use ChurchToolsPlugin\Posts\PostGroupSettings;
 use ChurchToolsPlugin\Settings;
 
 /**
@@ -14,7 +15,7 @@ use ChurchToolsPlugin\Settings;
  * das Design der Gruppenkacheln"): dieselben Klassen, damit Vorlage, Farben,
  * Ecken, Bildformat und Reihenfolge aus „Einstellungen → Design" ohne eigene
  * Einstellungen greifen, dieselben zwei Darstellungen (`grid`, `featured`),
- * derselbe Weg zum ganzen Text (Klick auf die Kachel oeffnet das Popup).
+ * dieselben Darstellungen, mit Popup oder eigener Beitragsseite.
  *
  * Von den ausblendbaren Feldern gelten die, die es an einem Beitrag gibt:
  * Bild, Datum (das Veroeffentlichungsdatum), Auszug - und „Kalendername"
@@ -43,24 +44,32 @@ final class PostListRenderer
     public const LAYOUTS = ['grid', 'featured'];
 
     /**
-     * @param array{groups?: string, layout?: string, columns?: int|string, limit?: int|string} $args
+     * @param array{groups?: string, layout?: string, columns?: int|string, limit?: int|string, finder?: bool|int|string, paging?: bool|int|string, click?: string} $args
      */
     public function render(array $args): string
     {
-        $args = wp_parse_args($args, ['groups' => '', 'layout' => 'grid', 'columns' => self::DEFAULT_COLUMNS, 'limit' => self::DEFAULT_LIMIT]);
+        $args = wp_parse_args($args, ['groups' => '', 'layout' => 'grid', 'columns' => self::DEFAULT_COLUMNS, 'limit' => self::DEFAULT_LIMIT, 'finder' => false, 'paging' => false, 'click' => 'popup']);
 
         $args['columns'] = min(self::MAX_COLUMNS, max(self::MIN_COLUMNS, (int) $args['columns']));
         $args['layout'] = in_array($args['layout'], self::LAYOUTS, true) ? $args['layout'] : 'grid';
         $args['limit'] = self::normalizeLimit($args['limit']);
+        $args['finder'] = filter_var($args['finder'], FILTER_VALIDATE_BOOLEAN);
+        $args['paging'] = filter_var($args['paging'], FILTER_VALIDATE_BOOLEAN) && $args['limit'] > 0;
+        $args['click'] = in_array($args['click'], ['none', 'popup', 'page'], true) ? $args['click'] : 'popup';
         $args['instance'] = wp_unique_id('ctp-posts-');
         $args = array_merge($args, EventListRenderer::designArgs(Settings::get()));
 
         $posts = self::preparePosts(
-            self::selectPosts((string) $args['groups'], $args['limit']),
+            self::selectPosts((string) $args['groups'], $args['finder'] || $args['paging'] ? 0 : $args['limit']),
             PostSync::imageMap(),
             $args['hidden_elements'],
             $args['layout'] === 'featured'
         );
+        $args['post_groups'] = [];
+        foreach ($posts as $post) {
+            $args['post_groups'][(int) $post['group_id']] = ['name' => $post['group_display_name'], 'color' => $post['group_color']];
+        }
+        uasort($args['post_groups'], static fn (array $a, array $b): int => strcasecmp($a['name'], $b['name']));
 
         $file = $args['layout'] === 'featured' ? 'post-featured.php' : 'post-grid.php';
         $template = locate_template('churchtools-plugin/' . $file);
@@ -142,6 +151,7 @@ final class PostListRenderer
     {
         $prepared = [];
         $showImages = !in_array('media', $hiddenElements, true);
+        $groupSettings = PostGroupSettings::get();
 
         foreach ($posts as $post) {
             $gallery = [];
@@ -168,7 +178,10 @@ final class PostListRenderer
             $post['date_label'] = in_array('date', $hiddenElements, true) || (string) ($post['published'] ?? '') === ''
                 ? ''
                 : EventFormatter::shortDate((string) $post['published']);
-            $post['group_label'] = in_array('calendar', $hiddenElements, true) ? '' : trim((string) ($post['group_name'] ?? ''));
+            $groupId = (int) ($post['group_id'] ?? 0);
+            $post['group_display_name'] = PostGroupSettings::label($groupId, trim((string) ($post['group_name'] ?? '')), $groupSettings);
+            $post['group_label'] = in_array('calendar', $hiddenElements, true) ? '' : $post['group_display_name'];
+            $post['group_color'] = $groupSettings[$groupId]['color'] ?? '';
             $post['excerpt'] = in_array('excerpt', $hiddenElements, true) || $content === ''
                 ? ''
                 : EventFormatter::excerpt($content, 24);

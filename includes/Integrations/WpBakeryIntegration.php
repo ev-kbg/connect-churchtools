@@ -533,7 +533,7 @@ final class WpBakeryIntegration
                 [
                     'type' => self::POST_GROUP_PICKER_TYPE,
                     'heading' => __('Gruppen', 'churchtools-plugin'),
-                    'description' => __('Leer = Beiträge aller öffentlichen Gruppen.', 'churchtools-plugin'),
+                    'description' => __('Leer = Beiträge aller Gruppen, auf die der API-User Zugriff hat.', 'churchtools-plugin'),
                     'param_name' => 'groups',
                     'admin_label' => true,
                     'ctp_choices' => self::postGroupOptions(),
@@ -562,10 +562,32 @@ final class WpBakeryIntegration
                     // Shortcode weg, und der Shortcode soll fuer sich lesbar sein.
                     'type' => 'textfield',
                     'heading' => __('Anzahl Beiträge (0 = alle gespeicherten)', 'churchtools-plugin'),
-                    'description' => __('Die neuesten zuerst.', 'churchtools-plugin'),
+                    'description' => __('Die neuesten zuerst; 0 = alle gespeicherten (Importgrenze: 1–100).', 'churchtools-plugin'),
                     'param_name' => 'limit',
                     'value' => (string) PostListRenderer::DEFAULT_LIMIT,
                     'save_always' => true,
+                ],
+                [
+                    'type' => 'checkbox',
+                    'heading' => __('Gruppenfinder anzeigen', 'churchtools-plugin'),
+                    'param_name' => 'finder',
+                    'value' => [__('Anzeigen', 'churchtools-plugin') => '1'],
+                ],
+                [
+                    'type' => 'checkbox',
+                    'heading' => __('Weitere Beiträge laden', 'churchtools-plugin'),
+                    'param_name' => 'paging',
+                    'value' => [__('Anzeigen', 'churchtools-plugin') => '1'],
+                ],
+                [
+                    'type' => 'dropdown',
+                    'heading' => __('Bei Klick auf eine Kachel', 'churchtools-plugin'),
+                    'param_name' => 'click',
+                    'value' => [
+                        __('Popup', 'churchtools-plugin') => 'popup',
+                        __('Keine Aktion', 'churchtools-plugin') => 'none',
+                        __('Eigene Beitragsseite', 'churchtools-plugin') => 'page',
+                    ],
                 ],
             ],
         ]);
@@ -819,7 +841,7 @@ final class WpBakeryIntegration
 
         return self::renderPicker($paramName, self::POST_GROUP_PICKER_TYPE, $selected, $names, [], $sections, [
             'heading' => __('Ausgewählt', 'churchtools-plugin'),
-            'empty' => __('Keine Gruppen gewählt – es gelten alle öffentlichen Gruppen.', 'churchtools-plugin'),
+            'empty' => __('Keine Gruppen gewählt – es gelten alle Gruppen mit abgeglichenen Beiträgen.', 'churchtools-plugin'),
             'filter' => __('Gruppen filtern …', 'churchtools-plugin'),
             'none' => __('Noch keine Beiträge abgeglichen. Unter „ChurchTools → Beiträge → Synchronisation“ den Abgleich einschalten.', 'churchtools-plugin'),
         ], false);

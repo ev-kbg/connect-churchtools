@@ -12,14 +12,14 @@ Termine, Gruppen und Beiträge aus ChurchTools auf der eigenen WordPress-Website
 
 == Description ==
 
-Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf Wunsch die Beiträge öffentlicher Gruppen regelmäßig ab und zeigt sie in fertig gestalteten Ansichten an. Farben, Ecken und Aufbau stellt man im Backend mit Live-Vorschau ein, ganz ohne CSS.
+Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf Wunsch gruppensichtbare Beiträge ab, auf die der API-User Zugriff hat. Beiträge erscheinen öffentlich auf der Website, auch wenn ihre ChurchTools-Gruppe intern ist. Farben, Ecken und Aufbau stellt man im Backend mit Live-Vorschau ein, ganz ohne CSS.
 
 * **Termine automatisch übernehmen**: Serien kommen als einzelne Termine an, abgesagte verschwinden wieder. Vergangene Termine räumen sich samt Bildern selbst weg.
 * **Drei Ansichten**: Liste, Raster und „Nächster Termin“. Einbinden per Gutenberg-Block, WPBakery-Element oder Shortcode.
 * **Schnell finden**: Eventfinder mit Kalenderauswahl ohne Zeitraumbegrenzung, Suche und Monatsüberschriften.
 * **Termindetails** als Popup oder als eigene Seite, mit Ortslink zu Google Maps und einem Button zu einem in ChurchTools hinterlegten Link sowie auf Wunsch zum Teilen, als Kalenderdatei oder als Kalender-Abo.
 * **Gruppen statt iframe**: die Gruppen einer Gruppen-Homepage in derselben Optik, mit Treffzeit und freien Plätzen, auf Wunsch mit Gruppenfinder.
-* **Beiträge als Neuigkeiten**: die Beiträge öffentlicher Gruppen als Kacheln in der Optik der Gruppen, mit ganzem Text und allen Bildern im Popup. Ausgeschaltet, bis man sie einschaltet.
+* **Beiträge als Neuigkeiten**: gruppensichtbare Beiträge aus Gruppen, die der API-User sehen darf, als Kacheln in der Optik der Gruppen, mit ganzem Text und allen Bildern im Popup. Öffentlich angezeigt; Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen. Ausgeschaltet, bis man sie einschaltet.
 * **Gut für Suchmaschinen**: eigene Adresse je Termin, strukturierte Daten und Sitemap, verträglich mit Yoast SEO und Rank Math.
 * **Datensparsam**: Bilder werden importiert, Besucher laden nichts von der ChurchTools-Domain. Die Teilen-Knöpfe kommen ohne Skript von Drittanbietern und ohne Zählpixel aus. Für die Datenschutzerklärung liegt ein Textvorschlag bereit.
 * **Sicher angebunden**: Der API-Key liegt verschlüsselt in der Datenbank oder als Konstante `CTP_API_KEY` in `wp-config.php`.
@@ -145,22 +145,26 @@ Die Gruppen haben ein eigenes „Sync-Intervall“ unter Gruppen → Synchronisa
 
 = Beiträge =
 
-Der Bereich „Beiträge“ übernimmt die Beiträge öffentlicher Gruppen aus ChurchTools als Neuigkeiten für die Website. Er ist ausgeschaltet, bis unter Beiträge → Synchronisation „Beiträge öffentlicher Gruppen aus ChurchTools übernehmen“ angehakt und gespeichert ist; solange fragt das Plugin ChurchTools nicht nach Beiträgen. Der erste Abgleich startet nach dem Speichern von selbst. Was übernommen ist, steht unter Beiträge → Beitragsliste, fertige Shortcodes unter Beiträge → Einbinden.
+Der Bereich „Beiträge“ übernimmt gruppensichtbare Beiträge, auf die der API-User Zugriff hat. Sie werden öffentlich auf der Website angezeigt, auch wenn ihre Gruppe in ChurchTools intern ist. Beiträge nur für Gruppenmitglieder (`group_intern`) bleiben ausgeschlossen. Die Funktion ist ausgeschaltet, bis unter Beiträge → Synchronisation „Gruppensichtbare Beiträge aus ChurchTools übernehmen“ angehakt und gespeichert ist; solange fragt das Plugin ChurchTools nicht nach Beiträgen. Der erste Abgleich startet nach dem Speichern von selbst. Was übernommen ist, steht unter Beiträge → Beitragsliste, fertige Shortcodes unter Beiträge → Einbinden.
 
 `[ctp_posts]`
 `[ctp_posts layout="featured" limit="1"]`
 `[ctp_posts groups="31,44" columns="2" limit="4"]`
+`[ctp_posts finder="1" paging="1" limit="6" click="page"]`
 
-* `groups` – nur Beiträge dieser Gruppen, nach ID, kommagetrennt. Leer = alle öffentlichen Gruppen. Die IDs stehen unter Beiträge → Beitragsliste.
-* `limit` – wie viele Beiträge erscheinen, die neuesten zuerst (Standard: 6). `0` = alle gespeicherten, höchstens 30.
+* `groups` – nur Beiträge dieser Gruppen, nach ID, kommagetrennt. Leer = alle gespeicherten Gruppen. Die IDs stehen unter Beiträge → Beitragsliste.
+* `limit` – wie viele Beiträge erscheinen, die neuesten zuerst (Standard: 6). `0` = alle gespeicherten, bis zur Importgrenze von 1–100 (Standard: 30).
 * `layout` – `grid` (Kachelraster mit Auszug, Standard) oder `featured` (je Beitrag eine große Kachel, Bild daneben).
 * `columns` – höchstens so viele Spalten, 2–6 (Standard: 3); nur so viele, wie in den Inhaltsbereich passen. Nur bei `grid`.
+* `finder` – `1` zeigt Filterknöpfe für die Gruppen dieser Einbindung (Standard: `0`).
+* `paging` – `1` zeigt bei Bedarf „Weitere Beiträge laden“; `limit` ist die Anzahl pro Schritt. `limit="0"` zeigt alle (Standard: `0`).
+* `click` – `popup` öffnet den Beitrag im Popup (Standard), `none` deaktiviert den Klick, `page` öffnet eine öffentliche WordPress-Beitragsseite.
 
-Im Block „ChurchTools Beiträge“ und im WPBakery-Element „ChurchTools Beiträge“ stehen dieselben Möglichkeiten zur Auswahl: die Gruppen, aus denen gerade Beiträge vorliegen, als Liste zum Anhaken (leer = alle), die Ansicht, die Spaltenzahl und die Anzahl.
+Im Block „ChurchTools Beiträge“ und im WPBakery-Element „ChurchTools Beiträge“ stehen dieselben Möglichkeiten zur Auswahl. Unter Beiträge → Beitragsliste lassen sich Alias und Farbe für jede Gruppe einstellen; sie bleiben auch bei vorübergehend fehlenden Beiträgen erhalten. Finder und Nachladen benötigen JavaScript und berücksichtigen nur bereits importierte Beiträge.
 
-Übernommen werden nur Beiträge, die ChurchTools ausdrücklich als öffentlich führt: aus einer Gruppe mit der Sichtbarkeit „öffentlich“ und für alle sichtbar, die die Gruppe sehen. Beiträge nur für Gruppenmitglieder, Beiträge aus internen, eingeschränkten oder versteckten Gruppen, abgelaufene und gesperrte Beiträge sowie Beiträge anderer ChurchTools-Instanzen bleiben draußen – auch wenn der API-Key sie sehen darf. Übernommen werden Titel, Text, Veröffentlichungs- und Ablaufdatum, Gruppe und bis zu vier Bilder je Beitrag; Verfasser, Kommentare und Reaktionen bewusst nicht. Vorgehalten werden die neuesten 30.
+Übernommen werden nur Beiträge mit der individuellen Sichtbarkeit „für alle sichtbar, die die Gruppe sehen“ (`group_visible`), auf die der API-User Zugriff hat. Beiträge aus internen Gruppen werden ebenfalls übernommen und öffentlich auf der Website angezeigt. Beiträge nur für Gruppenmitglieder (`group_intern`), abgelaufene, gesperrte und Beiträge anderer ChurchTools-Instanzen bleiben draußen. Übernommen werden Titel, Text, Veröffentlichungs- und Ablaufdatum, Gruppe und bis zu vier Bilder je Beitrag; Verfasser, Kommentare und Reaktionen bewusst nicht. Vorgehalten wird die unter Beiträge → Synchronisation einstellbare Zahl von 1 bis 100 (Standard 30). Der API-User sollte nur Zugriff auf Gruppen haben, deren gruppensichtbare Beiträge öffentlich erscheinen dürfen.
 
-Jede Kachel zeigt das erste Bild, den Titel, das Datum (ausblendbar mit „Datum“), die Gruppe (ausblendbar mit dem Kalendernamen) und einen Auszug. Ein Klick öffnet den ganzen Beitrag im Popup, die weiteren Bilder unter dem Text. Einen Button nach ChurchTools gibt es nicht: Ein Beitrag hat dort keine öffentliche Seite. Vorlage, Farben, Ecken und Bildformat unter „Einstellungen → Design“ gelten auch hier.
+Jede Kachel zeigt das erste Bild, den Titel, das Datum (ausblendbar mit „Datum“), die Gruppe (ausblendbar mit dem Kalendernamen) und einen Auszug. Ein Klick öffnet standardmäßig den ganzen Beitrag im Popup; alternativ führt `click="page"` zu einer öffentlichen WordPress-Seite, solange der Beitrag importiert und sichtbar ist. Einen Button nach ChurchTools gibt es nicht: Ein Beitrag hat dort keine öffentliche Seite. Ohne JavaScript führt der Popup-Kachellink zur ChurchTools-Gruppenseite; interne Gruppen sind dort nur nach Anmeldung zugänglich. Vorlage, Farben, Ecken und Bildformat unter „Einstellungen → Design“ gelten auch hier.
 
 Das „Sync-Intervall“ unter Beiträge → Synchronisation ist unabhängig von Terminen und Gruppen: stündlich (Standard), zweimal täglich, täglich oder wöchentlich. Ein Beitrag, der in ChurchTools abläuft, verschwindet auf der Website sofort, nicht erst mit dem nächsten Lauf. Liefert ChurchTools plötzlich gar keine Beiträge mehr, bleiben die zuletzt geladenen drei Läufe lang stehen. Wer den Abgleich ausschaltet, entfernt mit dem nächsten Lauf die Beiträge samt Bildern.
 
@@ -255,7 +259,7 @@ Wer das vermeiden oder den Key gar nicht erst in der Datenbank haben will, träg
 
 = Welche Rechte braucht der API-Key? =
 
-Nur Leserechte: die Kalender, die übernommen werden sollen, und – falls Räume angezeigt werden – „Ressource sehen“ für diese Räume. Für Beiträge braucht er keine eigenen Rechte: Er sieht die öffentlichen Gruppen wie jeder Besucher, und was er darüber hinaus sehen dürfte, filtert das Plugin heraus. Den Benutzer deshalb nicht in Gruppen aufnehmen – als Mitglied sähe er auch Beiträge, die nur für die Gruppe gedacht sind, und was der Key gar nicht sieht, kann auch nicht versehentlich auf die Website geraten. Am besten ist ein eigener ChurchTools-Benutzer nur für die Website: Ein Login-Token läuft nicht ab und darf alles, was seine Person darf. Ohne Key fragt das Plugin ChurchTools nicht ab.
+Nur Leserechte: die Kalender, die übernommen werden sollen, und – falls Räume angezeigt werden – „Ressource sehen“ für diese Räume. Für Beiträge begrenzen die Gruppenrechte des API-Users, was der Abgleich erreicht. `group_visible`-Beiträge aus diesen Gruppen erscheinen öffentlich auf der Website, auch wenn eine Gruppe in ChurchTools intern ist; `group_intern`-Beiträge bleiben ausgeschlossen. Nimm den API-User nur in Gruppen auf, deren gruppensichtbare Beiträge veröffentlicht werden dürfen. Am besten ist ein eigener ChurchTools-Benutzer nur für die Website: Ein Login-Token läuft nicht ab und darf alles, was seine Person darf. Ohne Key fragt das Plugin ChurchTools nicht ab.
 
 = Werden die Termine von Suchmaschinen gefunden? =
 
@@ -310,7 +314,7 @@ Das Plugin dupliziert Termindaten der ausgewählten ChurchTools-Kalender lokal i
 
 Für die Gruppenliste speichert das Plugin je aktiver Gruppen-Homepage Name, Beschreibung, Kategorie, Wochentag, Treffzeit, Zielgruppe, Höchst- und Mitgliederzahl der dort öffentlich gezeigten Gruppen und importiert deren Bilder in die Medienbibliothek. Namen von Mitgliedern oder Leitern werden nicht übernommen. Wird eine Homepage deaktiviert, entfernt der nächste Abgleich ihre Gruppen und Bilder wieder.
 
-Ist der Abgleich der Beiträge eingeschaltet, speichert das Plugin die neuesten 30 Beiträge öffentlicher Gruppen: Titel, Text, Veröffentlichungs- und Ablaufdatum, Name der Gruppe und bis zu vier Bilder je Beitrag (in der Medienbibliothek). Verfasser, Kommentare und Reaktionen werden nicht übernommen. Beitragstexte sind Freitext und können Namen enthalten, die jemand hineingeschrieben hat – dasselbe wie bei den Beschreibungen der Termine unten. Die Bilder sind Kopien: Entfernt die Gemeinde ein Gruppenbild in ChurchTools, verschwindet es auf der Website erst mit dem nächsten Gruppen-Abgleich (je nach Intervall bis zu einer Woche) – und aus bereits erstellten Backups der Website nicht.
+Ist der Abgleich der Beiträge eingeschaltet, speichert das Plugin die eingestellte Zahl (1–100, Standard 30) der neuesten `group_visible`-Beiträge, auf die der API-User Zugriff hat: Titel, Text, Veröffentlichungs- und Ablaufdatum, Name der Gruppe und bis zu vier Bilder je Beitrag (in der Medienbibliothek). Auch Beiträge interner Gruppen werden öffentlich angezeigt; Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen. Verfasser, Kommentare und Reaktionen werden nicht übernommen. Beitragstexte sind Freitext und können Namen enthalten, die jemand hineingeschrieben hat – prüfe sie deshalb vor der Veröffentlichung. Die Bilder sind Kopien: Entfernt die Gemeinde ein Beitragsbild in ChurchTools, verschwindet es auf der Website erst mit dem nächsten Beitrags-Abgleich – und aus bereits erstellten Backups der Website nicht.
 
 = Können Ort/Beschreibung personenbezogene Daten enthalten? =
 

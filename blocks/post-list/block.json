@@ -5,7 +5,7 @@
     "title": "ChurchTools Beiträge",
     "category": "widgets",
     "icon": "megaphone",
-    "description": "Zeigt die Beiträge öffentlicher Gruppen aus ChurchTools an.",
+    "description": "Zeigt gruppensichtbare Beiträge aus ChurchTools-Gruppen an.",
     "textdomain": "churchtools-plugin",
     "attributes": {
         "groups": {
@@ -23,6 +23,18 @@
         "limit": {
             "type": "number",
             "default": 6
+        },
+        "finder": {
+            "type": "boolean",
+            "default": false
+        },
+        "paging": {
+            "type": "boolean",
+            "default": false
+        },
+        "click": {
+            "type": "string",
+            "default": "popup"
         }
     },
     "supports": {

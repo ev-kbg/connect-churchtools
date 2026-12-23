@@ -47,7 +47,7 @@ final class PrivacyPolicy
         // ausdruecklich einzuschalten, und ein Absatz ueber etwas, das die
         // Website gar nicht tut, gehoert nicht in ihre Datenschutzerklaerung.
         if (PostSettings::isEnabled()) {
-            $paragraphs[] = __('Neuigkeiten auf dieser Website stammen aus Beiträgen öffentlicher Gruppen in ChurchTools. Übernommen werden Titel, Text, Datum, Gruppe und Bilder eines Beitrags, keine Verfasser, Kommentare oder Reaktionen. Beiträge, die in ChurchTools ablaufen oder nicht mehr öffentlich sind, verschwinden beim nächsten Abgleich.', 'churchtools-plugin');
+            $paragraphs[] = __('Neuigkeiten auf dieser Website stammen aus ChurchTools-Gruppen, auf die der API-User Zugriff hat. Übernommen werden nur Beiträge, die für Gruppen sichtbar sind; sie werden auf dieser Website öffentlich angezeigt, auch wenn die Gruppe in ChurchTools intern ist. Titel, Text, Datum, Gruppe und Bilder werden übernommen, keine Verfasser, Kommentare oder Reaktionen. Abgelaufene Beiträge verschwinden beim nächsten erfolgreichen Abgleich.', 'churchtools-plugin');
         }
 
         $paragraphs = array_merge($paragraphs, [

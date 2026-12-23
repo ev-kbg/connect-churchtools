@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ChurchToolsPlugin\Tests\Frontend;
 
 use ChurchToolsPlugin\Frontend\PostListRenderer;
+use ChurchToolsPlugin\Frontend\PostDetailPage;
+use ChurchToolsPlugin\Posts\PostGroupSettings;
 use ChurchToolsPlugin\Posts\PostSettings;
 use ChurchToolsPlugin\Posts\PostSync;
 use PHPUnit\Framework\TestCase;
@@ -142,6 +144,52 @@ final class PostListRendererTest extends TestCase
         $this->storePosts([$this->post(1, 'Raster', 44)]);
 
         $this->assertStringContainsString('ctp-posts__card', (new PostListRenderer())->render(['layout' => 'liste']));
+    }
+
+    public function testFinderPagingAndGroupPresentationUseAllSelectedPosts(): void
+    {
+        $this->storePosts([$this->post(3, 'Neu', 44), $this->post(2, 'Jugend', 31), $this->post(1, 'Alt', 44)]);
+        ctp_test_set_option(PostGroupSettings::OPTION_KEY, [44 => ['alias' => 'Aktuelles', 'color' => '#123456']]);
+
+        $html = (new PostListRenderer())->render(['groups' => '44,31', 'limit' => 1, 'finder' => '1', 'paging' => '1']);
+        $this->assertStringContainsString('data-ctp-post-group="44"', $html);
+        $this->assertStringContainsString('data-ctp-post-group="31"', $html);
+        $this->assertStringContainsString('data-ctp-post-limit="1"', $html);
+        $this->assertStringContainsString('data-ctp-post-more', $html);
+        $this->assertStringContainsString('Aktuelles', $html);
+        $this->assertStringContainsString('--ctp-accent:#123456;', $html);
+        $this->assertStringContainsString('Alt', $html);
+
+        $html = (new PostListRenderer())->render(['groups' => '44', 'finder' => '1']);
+        $this->assertStringNotContainsString('data-ctp-post-group="31"', $html);
+        $all = (new PostListRenderer())->render(['limit' => 0, 'paging' => '1']);
+        $this->assertStringNotContainsString('data-ctp-post-more', $all);
+        $this->assertStringContainsString('Alt', $all);
+    }
+
+    /** @dataProvider layouts */
+    public function testClickModesAndPublicDetailPage(string $layout): void
+    {
+        $this->storePosts([$this->post(1, 'Ein Beitrag', 44)]);
+        ctp_test_set_option('permalink_structure', '/%postname%/');
+        $renderer = new PostListRenderer();
+
+        $none = $renderer->render(['layout' => $layout, 'click' => 'none']);
+        $this->assertStringNotContainsString('ctp-events__card-trigger', $none);
+        $page = $renderer->render(['layout' => $layout, 'click' => 'page']);
+        $this->assertStringContainsString('https://beispiel.test/churchtools-beitrag/1/', $page);
+        $this->assertStringNotContainsString('data-ctp-modal', $page);
+        $this->assertStringContainsString('<h1', PostDetailPage::render(PostDetailPage::find(1)));
+        $this->storePosts([array_merge($this->post(1, 'Abgelaufen', 44), ['expires' => 1])]);
+        $this->assertNull(PostDetailPage::find(1));
+        $this->storePosts([$this->post(1, 'Ein Beitrag', 44)]);
+        ctp_test_set_option(PostSettings::OPTION_KEY, ['enabled' => false]);
+        $this->assertNull(PostDetailPage::find(1));
+    }
+
+    public static function layouts(): array
+    {
+        return [['grid'], ['featured']];
     }
 
     private function storePosts(array $posts): void

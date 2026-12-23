@@ -162,10 +162,15 @@ final class Installer
     {
         $enabled = static fn ($settings): bool => is_array($settings) && !empty($settings['enabled']);
         $interval = static fn ($settings): string => is_array($settings) ? (string) ($settings['sync_interval'] ?? '') : '';
+        $maxPosts = static fn ($settings): int => is_array($settings)
+            ? (int) ($settings['max_posts'] ?? PostSettings::DEFAULT_MAX_POSTS)
+            : PostSettings::DEFAULT_MAX_POSTS;
+        $enabledChanged = $enabled($oldValue) !== $enabled($newValue);
+        $maxPostsChanged = $maxPosts($oldValue) !== $maxPosts($newValue);
 
         return [
-            'reschedule' => $interval($oldValue) !== $interval($newValue) || $enabled($oldValue) !== $enabled($newValue),
-            'sync_now' => $enabled($oldValue) !== $enabled($newValue),
+            'reschedule' => $interval($oldValue) !== $interval($newValue) || $enabledChanged,
+            'sync_now' => $enabledChanged || ($enabled($newValue) && $maxPostsChanged),
         ];
     }
 

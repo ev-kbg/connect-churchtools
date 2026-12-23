@@ -63,30 +63,29 @@ final class PostSyncTest extends TestCase
         $this->assertStringNotContainsString('Bin dabei', $serialized);
     }
 
-    /**
-     * Der Key sieht mehr als ein Besucher. Nur was ChurchTools ausdruecklich
-     * als oeffentlich fuehrt, kommt durch - eine fehlende Angabe ist keine.
-     *
-     * @dataProvider notPublicProvider
-     */
-    public function testPostsThatAreNotPublicAreDropped(array $overrides): void
+    /** Beiträge ohne ausdrückliche Gruppensichtbarkeit dürfen nicht erscheinen. */
+    public function testPostsThatAreNotVisibleToTheGroupAreDropped(): void
     {
-        $this->assertNull(PostSync::normalizePost($this->post(7, 'Intern', $overrides), self::BASE, self::NOW));
+        $this->assertNull(PostSync::normalizePost(
+            $this->post(7, 'Intern', ['visibility' => 'group_intern']),
+            self::BASE,
+            self::NOW
+        ));
+        $this->assertNull(PostSync::normalizePost(
+            $this->post(8, 'Unbekannt', ['visibility' => null]),
+            self::BASE,
+            self::NOW
+        ));
     }
 
-    /** @return array<string, array{0: array}> */
-    public static function notPublicProvider(): array
+    public function testGroupVisibilityDoesNotBlockGroupVisiblePosts(): void
     {
-        return [
-            'nur fuer Gruppenmitglieder' => [['visibility' => 'group_intern']],
-            'interne Gruppe' => [['groupVisibility' => 'intern']],
-            'versteckte Gruppe' => [['groupVisibility' => 'hidden']],
-            'eingeschraenkte Gruppe' => [['groupVisibility' => 'restricted']],
-            'Sichtbarkeit fehlt' => [['visibility' => null]],
-            'Gruppensichtbarkeit fehlt' => [['groupVisibility' => null]],
-            'Gruppe selbst intern' => [['group' => self::groupRef(['visibility' => 'intern'])]],
-            'gesperrt' => [['isBanned' => true]],
-        ];
+        $post = $this->post(7, 'Interne Gruppe', [
+            'groupVisibility' => 'intern',
+            'group' => self::groupRef(['visibility' => 'intern']),
+        ]);
+
+        $this->assertNotNull(PostSync::normalizePost($post, self::BASE, self::NOW));
     }
 
     public function testPostsOfAnotherInstanceAreDropped(): void
@@ -168,12 +167,18 @@ final class PostSyncTest extends TestCase
         $this->assertNull(PostSync::getLastError());
     }
 
-    public function testRunAsksOnlyForPublicPostsWithTheKeyAndStoresThem(): void
+    public function testRunAsksForGroupVisiblePostsWithTheKeyAndStoresInternalGroupPosts(): void
     {
         $this->configure(true);
         ctp_test_queue_http([
             $this->post(7, 'Neu', ['images' => [], 'imagesMeta' => []]),
-            $this->post(4, 'Intern', ['visibility' => 'group_intern', 'images' => [], 'imagesMeta' => []]),
+            $this->post(6, 'Interne Gruppe', [
+                'groupVisibility' => 'intern',
+                'group' => self::groupRef(['visibility' => 'intern']),
+                'images' => [],
+                'imagesMeta' => [],
+            ]),
+            $this->post(4, 'Nur Mitglieder', ['visibility' => 'group_intern', 'images' => [], 'imagesMeta' => []]),
         ]);
         ctp_test_queue_http([]);
 
@@ -181,13 +186,28 @@ final class PostSyncTest extends TestCase
 
         $calls = ctp_test_http_calls();
         $this->assertStringStartsWith(self::BASE . '/api/posts?', $calls[0]['url']);
-        $this->assertStringContainsString('group_visibility=public', $calls[0]['url']);
         $this->assertStringContainsString('post_visibility=group_visible', $calls[0]['url']);
+        $this->assertStringNotContainsString('group_visibility=', $calls[0]['url']);
         $this->assertSame('Login beitrags-token', $calls[0]['args']['headers']['Authorization']);
 
-        $this->assertSame(['Neu'], array_column(PostSync::visiblePosts(self::NOW), 'title'));
+        $this->assertSame(['Neu', 'Interne Gruppe'], array_column(PostSync::visiblePosts(self::NOW), 'title'));
         $this->assertNull(PostSync::getLastError());
         $this->assertSame('2026-10-07 12:00:00', get_option(PostSync::LAST_SYNC_OPTION));
+    }
+
+    public function testRunUsesTheConfiguredPostLimit(): void
+    {
+        $this->configure(true, 'beitrags-token', 2);
+        ctp_test_queue_http([
+            $this->post(7, 'Neu', ['images' => [], 'imagesMeta' => []]),
+            $this->post(6, 'Zweiter', ['images' => [], 'imagesMeta' => []]),
+            $this->post(5, 'Dritter', ['images' => [], 'imagesMeta' => []]),
+        ]);
+
+        PostSync::run();
+
+        $this->assertStringContainsString('limit=2', ctp_test_http_calls()[0]['url']);
+        $this->assertSame(['Neu', 'Zweiter'], array_column(PostSync::visiblePosts(self::NOW), 'title'));
     }
 
     /**
@@ -348,10 +368,10 @@ final class PostSyncTest extends TestCase
         PostSync::runNow();
     }
 
-    private function configure(bool $enabled, string $apiKey = 'beitrags-token'): void
+    private function configure(bool $enabled, string $apiKey = 'beitrags-token', int $maxPosts = PostSettings::DEFAULT_MAX_POSTS): void
     {
         ctp_test_set_option('ctp_settings', ['instance' => 'musterkirche', 'api_key' => Crypto::encrypt($apiKey)]);
-        ctp_test_set_option(PostSettings::OPTION_KEY, ['enabled' => $enabled, 'sync_interval' => 'hourly']);
+        ctp_test_set_option(PostSettings::OPTION_KEY, ['enabled' => $enabled, 'sync_interval' => 'hourly', 'max_posts' => $maxPosts]);
     }
 
     /** @return array<string, mixed> */

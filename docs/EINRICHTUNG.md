@@ -65,7 +65,7 @@ Mehr zu den Adressen: [Termine anzeigen → Adressen der Terminseiten](TERMINE.m
 
 ### 8. Beiträge zeigen (optional)
 
-*ChurchTools → Beiträge → Synchronisation*: **Beiträge öffentlicher Gruppen aus ChurchTools übernehmen** anhaken und speichern. Übernommen werden nur Beiträge öffentlicher Gruppen, die dort für alle sichtbar sind, die die Gruppe sehen. Standardmäßig wird stündlich abgeglichen, ebenfalls unabhängig von den Terminen. Weiter geht es unter [Beiträge anzeigen](BEITRAEGE.md).
+*ChurchTools → Beiträge → Synchronisation*: **Gruppensichtbare Beiträge aus ChurchTools übernehmen** anhaken, Importgrenze einstellen und speichern. Beiträge, die der API-User sehen darf und die für Gruppen sichtbar sind, erscheinen öffentlich auf WordPress – auch aus internen ChurchTools-Gruppen. Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen. Standardmäßig werden 30 Beiträge stündlich abgeglichen. Weiter geht es unter [Beiträge anzeigen](BEITRAEGE.md).
 
 ### 9. Auf anderen Websites einbetten (optional)
 

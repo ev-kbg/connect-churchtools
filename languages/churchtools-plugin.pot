@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ChurchTools Events 1.38.0-kbg.25\n"
 "Report-Msgid-Bugs-To: https://github.com/wirsindcgks/connect-churchtools/issues\n"
-"POT-Creation-Date: 2026-11-29 17:38:46+0000\n"
+"POT-Creation-Date: 2026-12-23 13:04:06+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -86,7 +86,7 @@ msgstr ""
 msgid "Keine"
 msgstr ""
 
-#: \blocks\event-list\index.js:127 \includes\Admin\SettingsPage.php:2970 \includes\Integrations\WpBakeryIntegration.php:352
+#: \blocks\event-list\index.js:127 \blocks\post-list\index.js:116 \includes\Admin\SettingsPage.php:2970 \includes\Integrations\WpBakeryIntegration.php:352 \includes\Integrations\WpBakeryIntegration.php:587
 msgid "Popup"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgstr ""
 msgid "Überschreibt die globale Einstellung unter „Einstellungen → Design“ nur für diesen Block."
 msgstr ""
 
-#: \blocks\group-list\index.js:29 \includes\Integrations\WpBakeryIntegration.php:633
+#: \blocks\group-list\index.js:29 \includes\Integrations\WpBakeryIntegration.php:655
 msgid "— Homepage wählen —"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgid "Noch keine Gruppen abgeglichen."
 msgstr ""
 
 #. translators: %d: ID of a selected group or calendar that is no longer available
-#: \blocks\group-list\index.js:113 \includes\Integrations\WpBakeryIntegration.php:855
+#: \blocks\group-list\index.js:113 \includes\Integrations\WpBakeryIntegration.php:877
 msgid "#%d (nicht mehr verfügbar)"
 msgstr ""
 
@@ -183,7 +183,7 @@ msgstr ""
 msgid "„Hervorgehoben“ zeigt je Gruppe eine große Kachel mit dem ganzen Text – gedacht für wenige Gruppen."
 msgstr ""
 
-#: \blocks\group-list\index.js:147 \includes\Integrations\WpBakeryIntegration.php:501
+#: \blocks\group-list\index.js:147 \blocks\post-list\index.js:110 \includes\Integrations\WpBakeryIntegration.php:501 \includes\Integrations\WpBakeryIntegration.php:572
 msgid "Gruppenfinder anzeigen"
 msgstr ""
 
@@ -192,14 +192,14 @@ msgid "Knöpfe für Kategorie, Wochentag und Zielgruppe – nur, wo sie in Churc
 msgstr ""
 
 #: \blocks\post-list\index.js:41
-msgid "Ohne Haken erscheinen die Beiträge aller öffentlichen Gruppen. Zur Auswahl stehen die Gruppen, aus denen gerade Beiträge vorliegen."
+msgid "Ohne Haken erscheinen Beiträge aller Gruppen, auf die der API-User Zugriff hat. Sie werden öffentlich auf der Website angezeigt; gruppeninterne Einzelbeiträge bleiben ausgeschlossen."
 msgstr ""
 
 #: \blocks\post-list\index.js:48
-msgid "Zurzeit ohne Beiträge: %s. Diese Gruppen zeigen erst wieder etwas, wenn ChurchTools öffentliche Beiträge von ihnen liefert."
+msgid "Zurzeit ohne Beiträge: %s. Diese Gruppen zeigen erst wieder etwas, wenn ChurchTools gruppensichtbare Beiträge von ihnen liefert."
 msgstr ""
 
-#: \blocks\post-list\index.js:56 \includes\Integrations\WpBakeryIntegration.php:824
+#: \blocks\post-list\index.js:56 \includes\Integrations\WpBakeryIntegration.php:846
 msgid "Noch keine Beiträge abgeglichen. Unter „ChurchTools → Beiträge → Synchronisation“ den Abgleich einschalten."
 msgstr ""
 
@@ -216,7 +216,23 @@ msgid "Anzahl Beiträge"
 msgstr ""
 
 #: \blocks\post-list\index.js:104
-msgid "Die neuesten zuerst. 0 = alle gespeicherten (höchstens 30)."
+msgid "Die neuesten zuerst; bei Nachladen pro Schritt. 0 = alle gespeicherten."
+msgstr ""
+
+#: \blocks\post-list\index.js:111 \includes\Frontend\templates\post-featured.php:97 \includes\Frontend\templates\post-grid.php:110 \includes\Integrations\WpBakeryIntegration.php:578
+msgid "Weitere Beiträge laden"
+msgstr ""
+
+#: \blocks\post-list\index.js:113 \includes\Admin\SettingsPage.php:528 \includes\Integrations\WpBakeryIntegration.php:584
+msgid "Bei Klick auf eine Kachel"
+msgstr ""
+
+#: \blocks\post-list\index.js:117 \includes\Integrations\WpBakeryIntegration.php:588
+msgid "Keine Aktion"
+msgstr ""
+
+#: \blocks\post-list\index.js:118 \includes\Integrations\WpBakeryIntegration.php:589
+msgid "Eigene Beitragsseite"
 msgstr ""
 
 #: \includes\Admin\EmbedTab.php:41
@@ -267,7 +283,7 @@ msgstr ""
 msgid "Seite öffnen"
 msgstr ""
 
-#: \includes\Admin\EmbedTab.php:98 \includes\Admin\GroupsTab.php:326 \includes\Admin\GroupsTab.php:699 \includes\Admin\PostsTab.php:419 \includes\Admin\SettingsPage.php:1441 \includes\Admin\SettingsPage.php:2529
+#: \includes\Admin\EmbedTab.php:98 \includes\Admin\GroupsTab.php:326 \includes\Admin\GroupsTab.php:699 \includes\Admin\PostsTab.php:490 \includes\Admin\SettingsPage.php:1441 \includes\Admin\SettingsPage.php:2529
 msgid "Kopieren"
 msgstr ""
 
@@ -291,15 +307,15 @@ msgstr ""
 msgid "Eine Adresse pro Zeile, etwa https://www.example.org oder https://*.example.org. Nur diese Websites dürfen die iFrame-Seiten einbetten. Leer = jede Website."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:83 \includes\Admin\GroupsTab.php:168 \includes\Admin\PostsTab.php:65 \includes\Admin\SettingsPage.php:2674 \includes\Admin\SettingsPage.php:2851 \includes\Admin\SettingsPage.php:2915
+#: \includes\Admin\GroupsTab.php:83 \includes\Admin\GroupsTab.php:168 \includes\Admin\PostsTab.php:71 \includes\Admin\SettingsPage.php:2674 \includes\Admin\SettingsPage.php:2851 \includes\Admin\SettingsPage.php:2915
 msgid "noch nie"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:86 \includes\Admin\PostsTab.php:68 \includes\Admin\SettingsPage.php:2680
+#: \includes\Admin\GroupsTab.php:86 \includes\Admin\PostsTab.php:74 \includes\Admin\SettingsPage.php:2680
 msgid "nicht geplant"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:113 \includes\Admin\PostsTab.php:94 \includes\Admin\SettingsPage.php:4009
+#: \includes\Admin\GroupsTab.php:113 \includes\Admin\PostsTab.php:100 \includes\Admin\SettingsPage.php:4009
 msgid "Gesamt"
 msgstr ""
 
@@ -307,7 +323,7 @@ msgstr ""
 msgid "Aktive Homepages"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:123 \includes\Admin\PostsTab.php:104 \includes\Admin\SettingsPage.php:4024
+#: \includes\Admin\GroupsTab.php:123 \includes\Admin\PostsTab.php:110 \includes\Admin\SettingsPage.php:4024
 msgid "Mit importiertem Bild"
 msgstr ""
 
@@ -333,12 +349,12 @@ msgstr ""
 msgid "Homepage-Liste zuletzt geladen"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:188 \includes\Admin\GroupsTab.php:560 \includes\Admin\PostsTab.php:131 \includes\Admin\PostsTab.php:347 \includes\Admin\SettingsPage.php:2811 \includes\Admin\SettingsPage.php:2862 \includes\Admin\SettingsPage.php:3739
+#: \includes\Admin\GroupsTab.php:188 \includes\Admin\GroupsTab.php:560 \includes\Admin\PostsTab.php:137 \includes\Admin\PostsTab.php:417 \includes\Admin\SettingsPage.php:2811 \includes\Admin\SettingsPage.php:2862 \includes\Admin\SettingsPage.php:3739
 msgid "Letzte Synchronisation"
 msgstr ""
 
 #. translators: %s: configured sync recurrence, e.g. "Stündlich"
-#: \includes\Admin\GroupsTab.php:196 \includes\Admin\GroupsTab.php:566 \includes\Admin\PostsTab.php:139 \includes\Admin\PostsTab.php:353 \includes\Admin\SettingsPage.php:2870 \includes\Admin\SettingsPage.php:3745
+#: \includes\Admin\GroupsTab.php:196 \includes\Admin\GroupsTab.php:566 \includes\Admin\PostsTab.php:145 \includes\Admin\PostsTab.php:423 \includes\Admin\SettingsPage.php:2870 \includes\Admin\SettingsPage.php:3745
 msgid "Nächste Synchronisation (%s)"
 msgstr ""
 
@@ -374,7 +390,7 @@ msgstr ""
 msgid "Homepage"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:246 \includes\Admin\SettingsPage.php:1373
+#: \includes\Admin\GroupsTab.php:246 \includes\Admin\PostsTab.php:355 \includes\Admin\SettingsPage.php:1373
 msgid "Farbe"
 msgstr ""
 
@@ -395,11 +411,11 @@ msgstr ""
 msgid "Eigene Farbe für „%s“"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:298 \includes\Admin\SettingsPage.php:1387
+#: \includes\Admin\GroupsTab.php:298 \includes\Admin\PostsTab.php:366 \includes\Admin\SettingsPage.php:1387
 msgid "Farbe wählen"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:307 \includes\Admin\SettingsPage.php:1396
+#: \includes\Admin\GroupsTab.php:307 \includes\Admin\PostsTab.php:367 \includes\Admin\SettingsPage.php:1396
 msgid "Farbe als Hex-Code"
 msgstr ""
 
@@ -420,11 +436,11 @@ msgstr ""
 msgid "„Eigene Seiten“ gibt jeder Gruppe dieser Homepage eine eigene Adresse nach dem Schema /churchtools-gruppe/gruppenname/. Ein Klick auf die Kachel öffnet das Popup; der Link lässt sich auch in einem neuen Tab öffnen."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:366 \includes\Admin\GroupsTab.php:576 \includes\Admin\PostsTab.php:176 \includes\Admin\PostsTab.php:362 \includes\Admin\SettingsPage.php:438 \includes\Admin\SettingsPage.php:3762
+#: \includes\Admin\GroupsTab.php:366 \includes\Admin\GroupsTab.php:576 \includes\Admin\PostsTab.php:182 \includes\Admin\PostsTab.php:432 \includes\Admin\SettingsPage.php:438 \includes\Admin\SettingsPage.php:3762
 msgid "Sync-Einstellungen"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:379 \includes\Admin\PostsTab.php:209 \includes\Admin\SettingsPage.php:439
+#: \includes\Admin\GroupsTab.php:379 \includes\Admin\PostsTab.php:236 \includes\Admin\SettingsPage.php:439
 msgid "Sync-Intervall"
 msgstr ""
 
@@ -441,7 +457,7 @@ msgstr ""
 msgid "Gruppen → Homepages"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:444 \includes\Admin\PostsTab.php:248
+#: \includes\Admin\GroupsTab.php:444 \includes\Admin\PostsTab.php:271
 msgid "Noch nicht synchronisiert."
 msgstr ""
 
@@ -462,7 +478,7 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:472 \includes\Admin\PostsTab.php:274
+#: \includes\Admin\GroupsTab.php:472 \includes\Admin\PostsTab.php:297 \includes\Admin\PostsTab.php:353 \includes\Frontend\templates\partials\post-finder.php:13
 msgid "Gruppe"
 msgstr ""
 
@@ -474,11 +490,11 @@ msgstr ""
 msgid "Plätze"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:487 \includes\Admin\PostsTab.php:285 \includes\Admin\SettingsPage.php:4208 \includes\Admin\SettingsPage.php:4253
+#: \includes\Admin\GroupsTab.php:487 \includes\Admin\PostsTab.php:308 \includes\Admin\SettingsPage.php:4208 \includes\Admin\SettingsPage.php:4253
 msgid "Bild importiert"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:534 \includes\Admin\PostsTab.php:326 \includes\Admin\SettingsPage.php:1698 \includes\Admin\SettingsPage.php:3655
+#: \includes\Admin\GroupsTab.php:534 \includes\Admin\PostsTab.php:396 \includes\Admin\SettingsPage.php:1698 \includes\Admin\SettingsPage.php:3655
 msgid "Jetzt synchronisieren"
 msgstr ""
 
@@ -527,7 +543,7 @@ msgstr ""
 msgid "Button „In ChurchTools ansehen“ anzeigen"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:663 \includes\Admin\PostsTab.php:397 \includes\Admin\SettingsPage.php:2464
+#: \includes\Admin\GroupsTab.php:663 \includes\Admin\PostsTab.php:468 \includes\Admin\SettingsPage.php:2464
 msgid "Drei Wege, dieselbe Darstellung"
 msgstr ""
 
@@ -543,7 +559,7 @@ msgstr ""
 msgid "Einzeln wählbar sind die Gruppen der aktiven Homepages – eine Gruppe, die auf keiner steht, entscheidet ChurchTools nicht als öffentlich und erscheint deshalb auch hier nicht."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:676 \includes\Admin\PostsTab.php:407 \includes\Admin\SettingsPage.php:2519
+#: \includes\Admin\GroupsTab.php:676 \includes\Admin\PostsTab.php:478 \includes\Admin\SettingsPage.php:2519
 msgid "Beispiele zum Kopieren"
 msgstr ""
 
@@ -556,19 +572,19 @@ msgstr ""
 msgid "Fertige Shortcodes mit den aktiven Homepages dieser Instanz."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:708 \includes\Admin\PostsTab.php:428 \includes\Admin\SettingsPage.php:2537
+#: \includes\Admin\GroupsTab.php:708 \includes\Admin\PostsTab.php:499 \includes\Admin\SettingsPage.php:2537
 msgid "Alle Attribute"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:712 \includes\Admin\PostsTab.php:432 \includes\Admin\SettingsPage.php:2545
+#: \includes\Admin\GroupsTab.php:712 \includes\Admin\PostsTab.php:503 \includes\Admin\SettingsPage.php:2545
 msgid "Attribut"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:713 \includes\Admin\PostsTab.php:433 \includes\Admin\SettingsPage.php:2166 \includes\Admin\SettingsPage.php:2546 \includes\Admin\SettingsPage.php:4406
+#: \includes\Admin\GroupsTab.php:713 \includes\Admin\PostsTab.php:504 \includes\Admin\SettingsPage.php:2166 \includes\Admin\SettingsPage.php:2546 \includes\Admin\SettingsPage.php:4406
 msgid "Beschreibung"
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:714 \includes\Admin\PostsTab.php:434 \includes\Admin\SettingsPage.php:1736 \includes\Admin\SettingsPage.php:2547 \includes\Admin\SettingsPage.php:3017
+#: \includes\Admin\GroupsTab.php:714 \includes\Admin\PostsTab.php:505 \includes\Admin\SettingsPage.php:1736 \includes\Admin\SettingsPage.php:2547 \includes\Admin\SettingsPage.php:3017
 msgid "Standard"
 msgstr ""
 
@@ -588,7 +604,7 @@ msgstr ""
 msgid "grid: Kachelraster mit Auszug. featured: je Gruppe eine große Kachel mit dem ganzen Text, Bild daneben."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:740 \includes\Admin\PostsTab.php:463
+#: \includes\Admin\GroupsTab.php:740 \includes\Admin\PostsTab.php:534
 msgid "Höchstens so viele Spalten (2–6), wie in den Inhaltsbereich passen – je Kachel mindestens 240px. Nur bei grid."
 msgstr ""
 
@@ -600,11 +616,11 @@ msgstr ""
 msgid "Gruppenfinder: Knöpfe für Veranstalter (wenn alle Homepages angezeigt werden), Kategorie und Zielgruppe (nur grid). Mit search steht das Suchfeld im Gruppenfinder."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:764 \includes\Admin\GroupsTab.php:795 \includes\Admin\PostsTab.php:477 \includes\Admin\SettingsPage.php:5151 \includes\Admin\SettingsPage.php:5181 \includes\Admin\SettingsPage.php:5212 \includes\Admin\SettingsPage.php:5250 \includes\Admin\SettingsPage.php:5277
+#: \includes\Admin\GroupsTab.php:764 \includes\Admin\GroupsTab.php:795 \includes\Admin\PostsTab.php:563 \includes\Admin\SettingsPage.php:5151 \includes\Admin\SettingsPage.php:5181 \includes\Admin\SettingsPage.php:5212 \includes\Admin\SettingsPage.php:5250 \includes\Admin\SettingsPage.php:5277
 msgid "Keine Berechtigung."
 msgstr ""
 
-#: \includes\Admin\GroupsTab.php:770 \includes\Groups\GroupSync.php:841 \includes\Posts\PostSync.php:609
+#: \includes\Admin\GroupsTab.php:770 \includes\Groups\GroupSync.php:841 \includes\Posts\PostSync.php:596
 msgid "Bitte zuerst unter „Einstellungen → Verbindung“ die ChurchTools-Instanz eintragen."
 msgstr ""
 
@@ -644,129 +660,174 @@ msgstr ""
 msgid "„%s“ ist ein unabhängiges Projekt und steht in keiner Verbindung zur ChurchTools Innovations GmbH. Shortcodes, Blöcke, Einstellungen und Adressen bleiben beim Update erhalten."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:99 \includes\Admin\PostsTab.php:343
+#: \includes\Admin\PostsTab.php:105 \includes\Admin\PostsTab.php:413
 msgid "Aus Gruppen"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:122
+#: \includes\Admin\PostsTab.php:128
 msgid "An"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:122 \includes\Admin\SettingsPage.php:3032
+#: \includes\Admin\PostsTab.php:128 \includes\Admin\SettingsPage.php:3032
 msgid "Aus"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:123
+#: \includes\Admin\PostsTab.php:129
 msgid "Synchronisation der Beiträge"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:149 \includes\Admin\PostsTab.php:242 \includes\Admin\PostsTab.php:339 \includes\Admin\SettingsPage.php:3083
+#: \includes\Admin\PostsTab.php:155 \includes\Admin\PostsTab.php:265 \includes\Admin\PostsTab.php:409 \includes\Admin\SettingsPage.php:3083
 msgid "Gespeicherte Beiträge"
 msgstr ""
 
 #. translators: %s: link to the "Synchronisation" tab of the posts area
-#: \includes\Admin\PostsTab.php:159
+#: \includes\Admin\PostsTab.php:165
 msgid "Es werden keine Beiträge übernommen. Unter %s lässt sich die Synchronisation einschalten."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:160
+#: \includes\Admin\PostsTab.php:166
 msgid "Beiträge → Synchronisation"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:179
-msgid "Übernimmt die Beiträge aus ChurchTools als Neuigkeiten für die Website – aber nur Beiträge öffentlicher Gruppen, die dort für alle sichtbar sind, die die Gruppe sehen. Übernommen werden Titel, Text, Datum, Gruppe und Bilder – keine Verfasser, Kommentare oder Reaktionen."
-msgstr ""
-
-#: \includes\Admin\PostsTab.php:195
-msgid "Beiträge synchronisieren"
+#: \includes\Admin\PostsTab.php:185
+msgid "Übernimmt Beiträge, die der API-User in ChurchTools sehen darf und die für Gruppen sichtbar sind. Sie erscheinen öffentlich auf dieser Website, auch wenn ihre Gruppe in ChurchTools intern ist. Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen."
 msgstr ""
 
 #: \includes\Admin\PostsTab.php:201
-msgid "Beiträge öffentlicher Gruppen aus ChurchTools übernehmen"
+msgid "Beiträge synchronisieren"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:204
-msgid "Ausgeschaltet fragt das Plugin ChurchTools nicht nach Beiträgen. Wer ausschaltet, entfernt mit dem nächsten Lauf die übernommenen Beiträge samt Bildern."
+#: \includes\Admin\PostsTab.php:207
+msgid "Gruppensichtbare Beiträge aus ChurchTools übernehmen"
 msgstr ""
 
-#. translators: %d: maximum number of posts kept (30)
-#: \includes\Admin\PostsTab.php:217
-msgid "Neue Beiträge erscheinen spätestens nach diesem Intervall auf der Website. Vorgehalten werden die neuesten %d."
+#: \includes\Admin\PostsTab.php:210
+msgid "Alle übernommenen Beiträge werden öffentlich auf der Website angezeigt. Der API-User sollte nur Zugriff auf Gruppen haben, deren gruppensichtbare Beiträge veröffentlicht werden dürfen. Beiträge, die nur für Gruppenmitglieder sichtbar sind, bleiben ausgeschlossen. Ausgeschaltet fragt das Plugin ChurchTools nicht nach Beiträgen; beim nächsten Lauf werden übernommene Beiträge und Bilder entfernt."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:216
+msgid "Beiträge vorhalten"
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:231
+msgid "Neueste Beiträge, Standard 30. Einstellbar von 1 bis 100. Eine Änderung wird beim nächsten Abgleich übernommen; bei eingeschalteter Synchronisation startet nach dem Speichern sofort ein Lauf."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:242
+msgid "Neue Beiträge erscheinen spätestens nach diesem Intervall auf der Website."
 msgstr ""
 
 #. translators: 1: number of posts, 2: date and time of the last successful fetch
-#: \includes\Admin\PostsTab.php:254
+#: \includes\Admin\PostsTab.php:277
 msgid "Beiträge: %1$d, Stand %2$s."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:261
+#: \includes\Admin\PostsTab.php:284
 msgid "ChurchTools liefert zurzeit keine Beiträge; die zuletzt geladenen bleiben vorerst stehen."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:267
-msgid "ChurchTools hat keine öffentlichen Beiträge geliefert."
+#: \includes\Admin\PostsTab.php:290
+msgid "ChurchTools hat keine passenden Beiträge geliefert."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:272 \includes\Admin\SettingsPage.php:1580 \includes\Admin\SettingsPage.php:2163
+#: \includes\Admin\PostsTab.php:295 \includes\Admin\SettingsPage.php:1580 \includes\Admin\SettingsPage.php:2163
 msgid "Datum"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:273
+#: \includes\Admin\PostsTab.php:296
 msgid "Beitrag"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:275
+#: \includes\Admin\PostsTab.php:298
 msgid "Läuft ab"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:319 \includes\Admin\SettingsPage.php:114 \includes\Admin\SettingsPage.php:3507
+#: \includes\Admin\PostsTab.php:349
+msgid "Gruppennamen und Farben"
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:350
+msgid "Alias und Farbe gelten nur für Beiträge. Leer übernimmt den Namen aus ChurchTools beziehungsweise die Standardfarbe."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:354
+msgid "Alias"
+msgstr ""
+
+#. translators: %s: group name
+#: \includes\Admin\PostsTab.php:362
+msgid "Alias für %s"
+msgstr ""
+
+#. translators: %s: group name
+#: \includes\Admin\PostsTab.php:365
+msgid "Eigene Farbe für %s"
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:389 \includes\Admin\SettingsPage.php:114 \includes\Admin\SettingsPage.php:3507
 msgid "Beiträge"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:327
-msgid "Holt die Beiträge öffentlicher Gruppen sofort, unabhängig vom Intervall."
+#: \includes\Admin\PostsTab.php:397
+msgid "Holt gruppensichtbare Beiträge, auf die der API-User Zugriff hat, sofort und unabhängig vom Intervall."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:361
+#: \includes\Admin\PostsTab.php:431
 msgid "Gespeicherte Beiträge ansehen"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:363
+#: \includes\Admin\PostsTab.php:433
 msgid "Beiträge einbinden"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:382
-msgid "Die neuesten Beiträge aller öffentlichen Gruppen"
+#: \includes\Admin\PostsTab.php:452
+msgid "Die neuesten Beiträge aller erreichbaren Gruppen"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:383
+#: \includes\Admin\PostsTab.php:453
 msgid "Der neueste Beitrag, groß"
 msgstr ""
 
+#: \includes\Admin\PostsTab.php:454
+msgid "Beiträge mit Gruppenfinder und Nachladen"
+msgstr ""
+
 #. translators: %s: name of a ChurchTools group
-#: \includes\Admin\PostsTab.php:390
+#: \includes\Admin\PostsTab.php:461
 msgid "Nur Beiträge der Gruppe „%s“"
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:399
+#: \includes\Admin\PostsTab.php:470
 msgid "Beiträge lassen sich per Shortcode, über den Gutenberg-Block „ChurchTools Beiträge“ oder über das WPBakery-Element „ChurchTools Beiträge“ einbinden. Alle drei zeigen dieselben Kacheln wie die Gruppen; Vorlage, Farben und Ecken kommen aus „Einstellungen → Design“."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:402
-msgid "Ein Klick auf die Kachel öffnet den ganzen Beitrag mit allen Bildern im Popup. In ChurchTools selbst hat ein Beitrag keine öffentliche Seite; einen Button dorthin gibt es deshalb nicht."
+#: \includes\Admin\PostsTab.php:473
+msgid "Ein Klick öffnet den Beitrag standardmäßig im Popup. Wahlweise öffnet er eine öffentliche WordPress-Beitragsseite oder bleibt ohne Aktion. Gruppennamen und Farben lassen sich unter „Beiträge → Beitragsliste“ festlegen."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:440
-msgid "Nur Beiträge dieser Gruppen, nach ID, kommagetrennt (IDs stehen unter „Beiträge → Beitragsliste“). Leer = alle öffentlichen Gruppen."
+#: \includes\Admin\PostsTab.php:511
+msgid "Nur Beiträge dieser Gruppen, nach ID, kommagetrennt (IDs stehen unter „Beiträge → Beitragsliste“). Leer = alle Gruppen, auf die der API-User Zugriff hat."
 msgstr ""
 
-#. translators: %d: maximum number of posts kept (30)
-#: \includes\Admin\PostsTab.php:449
-msgid "Wie viele Beiträge erscheinen, die neuesten zuerst. 0 = alle gespeicherten (höchstens %d)."
+#. translators: %d: maximum number of posts that can be configured (100)
+#: \includes\Admin\PostsTab.php:520
+msgid "Wie viele Beiträge erscheinen, die neuesten zuerst. 0 = alle gespeicherten (höchstens %d, siehe Importgrenze unter Synchronisation)."
 msgstr ""
 
-#: \includes\Admin\PostsTab.php:458
+#: \includes\Admin\PostsTab.php:529
 msgid "grid: Kachelraster mit Auszug. featured: je Beitrag eine große Kachel, Bild daneben."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:539
+msgid "1 zeigt Filterknöpfe für die Gruppen dieser Einbindung."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:544
+msgid "1 zeigt einen Nachladebutton; limit bestimmt die Anzahl pro Schritt. Bei limit=0 erscheinen alle gespeicherten Beiträge."
+msgstr ""
+
+#: \includes\Admin\PostsTab.php:549
+msgid "popup öffnet das Popup, none deaktiviert den Klick, page öffnet eine öffentliche WordPress-Beitragsseite."
 msgstr ""
 
 #. Plugin Name of the plugin
@@ -791,7 +852,7 @@ msgid "Vergangene Termine werden nach der eingestellten Aufbewahrungsfrist gelö
 msgstr ""
 
 #: \includes\Admin\PrivacyPolicy.php:50
-msgid "Neuigkeiten auf dieser Website stammen aus Beiträgen öffentlicher Gruppen in ChurchTools. Übernommen werden Titel, Text, Datum, Gruppe und Bilder eines Beitrags, keine Verfasser, Kommentare oder Reaktionen. Beiträge, die in ChurchTools ablaufen oder nicht mehr öffentlich sind, verschwinden beim nächsten Abgleich."
+msgid "Neuigkeiten auf dieser Website stammen aus ChurchTools-Gruppen, auf die der API-User Zugriff hat. Übernommen werden nur Beiträge, die für Gruppen sichtbar sind; sie werden auf dieser Website öffentlich angezeigt, auch wenn die Gruppe in ChurchTools intern ist. Titel, Text, Datum, Gruppe und Bilder werden übernommen, keine Verfasser, Kommentare oder Reaktionen. Abgelaufene Beiträge verschwinden beim nächsten erfolgreichen Abgleich."
 msgstr ""
 
 #: \includes\Admin\PrivacyPolicy.php:54
@@ -827,7 +888,7 @@ msgid "Gruppen aus den Gruppen-Homepages in ChurchTools übernehmen und anzeigen
 msgstr ""
 
 #: \includes\Admin\SettingsPage.php:174
-msgid "Beiträge öffentlicher Gruppen aus ChurchTools übernehmen und anzeigen."
+msgid "Gruppensichtbare Beiträge aus ChurchTools übernehmen und anzeigen."
 msgstr ""
 
 #: \includes\Admin\SettingsPage.php:178
@@ -838,7 +899,7 @@ msgstr ""
 msgid "Verbindung"
 msgstr ""
 
-#: \includes\Admin\SettingsPage.php:275 \includes\Admin\SettingsPage.php:1795 \includes\Admin\SettingsPage.php:4052 \includes\Admin\SettingsPage.php:4113 \includes\Admin\SettingsPage.php:4390 \includes\Integrations\WpBakeryIntegration.php:313 \includes\Integrations\WpBakeryIntegration.php:785
+#: \includes\Admin\SettingsPage.php:275 \includes\Admin\SettingsPage.php:1795 \includes\Admin\SettingsPage.php:4052 \includes\Admin\SettingsPage.php:4113 \includes\Admin\SettingsPage.php:4390 \includes\Integrations\WpBakeryIntegration.php:313 \includes\Integrations\WpBakeryIntegration.php:807
 msgid "Kalender"
 msgstr ""
 
@@ -902,7 +963,7 @@ msgstr ""
 msgid "Listen"
 msgstr ""
 
-#: \includes\Admin\SettingsPage.php:408 \includes\Admin\SettingsPage.php:1416 \includes\Admin\SettingsPage.php:1619 \includes\Integrations\WpBakeryIntegration.php:882 \includes\Integrations\WpBakeryIntegration.php:917
+#: \includes\Admin\SettingsPage.php:408 \includes\Admin\SettingsPage.php:1416 \includes\Admin\SettingsPage.php:1619 \includes\Integrations\WpBakeryIntegration.php:904 \includes\Integrations\WpBakeryIntegration.php:939
 msgid "Entfernen"
 msgstr ""
 
@@ -980,10 +1041,6 @@ msgstr ""
 
 #: \includes\Admin\SettingsPage.php:527
 msgid "Verhalten"
-msgstr ""
-
-#: \includes\Admin\SettingsPage.php:528
-msgid "Bei Klick auf eine Kachel"
 msgstr ""
 
 #: \includes\Admin\SettingsPage.php:529
@@ -1154,7 +1211,7 @@ msgstr ""
 msgid "Kalender filtern"
 msgstr ""
 
-#: \includes\Admin\SettingsPage.php:1283 \includes\Integrations\WpBakeryIntegration.php:790
+#: \includes\Admin\SettingsPage.php:1283 \includes\Integrations\WpBakeryIntegration.php:812
 msgid "Kalender filtern …"
 msgstr ""
 
@@ -2015,7 +2072,7 @@ msgstr ""
 msgid "Vergangene"
 msgstr ""
 
-#: \includes\Admin\SettingsPage.php:4096 \includes\Frontend\templates\partials\eventfinder.php:48 \includes\Frontend\templates\partials\group-finder.php:61
+#: \includes\Admin\SettingsPage.php:4096 \includes\Frontend\templates\partials\eventfinder.php:48 \includes\Frontend\templates\partials\group-finder.php:61 \includes\Frontend\templates\partials\post-finder.php:16
 msgid "Alle"
 msgstr ""
 
@@ -2296,16 +2353,16 @@ msgid "Ungültige Kennung einer Gruppen-Homepage."
 msgstr ""
 
 #. translators: %s: shortened beginning of the unexpected response body
-#: \includes\Api\Client.php:234
+#: \includes\Api\Client.php:229
 msgid "Unerwartete Antwort der ChurchTools-API (kein „data“-Feld): %s"
 msgstr ""
 
-#: \includes\Api\Client.php:260 \includes\Security\ApiKey.php:109
+#: \includes\Api\Client.php:255 \includes\Security\ApiKey.php:109
 msgid "Kein API-Key hinterlegt – bitte unter „Einstellungen → Verbindung“ eintragen."
 msgstr ""
 
 #. translators: %d: HTTP status code of the redirect
-#: \includes\Api\Client.php:289
+#: \includes\Api\Client.php:284
 msgid "ChurchTools hat auf eine andere Adresse umgeleitet (HTTP %d). Aus Sicherheitsgründen folgt das Plugin keiner Weiterleitung – bitte den Instanznamen prüfen."
 msgstr ""
 
@@ -2348,7 +2405,7 @@ msgstr ""
 msgid "Noch %d Plätze frei"
 msgstr ""
 
-#: \includes\Frontend\Shortcode.php:144
+#: \includes\Frontend\Shortcode.php:150
 msgid "Ungültiger Tag-Filter im ctp_events-Shortcode."
 msgstr ""
 
@@ -2492,6 +2549,14 @@ msgstr ""
 msgid "Schließen"
 msgstr ""
 
+#: \includes\Frontend\templates\partials\post-finder.php:25
+msgid "Vorherige Gruppen anzeigen"
+msgstr ""
+
+#: \includes\Frontend\templates\partials\post-finder.php:26
+msgid "Weitere Gruppen anzeigen"
+msgstr ""
+
 #: \includes\Frontend\templates\partials\timeframe-outlook.php:42
 msgid "In dieser Woche gibt es dazu keine Termine mehr."
 msgstr ""
@@ -2528,8 +2593,12 @@ msgstr ""
 msgid "Nach Kalender filtern"
 msgstr ""
 
-#: \includes\Frontend\templates\post-featured.php:25 \includes\Frontend\templates\post-grid.php:32
+#: \includes\Frontend\templates\post-featured.php:28 \includes\Frontend\templates\post-grid.php:35
 msgid "Zurzeit gibt es keine Beiträge."
+msgstr ""
+
+#: \includes\Frontend\templates\post-page.php:14
+msgid "Zur Startseite"
 msgstr ""
 
 #: \includes\Groups\GroupSync.php:235
@@ -2552,11 +2621,11 @@ msgstr ""
 msgid "Bei Liste/Grid nur eine Obergrenze pro Nachlade-Schritt – wie viel angezeigt wird, bestimmt der Zeitraum. Bei „Nächster Termin“ die Gesamtzahl inkl. Hero-Kachel."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:363 \tests\Integrations\WpBakeryElementsTest.php:211 \tests\Integrations\WpBakeryElementsTest.php:233
+#: \includes\Integrations\WpBakeryIntegration.php:363
 msgid "Nein"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:375 \includes\Integrations\WpBakeryIntegration.php:383 \includes\Integrations\WpBakeryIntegration.php:391 \includes\Integrations\WpBakeryIntegration.php:505 \includes\Integrations\WpBakeryIntegration.php:513
+#: \includes\Integrations\WpBakeryIntegration.php:375 \includes\Integrations\WpBakeryIntegration.php:383 \includes\Integrations\WpBakeryIntegration.php:391 \includes\Integrations\WpBakeryIntegration.php:505 \includes\Integrations\WpBakeryIntegration.php:513 \includes\Integrations\WpBakeryIntegration.php:574 \includes\Integrations\WpBakeryIntegration.php:580
 msgid "Anzeigen"
 msgstr ""
 
@@ -2593,7 +2662,7 @@ msgid "ChurchTools Beiträge"
 msgstr ""
 
 #: \includes\Integrations\WpBakeryIntegration.php:536
-msgid "Leer = Beiträge aller öffentlichen Gruppen."
+msgid "Leer = Beiträge aller Gruppen, auf die der API-User Zugriff hat."
 msgstr ""
 
 #: \includes\Integrations\WpBakeryIntegration.php:564
@@ -2601,59 +2670,59 @@ msgid "Anzahl Beiträge (0 = alle gespeicherten)"
 msgstr ""
 
 #: \includes\Integrations\WpBakeryIntegration.php:565
-msgid "Die neuesten zuerst."
+msgid "Die neuesten zuerst; 0 = alle gespeicherten (Importgrenze: 1–100)."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:733
+#: \includes\Integrations\WpBakeryIntegration.php:755
 msgid "Ausgewählt – in dieser Reihenfolge auf der Seite"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:734
+#: \includes\Integrations\WpBakeryIntegration.php:756
 msgid "Keine einzelnen Gruppen gewählt – es gilt die Gruppen-Homepage."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:735 \includes\Integrations\WpBakeryIntegration.php:823
+#: \includes\Integrations\WpBakeryIntegration.php:757 \includes\Integrations\WpBakeryIntegration.php:845
 msgid "Gruppen filtern …"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:736
+#: \includes\Integrations\WpBakeryIntegration.php:758
 msgid "Noch keine Gruppen abgeglichen. Unter „ChurchTools → Gruppen“ eine Homepage aktivieren."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:788 \includes\Integrations\WpBakeryIntegration.php:821
+#: \includes\Integrations\WpBakeryIntegration.php:810 \includes\Integrations\WpBakeryIntegration.php:843
 msgid "Ausgewählt"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:789
+#: \includes\Integrations\WpBakeryIntegration.php:811
 msgid "Keine Kalender gewählt – es gelten alle aktiven Kalender."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:791
+#: \includes\Integrations\WpBakeryIntegration.php:813
 msgid "Noch keine Kalender geladen. Unter „ChurchTools → Events → Kalender“ zuerst Kalender laden."
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:818
+#: \includes\Integrations\WpBakeryIntegration.php:840
 msgid "Gruppen mit Beiträgen"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:822
-msgid "Keine Gruppen gewählt – es gelten alle öffentlichen Gruppen."
+#: \includes\Integrations\WpBakeryIntegration.php:844
+msgid "Keine Gruppen gewählt – es gelten alle Gruppen mit abgeglichenen Beiträgen."
 msgstr ""
 
 #. translators: %s: calendar name from a shortcode that matches no loaded calendar
-#: \includes\Integrations\WpBakeryIntegration.php:864 \includes\Integrations\WpBakeryIntegration.php:900
+#: \includes\Integrations\WpBakeryIntegration.php:886 \includes\Integrations\WpBakeryIntegration.php:922
 msgid "%s (nicht gefunden)"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:880 \includes\Integrations\WpBakeryIntegration.php:915
+#: \includes\Integrations\WpBakeryIntegration.php:902 \includes\Integrations\WpBakeryIntegration.php:937
 msgid "Nach oben"
 msgstr ""
 
-#: \includes\Integrations\WpBakeryIntegration.php:881 \includes\Integrations\WpBakeryIntegration.php:916
+#: \includes\Integrations\WpBakeryIntegration.php:903 \includes\Integrations\WpBakeryIntegration.php:938
 msgid "Nach unten"
 msgstr ""
 
-#: \includes\Posts\PostSync.php:605
+#: \includes\Posts\PostSync.php:592
 msgid "Die Synchronisation der Beiträge ist ausgeschaltet. Bitte zuerst unter „Beiträge → Synchronisation“ einschalten und speichern."
 msgstr ""
 

@@ -16,7 +16,7 @@
 
 **Termine, Gruppen und Beiträge aus ChurchTools auf der eigenen WordPress-Website – einmal in ChurchTools gepflegt, auf der Website von selbst aktuell.**
 
-Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf Wunsch die Beiträge öffentlicher Gruppen regelmäßig ab und zeigt sie in fertig gestalteten Ansichten an. Farben, Ecken und Aufbau stellt man im Backend mit Live-Vorschau ein, ganz ohne CSS.
+Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf Wunsch gruppensichtbare Beiträge ab, auf die der API-User Zugriff hat. Beiträge erscheinen öffentlich auf der Website, auch wenn ihre ChurchTools-Gruppe intern ist. Farben, Ecken und Aufbau stellt man im Backend mit Live-Vorschau ein, ganz ohne CSS.
 
 ## Was es kann
 
@@ -26,7 +26,7 @@ Das Plugin gleicht ausgewählte ChurchTools-Kalender, Gruppen-Homepages und auf 
 - **Termindetails** als Popup oder als eigene Seite, mit Ortslink zu Google Maps und auf Wunsch zum Teilen, als Kalenderdatei oder als Kalender-Abo.
 - **„Jetzt“ an laufenden Terminen:** Ein Termin, der gerade stattfindet, trägt ein Kennzeichen neben seinem Namen. Das Wort ist frei wählbar und lässt sich abschalten.
 - **Gruppen statt iframe:** die Gruppen einer Gruppen-Homepage in derselben Optik, mit Treffpunkten, freien Plätzen und Gruppenfinder.
-- **Beiträge als Neuigkeiten:** die Beiträge öffentlicher Gruppen als Kacheln, mit Bild und ganzem Text im Popup – nur, wenn man sie einschaltet.
+- **Beiträge als Neuigkeiten:** gruppensichtbare Beiträge aus Gruppen, die der API-User sehen darf, als Kacheln mit Bild und ganzem Text im Popup. Sie werden öffentlich angezeigt; Beiträge nur für Gruppenmitglieder bleiben ausgeschlossen. Die Funktion ist abschaltbar.
 - **Auf anderen Websites per iFrame:** eigene iFrame-Seiten ohne Kopf- und Fußbereich des Theme, mit eingebautem iFrame-Resizer – die Höhe passt sich dem Inhalt an, Popups öffnen im sichtbaren Bereich.
 - **Gut für Suchmaschinen:** eigene Adresse je Termin, strukturierte Daten und Sitemap, verträglich mit Yoast SEO und Rank Math.
 - **Datensparsam:** Bilder werden importiert, Besucher laden nichts von der ChurchTools-Domain. Die Teilen-Knöpfe kommen ohne Skript von Drittanbietern und ohne Zählpixel aus.
@@ -99,7 +99,7 @@ Die ausführliche Anleitung mit Design, eigenen Terminseiten, Gruppen und Beitr�
 | [Einrichtung](docs/EINRICHTUNG.md) | Verbindung, Kalender, Design, Terminseiten, API-Key |
 | [Termine anzeigen](docs/TERMINE.md) | Ansichten, Beispiele, Optionen, Teilen, Importieren und Abonnieren |
 | [Gruppen anzeigen](docs/GRUPPEN.md) | Gruppen-Homepages, Gruppenfinder, einzelne Gruppen hervorheben |
-| [Beiträge anzeigen](docs/BEITRAEGE.md) | Beiträge öffentlicher Gruppen als Neuigkeiten, was übernommen wird |
+| [Beiträge anzeigen](docs/BEITRAEGE.md) | Gruppensichtbare Beiträge aus erreichbaren Gruppen als Neuigkeiten |
 | [Gut zu wissen](docs/GUT-ZU-WISSEN.md) | Caching-Plugins, Spaltenzahl, Grenzen, häufige Fragen |
 | [readme.txt](readme.txt) | Vollständige Referenz aller Optionen und FAQ, im Backend unter *Plugins → ChurchTools Events → Details* |
 | [Changelog](CHANGELOG.md) | Was sich mit jeder Version geändert hat |
