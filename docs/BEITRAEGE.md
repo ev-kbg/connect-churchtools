@@ -56,7 +56,7 @@ Unter *Beiträge → Beitragsliste* können für jede importierte Gruppe ein Ali
 
 - **Aussehen wie Gruppen und Termine:** Vorlage, Farben, Ecken, Bildformat und Reihenfolge aus *Einstellungen → Design* gelten auch hier. Das Datum steht mit Kalendersymbol, die Gruppe darunter. Wer unter *Kachel* das Datum ausblendet, blendet das Veröffentlichungsdatum aus. Wer den Kalendernamen ausblendet, blendet die Gruppe aus.
 - **Kein Button nach ChurchTools:** Ein Beitrag hat in ChurchTools keine öffentliche Einzelseite. Ohne JavaScript führt die Kachel zur Gruppenseite in ChurchTools; bei internen Gruppen ist sie nur nach Anmeldung zugänglich.
-- **Eigene Beitragsseiten:** `click="page"` verlinkt auf eine öffentliche WordPress-Seite mit dem vollständigen Beitrag. Sie ist nur erreichbar, solange der Beitrag importiert und sichtbar ist.
+- **Eigene Beitragsseiten:** `click="page"` verlinkt auf eine öffentliche WordPress-Seite mit dem vollständigen Beitrag. Unter dem Titel stehen Datum und Gruppe, danach das erste Bild, der Text und gegebenenfalls weitere Bilder. Die Seite ist nur erreichbar, solange der Beitrag importiert und sichtbar ist.
 - **Finder und Nachladen** benötigen JavaScript und berücksichtigen nur bereits importierte Beiträge, nicht den gesamten ChurchTools-Verlauf. Ohne JavaScript werden alle Beiträge der Einbindung angezeigt, wenn Finder oder Nachladen aktiviert sind.
 - **Öffentliche Ausgabe:** Eine interne ChurchTools-Gruppe bleibt intern. Ihre übernommenen `group_visible`-Beiträge werden jedoch öffentlich auf WordPress angezeigt; prüfe daher die Gruppenrechte des API-Users und die Beitragstexte.
 - **Neue Beiträge** erscheinen spätestens nach dem eingestellten Intervall. *Jetzt synchronisieren* holt sie sofort.

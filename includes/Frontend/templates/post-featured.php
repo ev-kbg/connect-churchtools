@@ -94,7 +94,9 @@ if (!defined('ABSPATH')) {
             <?php endforeach; ?>
         </div>
         <?php if ($args['paging']) : ?>
-            <button type="button" class="ctp-events__load-more ctp-button" data-ctp-post-more hidden><?php esc_html_e('Weitere Beiträge laden', 'churchtools-plugin'); ?></button>
+            <div class="ctp-events__more" hidden>
+                <button type="button" class="ctp-events__load-more ctp-button" data-ctp-post-more hidden><?php esc_html_e('Weitere Beiträge laden', 'churchtools-plugin'); ?></button>
+            </div>
         <?php endif; ?>
         <?php if ($args['click'] === 'popup') : ?>
             <?php require CTP_PLUGIN_DIR . 'includes/Frontend/templates/partials/modal.php'; ?>

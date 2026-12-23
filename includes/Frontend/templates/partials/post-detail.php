@@ -28,23 +28,6 @@ $headingTag = ($detailContext ?? '') === 'page' ? 'h1' : 'h2';
         style="--ctp-accent:<?php echo esc_attr($ctpPost['group_color']); ?>;"
     <?php endif; ?>
 >
-    <?php if ($ctpPost['image_src'] !== '') : ?>
-        <div class="ctp-events__detail-media">
-            <div class="ctp-events__detail-media-frame">
-                <img
-                    src="<?php echo esc_url($ctpPost['image_src']); ?>"
-                    <?php if ($ctpPost['image_srcset_full'] !== '') : ?>
-                        srcset="<?php echo esc_attr($ctpPost['image_srcset_full']); ?>"
-                        sizes="<?php echo esc_attr(CardImage::detailSizes()); ?>"
-                    <?php endif; ?>
-                    alt=""
-                    class="skip-lazy"
-                    data-no-lazy="1"
-                    loading="eager"
-                />
-            </div>
-        </div>
-    <?php endif; ?>
     <div class="ctp-events__detail-heading">
         <<?php echo esc_attr($headingTag); ?> class="ctp-events__detail-title" id="<?php echo esc_attr($ctpDetailTitleId); ?>">
             <?php echo esc_html($ctpPost['title']); ?>
@@ -63,6 +46,23 @@ $headingTag = ($detailContext ?? '') === 'page' ? 'h1' : 'h2';
             <?php echo Icons::person(); ?>
             <?php echo esc_html($ctpPost['group_label']); ?>
         </p>
+    <?php endif; ?>
+    <?php if ($ctpPost['image_src'] !== '') : ?>
+        <div class="ctp-events__detail-media">
+            <div class="ctp-events__detail-media-frame">
+                <img
+                    src="<?php echo esc_url($ctpPost['image_src']); ?>"
+                    <?php if ($ctpPost['image_srcset_full'] !== '') : ?>
+                        srcset="<?php echo esc_attr($ctpPost['image_srcset_full']); ?>"
+                        sizes="<?php echo esc_attr(CardImage::detailSizes()); ?>"
+                    <?php endif; ?>
+                    alt=""
+                    class="skip-lazy"
+                    data-no-lazy="1"
+                    loading="eager"
+                />
+            </div>
+        </div>
     <?php endif; ?>
     <?php if ($ctpPost['description_html'] !== '') : ?>
         <div class="ctp-events__detail-description">

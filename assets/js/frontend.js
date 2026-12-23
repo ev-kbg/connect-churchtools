@@ -242,6 +242,10 @@
 		var more = container.querySelector('[data-ctp-post-more]');
 		if (more) {
 			more.hidden = !paging || matches <= count;
+			var moreWrapper = more.closest('.ctp-events__more');
+			if (moreWrapper) {
+				moreWrapper.hidden = more.hidden;
+			}
 		}
 	}
 

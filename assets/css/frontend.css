@@ -2805,6 +2805,25 @@
     object-fit: contain;
 }
 
+.ctp-events__modal .ctp-posts__detail > .ctp-events__detail-media {
+    order: -1;
+}
+
+.ctp-events--detail.ctp-posts .ctp-posts__detail:not(.ctp-events__detail--no-media) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.ctp-events--detail.ctp-posts .ctp-posts__detail > .ctp-events__detail-media,
+.ctp-events--detail.ctp-posts .ctp-posts__detail > .ctp-events__detail-description {
+    grid-column: auto;
+    grid-row: auto;
+    order: 0;
+}
+
+.ctp-events--detail.ctp-posts .ctp-posts__detail > .ctp-events__detail-media {
+    justify-content: center;
+}
+
 /* ---------- design presets (siehe DesignPreset.php, Design-Tab „Stil") ---------- */
 
 /*

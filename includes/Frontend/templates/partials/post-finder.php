@@ -6,13 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$labelId = $args['instance'] . '-finder';
 ?>
 <div class="ctp-events__toolbar ctp-events__eventfinder">
     <div class="ctp-events__finder-row">
-        <span class="ctp-events__finder-row-label" id="<?php echo esc_attr($labelId); ?>"><?php esc_html_e('Gruppe', 'churchtools-plugin'); ?></span>
         <div class="ctp-events__finder-strip">
-            <div class="ctp-events__finder-group" role="group" aria-labelledby="<?php echo esc_attr($labelId); ?>">
+            <div class="ctp-events__finder-group" role="group" aria-label="<?php esc_attr_e('Gruppe', 'churchtools-plugin'); ?>">
                 <button type="button" class="ctp-events__finder-btn ctp-events__finder-btn--active" data-ctp-post-group="" aria-pressed="true"><?php esc_html_e('Alle', 'churchtools-plugin'); ?></button>
                 <?php foreach ($args['post_groups'] as $groupId => $group) : ?>
                     <button type="button" class="ctp-events__finder-btn<?php echo $group['color'] !== '' ? ' ctp-events__finder-btn--colored' : ''; ?>" data-ctp-post-group="<?php echo (int) $groupId; ?>" aria-pressed="false"

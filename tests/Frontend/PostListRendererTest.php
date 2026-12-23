@@ -154,6 +154,8 @@ final class PostListRendererTest extends TestCase
         $html = (new PostListRenderer())->render(['groups' => '44,31', 'limit' => 1, 'finder' => '1', 'paging' => '1']);
         $this->assertStringContainsString('data-ctp-post-group="44"', $html);
         $this->assertStringContainsString('data-ctp-post-group="31"', $html);
+        $this->assertStringContainsString('role="group" aria-label="Gruppe"', $html);
+        $this->assertStringNotContainsString('ctp-events__finder-row-label', $html);
         $this->assertStringContainsString('data-ctp-post-limit="1"', $html);
         $this->assertStringContainsString('data-ctp-post-more', $html);
         $this->assertStringContainsString('Aktuelles', $html);
@@ -165,6 +167,39 @@ final class PostListRendererTest extends TestCase
         $all = (new PostListRenderer())->render(['limit' => 0, 'paging' => '1']);
         $this->assertStringNotContainsString('data-ctp-post-more', $all);
         $this->assertStringContainsString('Alt', $all);
+    }
+
+    /** @dataProvider layouts */
+    public function testPostPagingButtonHasAHiddenCenteredContainer(string $layout): void
+    {
+        $this->storePosts([$this->post(2, 'Neu', 44), $this->post(1, 'Alt', 44)]);
+
+        $html = (new PostListRenderer())->render(['layout' => $layout, 'limit' => 1, 'paging' => '1']);
+
+        $this->assertMatchesRegularExpression('/<div class="ctp-events__more" hidden>\s*<button[^>]*data-ctp-post-more hidden>/s', $html);
+    }
+
+    public function testDetailPageOrdersMetadataImageTextAndGallery(): void
+    {
+        ctp_test_set_attachment_url(301, 'https://example.org/uploads/a.webp');
+        ctp_test_set_attachment_url(302, 'https://example.org/uploads/b.webp');
+        ctp_test_set_option(PostSync::IMAGES_OPTION, [self::IMAGE => 301, self::SECOND_IMAGE => 302]);
+        $post = array_merge($this->post(1, 'Ein Beitrag', 44), ['images' => [self::IMAGE, self::SECOND_IMAGE]]);
+
+        $html = PostDetailPage::render($post);
+        $parts = ['<h1', '01.10.2026', 'Seniorenarbeit', 'https://example.org/uploads/a.webp', 'Wir treffen uns', 'https://example.org/uploads/b.webp'];
+        $positions = array_map(static fn (string $part) => strpos($html, $part), $parts);
+        foreach ($positions as $position) {
+            $this->assertIsInt($position);
+        }
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions);
+
+        $withoutImages = PostDetailPage::render($this->post(2, 'Ohne Bild', 44));
+        $this->assertStringNotContainsString('ctp-events__detail-media', $withoutImages);
+        $this->assertStringNotContainsString('ctp-posts__gallery', $withoutImages);
+        $this->assertStringContainsString('Wir treffen uns', $withoutImages);
     }
 
     /** @dataProvider layouts */
